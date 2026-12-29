@@ -1,0 +1,42 @@
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;line-height:1.5}
+header,main {max-width:1060px;margin:auto;padding:20px}
+main {padding-top:0}
+p,small {color:var(--texto-suave)}
+form,section {padding:clamp(14px,3vw,28px);border:1px solid var(--borda);background:var(--painel);border-radius:var(--canto);margin-bottom:16px;overflow-wrap:anywhere}
+h2 {font-size:1.2rem;margin:0 0 14px}
+h3 {font-size:1rem;margin-bottom:6px}
+input,select,button,math-field {color:var(--texto);font:inherit;border:1px solid var(--borda-campo);border-radius:var(--canto-campo);background:var(--campo);padding:8px 12px;margin:4px 4px 4px 0;max-width:100%}
+math-field {display:block;width:100%;font-size:1.45rem;--caret-color:var(--destaque);color-scheme:dark;margin:10px 0}
+math-field::part(menu-toggle),math-field::part(virtual-keyboard-toggle){display:none}
+input {width:7em}
+label {display:inline-block;margin-right:10px}
+button,summary {cursor:pointer}
+button:hover,button[aria-pressed=true] {background:var(--realce)}
+button[aria-pressed=true] {border-color:var(--destaque)}
+button[type=submit] {background:var(--destaque);color:var(--sobre-destaque);font-weight:650}
+:focus-visible {outline:2px solid var(--destaque);outline-offset:2px}
+#erro {color:var(--erro)}
+#erro:empty {margin:12px 0}
+.formula {overflow:auto;padding:8px 0;font-size:1.12rem}
+.resposta {font-size:1.38rem;color:var(--destaque)}
+details {border-top:1px solid var(--borda);padding:12px 0}
+details details {margin-left:14px}
+summary {font-weight:550}
+#teclas {margin-bottom:10px}
+@media(max-width:500px){header,main{padding:12px}button{padding:8px}h1{overflow-wrap:anywhere}}
+
+.jxgbox {width:100%;height:clamp(260px,42vw,420px);background:var(--campo);border-color:var(--borda);margin:16px 0}
+.rolagem {overflow:auto;max-height:420px}
+table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td {padding:8px 12px;border-bottom:1px solid var(--borda);text-align:right;white-space:nowrap}
+th {position:sticky;top:0;background:var(--campo)}
+#numeros p[role=alert] {color:var(--erro)}
+#modos {display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+#modos label {margin-left:auto;max-width:100%}
+#resultado div {min-width:0}
+textarea {width:100%;background:var(--campo);color:var(--texto)}
+@media(max-width:600px){#modos label{margin:4px 0}#modos select{display:block}label{max-width:100%}h1{font-size:1.6rem}}
+#resultado span[role=status], #resultado button + span {margin-left:6px}
+@media(max-width:600px){header.topo{min-height:0;padding-bottom:0}header.topo p{margin-bottom:0}}

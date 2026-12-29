@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solventes e impurezas · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 160 75"><path d="M10 68H150" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round"/><path d="M30 66V30M118 66V44" fill="none" stroke="#A3A09B" stroke-width="4" stroke-linecap="round"/><path d="M62 66V14M84 66V34M136 66V22" fill="none" stroke="#FF9B71" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <h1>Solventes e impurezas</h1>
+    <p>Descubra de que solvente ou impureza vem um sinal de ¹H ou ¹³C.</p>
+    <div class="abas" role="group" aria-label="O que você quer fazer">
+      <button type="button" id="aba-identificar" aria-pressed="true">Identificar sinais</button>
+      <button type="button" id="aba-consultar" aria-pressed="false">Consultar tabela</button>
+    </div>
+  </header>
+
+  <main id="identificar">
+    <form id="form-sinais" class="campos inteiro">
+      <label>Solvente <select id="solvente"></select></label>
+      <div class="campo"><span id="rotulo-nucleo">Núcleo</span>
+        <div class="alternar" role="group" aria-labelledby="rotulo-nucleo">
+          <button type="button" data-nucleo="h" aria-pressed="true">¹H</button>
+          <button type="button" data-nucleo="c" aria-pressed="false">¹³C</button>
+        </div>
+      </div>
+      <label class="largo">Sinais observados (ppm) <textarea id="sinais" rows="1" autocomplete="off" spellcheck="false" aria-describedby="dica-sinais"></textarea></label>
+      <label>Tolerância (±) <input id="tolerancia" inputmode="decimal" autocomplete="off" size="5"></label>
+      <label id="campo-referencia" hidden>Referência do ¹³C <select id="referencia"><option value="comum">Metanol em 49,50</option><option value="tsp">TSP em 0,00</option></select></label>
+      <button type="submit" class="principal">Identificar</button>
+      <p id="dica-sinais" class="dica">Aceita a listagem copiada do Processador Espectral. A multiplicidade é opcional, mas ajuda a separar compostos parecidos. <button type="button" id="exemplo" class="como-link">Usar o exemplo</button></p>
+      <p id="lido" class="dica" role="status"></p>
+      <p id="erro" class="erro" role="alert"></p>
+    </form>
+
+    <div id="calibracao" class="aviso inteiro" role="status" hidden></div>
+
+    <section class="painel inteiro resultado" aria-labelledby="titulo-grafico">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-grafico">Seus sinais</h2>
+        <span id="abrir-com"></span>
+      </div>
+      <div id="grafico"></div>
+      <p class="legenda"><span class="cor combina">combina bem</span><span class="cor possivel">possível</span><span class="cor solvente">do solvente</span><span class="cor nada">sem explicação</span></p>
+      <p class="dica">As linhas mostram só a posição. A altura não tem significado.</p>
+    </section>
+
+    <section class="painel resultado" aria-labelledby="titulo-origem">
+      <h2 id="titulo-origem">De onde podem vir</h2>
+      <div id="origens"></div>
+      <details id="poucos"><summary></summary><ul></ul></details>
+      <p id="sem-dado" class="dica"></p>
+    </section>
+
+    <section class="painel resultado" aria-labelledby="titulo-sinais">
+      <h2 id="titulo-sinais">Sinal por sinal</h2>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th scope="col">δ</th><th scope="col">Mult.</th><th scope="col">Origem mais provável</th><th scope="col">Outras</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+      <p class="dica">Um sinal sem explicação pode ser do seu produto ou de algo que não está na tabela.</p>
+    </section>
+  </main>
+
+  <main id="consultar" hidden>
+    <form id="form-consulta" class="campos inteiro">
+      <label class="largo">Impureza ou solvente <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Nome, sigla ou CAS" list="nomes"></label>
+      <datalist id="nomes"></datalist>
+      <label>Solvente do espectro <select id="solvente-consulta"></select></label>
+      <div class="campo"><span id="rotulo-nucleo-consulta">Núcleo</span>
+        <div class="alternar" role="group" aria-labelledby="rotulo-nucleo-consulta">
+          <button type="button" data-nucleo="h" aria-pressed="true">¹H</button>
+          <button type="button" data-nucleo="c" aria-pressed="false">¹³C</button>
+        </div>
+      </div>
+      <button type="button" id="baixar">Tabela CSV</button>
+      <p id="contagem" class="dica" role="status"></p>
+    </form>
+    <div id="achados" class="inteiro"></div>
+  </main>
+
+  <footer>
+    <p>O δ muda com a concentração, a temperatura e o pH, e OH e NH mudam ainda mais. A página aponta possibilidades; confirme com outro núcleo, com 2D ou com o composto puro.</p>
+    <p>Valores publicados, com a fonte ao lado de cada um:</p>
+    <ul id="fontes"></ul>
+  </footer>
+
+  <script src="dados/tabela.js"></script>
+  <script src="js/leitura.js"></script>
+  <script src="js/identificar.js"></script>
+  <script src="js/consulta.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/pagina.js"></script>
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="js/tela-consulta.js"></script>
+</body>
+</html>

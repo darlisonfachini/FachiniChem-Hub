@@ -1,0 +1,128 @@
+chave,nome,sinonimos,cas,formula
+acetic acid,Ácido acético,acetic acid;AcOH;HOAc,64-19-7,C2H4O2
+acetic anhydride,Anidrido acético,acetic anhydride;Ac2O,108-24-7,C4H6O3
+acetone,Acetona,acetone;propanona,67-64-1,C3H6O
+acetonitrile,Acetonitrila,acetonitrile;MeCN;ACN,75-05-8,C2H3N
+anisole,Anisol,anisole;metoxibenzeno,100-66-3,C7H8O
+benzyl alcohol,Álcool benzílico,benzyl alcohol;BnOH;fenilmetanol,100-51-6,C7H8O
+n-butanol,1-Butanol,n-butanol;butan-1-ol;n-BuOH;álcool butílico,71-36-3,C4H10O
+n-butyl acetate,Acetato de butila,butyl acetate;n-butyl acetate;BuOAc;acetato de n-butila,123-86-4,C6H12O2
+chlorobenzene,Clorobenzeno,chlorobenzene;PhCl,108-90-7,C6H5Cl
+cyclohexane,Ciclo-hexano,cyclohexane;cicloexano,110-82-7,C6H12
+cyclohexanone,Ciclo-hexanona,cyclohexanone;cicloexanona,108-94-1,C6H10O
+CPME,Éter ciclopentil metílico,CPME;cyclopentyl methyl ether,5614-37-9,C6H12O
+p-cymene,p-Cimeno,p-cymene;4-isopropiltolueno,99-87-6,C10H14
+dichloromethane,Diclorometano,dichloromethane;DCM;CH2Cl2;cloreto de metileno,75-09-2,CH2Cl2
+dimethyl carbonate,Carbonato de dimetila,dimethyl carbonate;DMC,616-38-6,C3H6O3
+dimethyl sulfoxide,Dimetilsulfóxido,dimethyl sulfoxide;DMSO,67-68-5,C2H6OS
+DMPU,DMPU,"1,3-dimethyl-3,4,5,6-tetrahydro-2(1H)-pyrimidinone;dimetilpropilenoureia",7226-23-5,C6H12N2O
+ethanol,Etanol,ethanol;EtOH;álcool etílico,64-17-5,C2H6O
+ethyl acetate,Acetato de etila,ethyl acetate;AcOEt;EtOAc,141-78-6,C4H8O2
+ethylbenzene,Etilbenzeno,ethylbenzene;PhEt,100-41-4,C8H10
+ETBE,Éter etil terc-butílico,ETBE;ethyl tert-butyl ether,637-92-3,C6H14O
+ethylene glycol,Etilenoglicol,"ethylene glycol;etano-1,2-diol",107-21-1,C2H6O2
+formic acid,Ácido fórmico,formic acid;HCOOH,64-18-6,CH2O2
+glycol diacetate,Diacetato de etilenoglicol,glycol diacetate;ethylene glycol diacetate,111-55-7,C6H10O4
+n-heptane,Heptano,n-heptane;heptane;n-heptano,142-82-5,C7H16
+iso-amyl acetate,Acetato de isoamila,isoamyl acetate;isopentyl acetate;acetato de isopentila,123-92-2,C7H14O2
+iso-amyl alcohol,Álcool isoamílico,isoamyl alcohol;3-metilbutan-1-ol;3-methyl-1-butanol,123-51-3,C5H12O
+iso-butanol,Isobutanol,isobutanol;iBuOH;2-metilpropan-1-ol,78-83-1,C4H10O
+iso-butyl acetate,Acetato de isobutila,isobutyl acetate,110-19-0,C6H12O2
+iso-propanol,Isopropanol,isopropanol;iPrOH;IPA;propan-2-ol;2-propanol;álcool isopropílico,67-63-0,C3H8O
+iso-propyl acetate,Acetato de isopropila,isopropyl acetate;iPrOAc,108-21-4,C5H10O2
+L-ethyl lactate,L-Lactato de etila,ethyl L-lactate;ethyl lactate;lactato de etila,687-47-8,C5H10O3
+methanol,Metanol,methanol;MeOH;álcool metílico,67-56-1,CH4O
+methyl acetate,Acetato de metila,methyl acetate;MeOAc,79-20-9,C3H6O2
+methyl cyclohexane,Metilciclo-hexano,methylcyclohexane;metilcicloexano,108-87-2,C7H14
+methyl ethyl ketone,Butanona,methyl ethyl ketone;MEK;2-butanone;metil etil cetona,78-93-3,C4H8O
+MIBK,Metil isobutil cetona,MIBK;methyl isobutyl ketone;4-metilpentan-2-ona,108-10-1,C6H12O
+2-MeTHF,2-Metiltetra-hidrofurano,2-MeTHF;MeTHF;2-methyltetrahydrofuran,96-47-9,C5H10O
+MTBE,Éter metil terc-butílico,MTBE;methyl tert-butyl ether;TBME,1634-04-4,C5H12O
+pyridine,Piridina,pyridine,110-86-1,C5H5N
+sulfolane,Sulfolano,sulfolane,126-33-0,C4H8O2S
+TAME,Éter metil terc-amílico,TAME;tert-amyl methyl ether,994-05-8,C6H14O
+tert-butanol,terc-Butanol,tert-butanol;t-BuOH;tBuOH;2-metilpropan-2-ol,75-65-0,C4H10O
+tetrahydrofuran,Tetra-hidrofurano,THF;tetrahydrofuran;tetraidrofurano,109-99-9,C4H8O
+toluene,Tolueno,toluene;PhMe,108-88-3,C7H8
+m-xylene,m-Xileno,"m-xylene;1,3-dimetilbenzeno",108-38-3,C8H10
+o-xylene,o-Xileno,"o-xylene;1,2-dimetilbenzeno",95-47-6,C8H10
+p-xylene,p-Xileno,"p-xylene;1,4-dimetilbenzeno",106-42-3,C8H10
+benzoic acid,Ácido benzoico,benzoic acid,65-85-0,C7H6O2
+bmim OAc,Acetato de 1-butil-3-metilimidazólio,bmim OAc;1-butyl-3-methylimidazolium acetate,284049-75-8,C10H18N2O2
+1-butyl-2-pyrrolidone,1-Butil-2-pirrolidona,TamiSolve NxG;1-butyl-2-pyrrolidone;NBP,3470-98-2,C8H15NO
+"2,4,6-collidine","2,4,6-Colidina","collidine;2,4,6-trimetilpiridina",108-75-8,C8H11N
+choline L-lactate,L-Lactato de colina,choline L-lactate,,C8H19NO4
+citric acid,Ácido cítrico,citric acid,77-92-9,C6H8O7
+cyrene,Cyrene,di-hidrolevoglucosenona;dihydrolevoglucosenone,53716-82-8,C6H8O3
+cyrene methyl hemiketal,Hemicetal metílico do Cyrene,formado do Cyrene em CD₃OD;Cyrene methyl hemiketal,,C7H12O4
+cyclohexanone dimethyl ketal,Dimetil cetal da ciclo-hexanona,"1,1-dimetoxiciclo-hexano;formado da ciclo-hexanona em CD₃OD",933-40-4,C8H16O2
+DBN,DBN,"1,5-diazabiciclo[4.3.0]non-5-eno;diazabicyclononene",3001-72-7,C7H12N2
+DBU,DBU,"1,8-diazabiciclo[5.4.0]undec-7-eno;diazabicycloundecene",6674-22-2,C9H16N2
+1-(3-aminopropyl)azepan-2-one,1-(3-Aminopropil)azepan-2-ona,formada do DBU em D₂O,24566-95-8,C9H18N2O
+1-(3-aminopropyl)pyrrolidin-2-one,1-(3-Aminopropil)pirrolidin-2-ona,formada do DBN em D₂O,7663-77-6,C7H14N2O
+DIPEA,"N,N-Di-isopropiletilamina",DIPEA;DIEA;base de Hünig;Hünig's base,7087-68-5,C8H19N
+dimethyl isosorbide,Dimetil isossorbida,dimethyl isosorbide,5306-85-4,C8H14O4
+dimethyl 2-methylglutarate,2-Metilglutarato de dimetila,Rhodiasolv IRIS;dimethyl 2-methylglutarate,14035-94-0,C8H14O4
+dimethyl 2-ethylsuccinate,2-Etilsuccinato de dimetila,componente menor do IRIS;dimethyl ethylsuccinate,,C8H14O4
+DMI,"1,3-Dimetil-2-imidazolidinona","DMI;1,3-dimethyl-2-imidazolidinone",80-73-9,C5H10N2O
+"N,N-dimethyllactamide","N,N-Dimetil-lactamida","Agnique AMD 3L;N,N-dimethyllactamide",35123-06-9,C5H11NO2
+"2,5-dimethyltetrahydrofuran","2,5-Dimetiltetra-hidrofurano","2,5-dimethyltetrahydrofuran;2,5-DMTHF",1003-38-9,C6H12O
+emim OAc,Acetato de 1-etil-3-metilimidazólio,emim OAc;1-ethyl-3-methylimidazolium acetate,143314-17-4,C8H14N2O2
+eucalyptol,Eucaliptol,"1,8-cineol;eucalyptol;cineole",470-82-6,C10H18O
+glycerol carbonate,Carbonato de glicerol,glycerol carbonate,931-40-8,C4H6O4
+glycerol,Glicerol,glicerina;glycerol,56-81-5,C3H8O3
+L-lactic acid,Ácido L-lático,L-lactic acid;ácido láctico,79-33-4,C3H6O3
+limonene,Limoneno,limonene,138-86-3,C10H16
+PolarClean,5-(Dimetilamino)-2-metil-5-oxopentanoato de metila,Rhodiasolv PolarClean;PolarClean,1174627-68-9,C9H17NO3
+PolarClean minor,4-(Dimetilamino)-2-etil-4-oxobutanoato de metila,componente menor do PolarClean,,C9H17NO3
+methyl soyate,Ésteres metílicos de soja,biodiesel de soja;methyl soyate,67784-80-9,
+MTEOA MeOSO3,Metilsulfato de tris(2-hidroxietil)metilamônio,MTEOA MeOSO3;tris(2-hydroxyethyl)methylammonium methylsulfate,29463-06-7,C8H21NO7S
+N-methylmorpholine,N-Metilmorfolina,NMM;N-methylmorpholine,109-02-4,C5H11NO
+pinacolone,Pinacolona,"3,3-dimetil-2-butanona;pinacolone",75-97-8,C6H12O
+alpha-pinene,α-Pineno,alfa-pineno;alpha-pinene,80-56-8,C10H16
+PEG 400,PEG 400,polietilenoglicol;poly(ethylene glycol),25322-68-3,
+PPG 400,PPG 400,polipropilenoglicol;poly(propylene glycol),25322-69-4,
+Priamine 1071,Priamine 1071,diamina de dímero de ácido graxo,,
+"propane-1,2-diol","Propano-1,2-diol",propilenoglicol;propylene glycol,57-55-6,C3H8O2
+propionic acid,Ácido propiônico,propionic acid;ácido propanoico,79-09-4,C3H6O2
+propylene carbonate,Carbonato de propileno,propylene carbonate,108-32-7,C4H6O3
+"trans-1,2-propylene sulfite","trans-Sulfito de 1,2-propileno","trans-1,2-propylene sulfite",,C3H6O3S
+"cis-1,2-propylene sulfite","cis-Sulfito de 1,2-propileno","cis-1,2-propylene sulfite",,C3H6O3S
+"1,3-propylene sulfite","Sulfito de 1,3-propileno","1,3-propylene sulfite",4176-55-0,C3H6O3S
+reline,Reline,cloreto de colina e ureia (1:2);choline chloride urea,,
+tert-amyl alcohol,Álcool terc-amílico,2-metil-2-butanol;tert-amyl alcohol,75-85-4,C5H12O
+TMG,"1,1,3,3-Tetrametilguanidina",TMG;tetramethylguanidine,80-70-6,C5H13N3
+TPGS-750,TPGS-750-M,succinato de tocoferila e metoxipolietilenoglicol;TPGS-750-M,1309573-60-1,
+p-toluenesulfonic acid,Ácido p-toluenossulfônico,TsOH;PTSA;p-toluenesulfonic acid,104-15-4,C7H8O3S
+triacetin,Triacetina,triacetato de glicerila;triacetin,102-76-1,C9H14O6
+gamma-valerolactone,γ-Valerolactona,GVL;gama-valerolactona;gamma-valerolactone,108-29-2,C5H8O2
+benzene,Benzeno,benzene,71-43-2,C6H6
+chloroform,Clorofórmio,chloroform;CHCl3,67-66-3,CHCl3
+18-crown-6,18-Coroa-6,18-crown-6;éter de coroa,17455-13-9,C12H24O6
+"1,2-dichloroethane","1,2-Dicloroetano","1,2-dichloroethane;DCE",107-06-2,C2H4Cl2
+diethyl ether,Éter dietílico,éter etílico;diethyl ether;Et2O,60-29-7,C4H10O
+diglyme,Diglima,diglyme;éter dimetílico do dietilenoglicol,111-96-6,C6H14O3
+DMF,"N,N-Dimetilformamida",DMF;dimethylformamide,68-12-2,C3H7NO
+"1,4-dioxane","1,4-Dioxano","dioxano;1,4-dioxane",123-91-1,C4H8O2
+DME,"1,2-Dimetoxietano","DME;glima;1,2-dimethoxyethane",110-71-4,C4H10O2
+ethane,Etano,ethane,74-84-0,C2H6
+ethylene,Etileno,eteno;ethylene,74-85-1,C2H4
+H grease,Graxa de hidrocarboneto,graxa Apiezon H;H grease,,
+hexamethylbenzene,Hexametilbenzeno,hexamethylbenzene,87-85-4,C12H18
+n-hexane,n-Hexano,hexano;hexane,110-54-3,C6H14
+HMDSO,Hexametildissiloxano,HMDSO;hexamethyldisiloxane,107-46-0,C6H18OSi2
+HMPA,Hexametilfosforamida,HMPA;hexamethylphosphoramide,680-31-9,C6H18N3OP
+hydrogen,Hidrogênio,H2;hydrogen,1333-74-0,H2
+imidazole,Imidazol,imidazole,288-32-4,C3H4N2
+methane,Metano,methane,74-82-8,CH4
+nitromethane,Nitrometano,nitromethane,75-52-5,CH3NO2
+n-pentane,n-Pentano,pentano;pentane,109-66-0,C5H12
+propane,Propano,propane,74-98-6,C3H8
+propylene,Propileno,propeno;propylene,115-07-1,C3H6
+pyrrole,Pirrol,pyrrole,109-97-7,C4H5N
+pyrrolidine,Pirrolidina,pyrrolidine,123-75-1,C4H9N
+silicone grease,Graxa de silicone,polidimetilsiloxano;PDMS;silicone grease,,
+triethylamine,Trietilamina,triethylamine;Et3N;TEA,121-44-8,C6H15N
+carbon dioxide,Dióxido de carbono,CO2;gás carbônico;carbon dioxide,124-38-9,CO2
+carbon disulfide,Dissulfeto de carbono,CS2;carbon disulfide,75-15-0,CS2
+carbon tetrachloride,Tetracloreto de carbono,CCl4;carbon tetrachloride,56-23-5,CCl4

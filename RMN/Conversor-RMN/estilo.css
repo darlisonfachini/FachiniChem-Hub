@@ -1,0 +1,43 @@
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.45;font-variant-numeric:tabular-nums}
+main,header{max-width:1200px;margin:auto;padding:20px}
+main{padding-top:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+section,#resumo{background:var(--painel);border:1px solid var(--borda);border-radius:var(--canto);padding:20px}
+#resumo{position:sticky;top:0;z-index:1;padding:9px 20px}
+h2{font-size:1.15rem;margin:0 0 12px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+label,small,header{color:var(--texto-suave);font-size:.93rem}
+input,select,button{font:inherit;color:var(--texto);background:var(--campo);padding:9px;border:1px solid var(--borda-campo);border-radius:var(--canto-campo)}
+input,select{display:block;margin-top:4px;width:100%;font-size:1rem}
+label{min-width:0}
+button{cursor:pointer;padding:6px 12px}
+button:hover,button[aria-pressed=true]{background:var(--realce)}
+:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+#atalhos,.linha{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.erro{display:block;color:var(--erro)}
+strong{color:var(--destaque);font-size:1.32rem}
+section{overflow-wrap:anywhere}
+@media(max-width:550px){main,header{padding:12px}section{padding:14px}button{font-size:.88rem;padding:7px}#resumo{font-size:.84rem;padding:8px}}
+#resultado{margin-top:14px}
+#avisos{font-size:.93rem;color:var(--texto-suave)}
+#abas button[aria-pressed=true]{border-color:var(--destaque)}
+#abas{border-bottom:1px solid var(--borda);padding-bottom:12px}
+input[type=radio]{width:auto;display:inline;accent-color:var(--destaque)}
+.rolagem{overflow:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+th,td{padding:8px 12px;border-bottom:1px solid var(--borda)}
+th{font-size:.9rem;color:var(--texto-suave)}
+tr[aria-current]{background:var(--realce);font-weight:600}
+tr[aria-current] td:first-child{border-left:3px solid var(--destaque)}
+@media(max-width:550px){th,td{font-size:.82rem;padding:7px 5px}}
+#resumo{scroll-margin-top:80px}
+html{scroll-padding-top:100px}
+#avisos:not(:empty){border-left:2px solid var(--borda-campo);padding-left:12px;margin-top:10px}
+#resultado:empty{margin:0}
+#resumo{overflow-wrap:anywhere}
+#resultado{text-wrap:balance}
+@media(max-width:550px){
+  #atalhos{display:grid;grid-template-columns:repeat(3,1fr)}
+  #resultado strong{font-size:1.13rem}
+}

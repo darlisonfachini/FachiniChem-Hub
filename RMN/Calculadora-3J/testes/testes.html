@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Testes do cálculo de ³J</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    li { padding: 4px 0; }
+    .passou::marker { content: "✔ "; color: #1a7f37; }
+    .falhou::marker { content: "✘ "; color: #b42318; }
+    .falhou, .resumo-falhou { color: #b42318; }
+    .resumo-passou { color: #1a7f37; }
+  </style>
+</head>
+<body>
+  <h1>Testes do cálculo de ³J</h1>
+  <p id="resumo"></p>
+  <ol id="lista"></ol>
+  <script src="../dados/moleculas.js"></script>
+  <script src="../js/calculo.js"></script>
+  <script src="../js/simetria.js"></script>
+  <script src="../js/openchemlib.js"></script>
+  <script src="../js/openchemlib-dados.js"></script>
+  <script src="../js/validacao.js"></script>
+  <script src="../js/conformeros.js"></script>
+  <script src="../js/isomeros.js"></script>
+  <script src="referencia_rdkit.js"></script>
+  <script src="testes.js"></script>
+</body>
+</html>

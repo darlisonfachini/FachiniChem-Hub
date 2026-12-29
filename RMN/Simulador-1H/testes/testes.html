@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testes do Simulador de ¹H</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    li { padding: 4px 0; overflow-wrap: anywhere; }
+    .passou::marker { content: "✔ "; color: #1a7f37; }
+    .falhou::marker { content: "✘ "; color: #b42318; }
+    .falhou { color: #b42318; }
+    #galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    figure { margin: 0; border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
+    svg { display: block; width: 100%; height: auto; }
+    text { font-size: 11px; fill: #555; }
+  </style>
+</head>
+<body>
+  <h1>Testes do Simulador de ¹H</h1>
+  <p id="resumo">Rodando...</p>
+  <h2>Sistemas conhecidos</h2>
+  <div id="galeria"></div>
+  <h2>Testes</h2>
+  <ol id="lista"></ol>
+  <script src="../js/bibliotecas/openchemlib.js"></script>
+  <script src="../js/spins.js"></script>
+  <script src="../js/sinais.js"></script>
+  <script src="../js/grafico.js"></script>
+  <script src="../js/molecula.js"></script>
+  <script src="../js/estrutura.js"></script>
+  <script src="../js/saida.js"></script>
+  <script src="../js/ambiente.js"></script>
+  <script src="../js/deslocamento.js"></script>
+  <script src="../dados/deslocamentos.js"></script>
+  <script src="../js/previsao.js"></script>
+  <script src="referencia.js"></script>
+  <script src="testes.js"></script>
+  <script>
+    const mostrar = (nome, grupos, J, campo, de, ate) => {
+      const [L, A] = [320, 130];
+      const y = Spins.curva(Spins.linhas(grupos, J, campo).linhas, { campo, largura: 1, de, ate, pontos: 4 * L });
+      const topo = Math.max(...y);
+      const d = Array.from(y, (v, k) => `${k ? "L" : "M"}${(k / 4).toFixed(2)} ${(A - (v / topo) * (A - 8)).toFixed(1)}`).join("");
+      const marcas = [de, (de + ate) / 2, ate].map((ppm, i) =>
+        `<text x="${(i * L) / 2}" y="${A + 16}" text-anchor="${["start", "middle", "end"][i]}">${ppm.toFixed(2).replace(".", ",")}</text>`);
+      const figura = document.createElement("figure");
+      figura.innerHTML = `<figcaption>${nome}, ${campo} MHz</figcaption><svg viewBox="0 0 ${L} ${A + 20}"><path d="${d}" fill="none" stroke="#c2410c"/>${marcas.join("")}</svg>`;
+      document.getElementById("galeria").append(figura);
+    };
+    const [abx, aaxx] = REFERENCIA;
+    const AB_REAL = [hs(7.2, 7.06), matriz(2, [[0, 1, 8.5]])];
+    for (const campo of [60, 400]) {
+      mostrar("AB", ...AB_REAL, campo, 7.4, 6.86);
+      mostrar("ABX, parte AB", hs(...abx.deltas), abx.J, campo, 7.55, 6.97);
+      mostrar("AA′XX′, um lado", hs(...aaxx.deltas), aaxx.J, campo, campo === 60 ? 7.5 : 7.3, campo === 60 ? 6.65 : 7.2);
+      mostrar("Etila, CH₂", ...ETILA, campo, campo === 60 ? 4.6 : 4.2, campo === 60 ? 3.64 : 4.04);
+    }
+    const resultados = rodarTestes();
+    for (const { nome, erro } of resultados) {
+      const item = document.createElement("li");
+      item.className = erro ? "falhou" : "passou";
+      item.textContent = erro ? `${nome}: ${erro}` : nome;
+      document.getElementById("lista").append(item);
+    }
+    const falhas = resultados.filter((r) => r.erro).length;
+    document.getElementById("resumo").textContent = `${resultados.length} testes, ${falhas} falhas`;
+  </script>
+</body>
+</html>

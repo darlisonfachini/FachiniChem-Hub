@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testes do Visualizador de RMN 2D</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    li { padding: 4px 0; overflow-wrap: anywhere; }
+    .passou::marker { content: "✔ "; color: #1a7f37; }
+    .falhou::marker { content: "✘ "; color: #b42318; }
+    .falhou { color: #b42318; }
+  </style>
+</head>
+<body>
+  <h1>Testes do Visualizador de RMN 2D</h1>
+  <p id="resumo">Rodando...</p>
+  <ol id="lista"></ol>
+  <script src="../js/comum.js"></script>
+  <script src="../js/zip.js"></script>
+  <script src="../js/experimento.js"></script>
+  <script src="../js/fid.js"></script>
+  <script src="../js/bruker.js"></script>
+  <script src="../js/jcamp.js"></script>
+  <script src="../js/contorno.js"></script>
+  <script src="../js/picos.js"></script>
+  <script src="../js/leitura.js"></script>
+  <script src="../js/correlacoes.js"></script>
+  <script src="../dados/exemplo.js"></script>
+  <script src="testes.js"></script>
+  <script>
+    rodarTestes().then((resultados) => {
+      for (const { nome, erro } of resultados) {
+        const item = document.createElement("li");
+        item.className = erro ? "falhou" : "passou";
+        item.textContent = erro ? `${nome}: ${erro}` : nome;
+        document.getElementById("lista").append(item);
+      }
+      const falhas = resultados.filter((r) => r.erro).length;
+      document.getElementById("resumo").textContent = `${resultados.length} testes, ${falhas} falhas`;
+    });
+  </script>
+</body>
+</html>

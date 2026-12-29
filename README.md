@@ -1,0 +1,31 @@
+# FachiniChem Hub
+
+Ferramentas de química fundamental, RMN e cálculo que rodam no navegador. Para usar, abra `Hub/index.html` com dois cliques. Mantenha as pastas como estão, porque as páginas se acham pelo caminho.
+
+| Pasta | Ferramenta |
+|---|---|
+| [Hub](Hub) | Página inicial |
+| **Quimica fundamental** | |
+| [Perfil-Molecular](Quimica%20fundamental/Perfil-Molecular) | Perfil Molecular |
+| [Solucoes](Quimica%20fundamental/Solucoes) | Soluções, pH e tampão |
+| [Reacoes-Quimicas](Quimica%20fundamental/Reacoes-Quimicas) | Reações Químicas |
+| **RMN** | |
+| [Calculadora-3J](RMN/Calculadora-3J) | Calculadora de ³J |
+| [Processador-Espectral](RMN/Processador-Espectral) | Processador Espectral |
+| [Simulador-1H](RMN/Simulador-1H) | Simulador de ¹H |
+| [Preditor-13C](RMN/Preditor-13C) | Preditor de ¹³C |
+| [Verificador-Estrutura](RMN/Verificador-Estrutura) | Verificador de Estrutura |
+| [Busca-Espectros](RMN/Busca-Espectros) | Busca de Espectros |
+| [Visualizador-2D](RMN/Visualizador-2D) | Visualizador de RMN 2D |
+| [Solventes-Impurezas](RMN/Solventes-Impurezas) | Solventes e impurezas |
+| [Conversor-RMN](RMN/Conversor-RMN) | Conversor de RMN |
+| **Calculadoras** | |
+| [Calculadora-Cientifica](Calculadoras/Calculadora-Cientifica) | Calculadora Científica |
+| [Calculo-Diferencial-Integral](Calculadoras/Calculo-Diferencial-Integral) | Cálculo diferencial e integral |
+| [Algebra-Linear](Calculadoras/Algebra-Linear) | Álgebra linear |
+| [Conversoes](Calculadoras/Conversoes) | Conversões |
+| [EDO](Calculadoras/EDO) | Equações diferenciais |
+| **Fora de quadro** | |
+| [Tabela-Periodica](Tabela-Periodica) | Tabela Periódica |
+
+Cada pasta tem o próprio README, com o uso, os testes e as licenças. Para acrescentar uma ferramenta, veja [Hub/README.md](Hub/README.md).

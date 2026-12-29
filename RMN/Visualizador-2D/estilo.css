@@ -1,0 +1,107 @@
+/* As cores e a letra vêm de visual/tema.css. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; line-height: 1.45; }
+header, main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 0; }
+header p { margin: 0; color: var(--texto-suave); }
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+.painel { min-width: 0; padding: 16px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+#soltar { border-style: dashed; }
+#soltar.sobre { border-color: var(--destaque); background: var(--realce); }
+#mensagem { margin: 10px 0 0; overflow-wrap: anywhere; }
+#mensagem:empty { display: none; }
+.erro { color: var(--erro); font-weight: 600; }
+#falhas { margin: 8px 0 0; padding-left: 20px; color: var(--texto-suave); overflow-wrap: anywhere; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acoes p { margin: 0; }
+.direita { margin-left: auto; }
+.dica { margin: 8px 0 0; color: var(--texto-suave); font-size: .9rem; }
+.dica:empty { display: none; }
+
+button, select, textarea, input[type="text"], input[type="number"] {
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto-campo);
+  color: var(--texto);
+  font: inherit;
+}
+button { min-height: 40px; padding: 8px 12px; background: var(--campo); cursor: pointer; }
+button:hover:enabled { background: var(--realce); }
+button:disabled { opacity: .55; cursor: default; }
+button[aria-pressed="true"] { border-color: var(--destaque); background: var(--realce); }
+select, input[type="text"], input[type="number"] { min-width: 0; padding: 7px 8px; background: var(--campo); }
+input[type="checkbox"], input[type="radio"] { width: 1.15em; height: 1.15em; margin: 0; accent-color: var(--destaque); }
+input[type="range"] { accent-color: var(--destaque); }
+:is(button, select, textarea, input, #mapa):focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+#itens { max-height: 40vh; margin: 0; padding: 4px; overflow-y: auto; list-style: none; }
+#itens li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 3px 0; }
+#itens button { text-align: left; overflow-wrap: anywhere; }
+#itens span { color: var(--texto-suave); }
+
+.titulo-linha { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.titulo-linha button { margin-top: -6px; }
+#familias { margin: 4px 0 12px; }
+#fichas { display: flex; flex-wrap: wrap; gap: 10px; }
+.ficha { display: flex; align-items: stretch; max-width: 100%; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); background: var(--campo); }
+.ficha.ativa { border-color: var(--destaque); }
+.ficha > label { display: flex; align-items: center; padding: 0 4px 0 12px; cursor: pointer; }
+.ficha button { border: 0; background: none; }
+.ficha .nome { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.ficha .nome i, #ch2 i { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 3px; }
+.ficha .nome i + i { margin-left: -5px; }
+.ficha small { color: var(--texto-suave); font-size: .85rem; }
+.ficha .fechar { color: var(--texto-suave); }
+
+.topo-quadro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.leitura { min-height: 1.5em; margin: 0; font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#mapa { position: relative; height: clamp(420px, 68vh, 900px); overflow: hidden; border-radius: var(--canto-campo); background: var(--fundo); }
+#mapa canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#mapa .frente { cursor: crosshair; touch-action: pan-y; }
+#mapa[data-modo="marcar"] .frente { cursor: copy; }
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 12px; }
+.controles label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; color: var(--texto-suave); }
+.controles select { max-width: 240px; }
+.controles b { color: var(--texto); }
+.nivel input { width: 200px; }
+.nivel output { min-width: 4em; color: var(--texto); font-variant-numeric: tabular-nums; }
+#quadro:fullscreen { display: flex; flex-direction: column; overflow-y: auto; border: 0; border-radius: 0; }
+#quadro:fullscreen #mapa { flex: 1; height: auto; min-height: 260px; }
+#quadro:fullscreen .dica { display: none; }
+
+fieldset { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
+legend { padding: 0 0 6px; }
+#ch2 { padding: 10px 12px; border: 1px dashed var(--destaque); border-radius: var(--canto-campo); }
+#ch2 legend { padding: 0 6px; }
+#ch2 label, .marcavel, .acoes label { display: inline-flex; align-items: center; gap: 7px; margin-right: 14px; }
+.acoes label { margin-right: 4px; }
+
+.rolagem { max-height: 70vh; margin-top: 10px; overflow: auto; }
+table { width: 100%; min-width: 700px; border-collapse: collapse; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: middle; }
+th { position: sticky; top: 0; background: var(--painel); color: var(--texto-suave); font-size: .85rem; font-weight: 600; }
+td { font-variant-numeric: tabular-nums; }
+td:first-child button { min-width: 2.8em; padding: 4px 8px; }
+td input[type="text"] { width: 100%; }
+tbody tr.escolhida { background: var(--realce); }
+tr.apagada td:nth-child(-n+5) { color: var(--texto-suave); }
+
+textarea { display: block; width: 100%; margin-top: 12px; padding: 10px; background: var(--campo); line-height: 1.6; resize: vertical; }
+.campos label { display: inline-grid; gap: 4px; color: var(--texto-suave); font-size: .9rem; }
+.calibrar { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; }
+.calibrar label { display: flex; align-items: center; gap: 8px; }
+.calibrar input { width: 6.5em; }
+.marcavel { margin: 4px 0 12px; }
+.controle { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.controle label { flex: none; width: 7.5em; }
+.controle input[type="range"] { flex: 1; min-width: 0; }
+.controle input[type="number"] { width: 6em; }
+
+@media (max-width: 560px) {
+  header, main { padding-left: 10px; padding-right: 10px; }
+  .painel { padding: 10px; }
+  .direita { margin-left: 0; }
+  .nivel input { width: 150px; }
+}

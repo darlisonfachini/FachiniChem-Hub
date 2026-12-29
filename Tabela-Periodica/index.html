@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabela Periódica · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<nav class="volta"><a href="../Hub/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><b>FachiniChem <span>Hub</span></b></a></nav>
+<header class="topo">
+<div class="figura-topo"><svg viewBox="0 0 320 150" fill="none" stroke-width="2.5" aria-hidden="true"><path stroke="#F1F0EE" d="M19 12h31v39h159V12h92v99H19zM19 81h282M50 51v60m159-60v60m-126-60v60m32-60v60m31-60v60m31-60v60m63-99v99m30-99v99"/><path stroke="#A3A09B" d="M83 125h187M83 138h187"/><path stroke="#FF9B71" d="M115 51h31v30h-31z"/></svg></div>
+<h1>Tabela Periódica</h1>
+<p>Explore as propriedades dos 118 elementos.</p>
+</header>
+<main>
+<div class="linha modos" id="modos">
+<button data-modo="propriedades">Propriedades</button>
+<button data-modo="eletrons">Elétrons</button>
+<button data-modo="isotopos">Isótopos</button>
+<button data-modo="rmn">Núcleos de RMN</button>
+<button id="fontes">Fontes</button>
+</div>
+<section class="controles">
+<div class="linha">
+<form id="pesquisa">
+<label>Nome, símbolo ou Z<input id="busca" type="search" placeholder="Ex. ferro, Fe ou 26" list="nomes"></label>
+<datalist id="nomes"></datalist>
+<button type="submit">Buscar</button>
+</form>
+<div id="opcoes" class="linha">
+<label>Colorir por<select id="propriedade"><option value="familia">Família</option></select></label>
+<label>Temperatura<select id="termica"><option>K</option><option>°C</option></select></label>
+<label>Energia<select id="energia"><option>kJ/mol</option><option>eV</option></select></label>
+<div id="faixa" class="linha" hidden>
+<label>Escala<select id="escala"><option>Linear</option><option>Logarítmica</option></select></label>
+<label>Mínimo<input id="minimo" inputmode="decimal"></label>
+<label>Máximo<input id="maximo" inputmode="decimal"></label>
+</div>
+</div>
+<div data-controle="isotopos" class="linha" hidden>
+<label>Isótopos<select id="naturais"><option>Só naturais</option><option>Todos</option></select></label>
+<label>Ordenar por<select id="ordem"><option>Número de massa</option><option>Meia-vida crescente</option></select></label>
+</div>
+<div data-controle="rmn" class="linha" hidden>
+<label>¹H em MHz<input id="campo" value="400" inputmode="decimal"></label>
+<label>Mostrar<select id="medida"><option>Frequência</option><option>Receptividade relativa a ¹³C</option></select></label>
+<div id="erroCampo" role="alert"></div>
+</div>
+</div>
+<div id="erroBusca" role="alert"></div>
+<div id="erroFaixa" role="alert"></div>
+<div id="temperatura" class="linha">
+<label>Estado a 1 atm<input type="range" id="controle" min="0" max="6000" step="0.01" value="298.15"></label>
+<label>K<input id="kelvin" inputmode="decimal" value="298,15"></label>
+<label>°C<input id="celsius" inputmode="decimal" value="25"></label>
+<small>S sólido · L líquido · G gás · ? desconhecido</small>
+<div id="erroTemperatura" role="alert"></div>
+</div>
+</section>
+<div id="legenda" class="linha"></div>
+<div class="layout">
+<section class="area">
+<div id="resumo" aria-hidden="true"></div>
+<div id="rolagem"><div id="grade" aria-label="Elementos"></div></div>
+<p>Use as setas para explorar e Enter ou clique para fixar. Selecione um grupo ou período para destacá-lo.</p>
+</section>
+<aside id="painel" aria-label="Elemento selecionado"></aside>
+</div>
+<section class="bloco" id="tendencia">
+<div class="linha"><h2 id="tituloGrafico"></h2><button id="baixar">Baixar propriedade em CSV</button></div>
+<p><span id="tipoEscala">Escala linear</span> · Passe o mouse ou use as setas para ler a curva.</p>
+<output id="leitura"></output>
+<div class="deslizar"><svg viewBox="0 0 930 275" tabindex="0" role="slider" aria-label="Número atômico" aria-valuemin="1" aria-valuemax="118" id="curva"></svg></div>
+</section>
+<section class="bloco">
+<div class="linha"><h2>Comparar elementos</h2><div class="linha" id="lista"></div><button id="baixarGrupo">Baixar comparação em CSV</button></div>
+<div id="comparacao" class="deslizar"></div>
+</section>
+<dialog id="origens"><form method="dialog"><button>Fechar</button></form><h2>Fontes e licença</h2><p>Os dados vêm do pacote <a href="https://github.com/lmmentel/mendeleev" target="_blank" rel="noreferrer">mendeleev 1.4.0</a>, de Lukasz Mentel, que reúne valores publicados.</p>
+<div class="deslizar">
+<table class="fontes">
+<tr><th>Dado</th><th>Origem declarada pelo pacote</th></tr>
+<tr><td>Massa atômica</td><td>IUPAC (Meija e colaboradores, 2016, e tabelas da comissão)</td></tr>
+<tr><td>Fusão, ebulição</td><td>CRC Handbook of Chemistry and Physics, 2016</td></tr>
+<tr><td>Densidade, calor específico, crosta, mar, raio de van der Waals</td><td>CRC Handbook of Chemistry and Physics, 2014</td></tr>
+<tr><td>Eletronegatividade de Pauling; de Allen</td><td>CRC Handbook, 2014; Mann e colaboradores, 2000</td></tr>
+<tr><td>Raio covalente; raio atômico</td><td>Cordero e colaboradores, 2008; Slater, 1964</td></tr>
+<tr><td>Raios iônicos</td><td>Shannon, 1976</td></tr>
+<tr><td>Afinidade eletrônica</td><td>CRC Handbook, 2014, e Andersen, 2004, com as trocas abaixo</td></tr>
+<tr><td>Energias de ionização; condutividade térmica; ano da descoberta</td><td>O pacote não declara a origem no banco</td></tr>
+<tr><td>Isótopos: abundância, meia-vida, spin, decaimento</td><td>NUBASE2020 (Kondev e colaboradores, 2021)</td></tr>
+<tr><td>Fator g; momento de quadrupolo</td><td>Stone, 2014 e 2019; Stone, 2013 e 2021</td></tr>
+<tr><td>Estados de oxidação comuns</td><td>Wikipédia em inglês, "Oxidation state" (CC BY-SA 4.0)</td></tr>
+<tr><td>Frequência relativa Ξ</td><td>IUPAC (Harris e colaboradores, <em>Pure Appl. Chem.</em> 2001, 73, 1795)</td></tr>
+<tr><td>Nomes em português</td><td>Lista própria do FachiniChem Hub</td></tr>
+</table>
+</div>
+<h3>O que mudamos</h3>
+<ul>
+<li>Afinidade eletrônica de Ga, In, La, Ce, Pr, Nd, Eu, Tb, Dy, Lu, Hf, Re, Os, Tl, At, Th e U: trocada pela medida mais nova, da <a href="https://en.wikipedia.org/wiki/Electron_affinity_(data_page)" target="_blank" rel="noreferrer">lista da Wikipédia em inglês</a>. Valores negativos ou só calculados foram retirados.</li>
+<li>Condutividade térmica de K e Br: trocada pela da <a href="https://en.wikipedia.org/wiki/Thermal_conductivities_of_the_elements_(data_page)" target="_blank" rel="noreferrer">lista da Wikipédia em inglês</a>. A do Te foi retirada, porque depende da direção do cristal (de 1,97 a 3,38 W/(m·K)).</li>
+<li>Raio atômico de He, Ne e Ar: retirado, por não ter fonte conhecida.</li>
+<li>Densidade do potássio: 0,862 g/cm³. Densidades previstas (At e Z acima de 99) foram retiradas.</li>
+<li>Eletronegatividade de Allen: o pacote dá a energia de configuração em eV; a página a converte com o fator 2,30016 por rydberg.</li>
+<li>La e Ac estão no bloco f; Lu e Lr, no bloco d. A partir do Z 109, a família é “indefinida”.</li>
+<li>“Estável” é o isótopo que ocorre na natureza e não tem meia-vida medida.</li>
+</ul>
+<h3>Licença do mendeleev</h3>
+<pre>The MIT License (MIT)
+
+Copyright (c) 2015 Lukasz Mentel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></dialog>
+</main>
+<script src="js/dados-elementos.js"></script>
+<script src="js/dados-isotopos.js"></script>
+<script src="js/dados-nucleos.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/formato.js"></script>
+<script src="js/eletrons.js"></script>
+<script src="js/isotopos.js"></script>
+<script src="js/rmn.js"></script>
+<script src="js/comparar.js"></script>
+<script src="js/resumo.js"></script>
+<script src="js/tela.js"></script>
+</body>
+</html>

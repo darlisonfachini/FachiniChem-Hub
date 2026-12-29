@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora Científica · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="js/bibliotecas/mathlive-fonts.css">
+<link rel="stylesheet" href="js/bibliotecas/mathlive-static.css">
+<link rel="stylesheet" href="js/bibliotecas/jsxgraph.css">
+<link rel="stylesheet" href="estilo.css">
+<body>
+<nav class="volta com-quadro" aria-label="Voltar">
+  <a href="../../Hub/index.html#calculadora-cientifica" title="Voltar para Calculadoras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Calculadoras</a>
+  <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo"><div class="figura-topo"><svg viewBox="0 0 320 150" fill="none" stroke-width="3" aria-hidden="true"><path stroke="#A3A09B" d="M35 90H290"/><path stroke="#FF9B71" stroke-dasharray="6 6" d="M193 12V140"/><path stroke="#FF9B71" d="M37 99Q178 102 183 140M203 10Q210 73 286 78"/><rect x="76" y="27" width="93" height="86" rx="12" stroke="#F1F0EE" fill="var(--fundo)"/><path stroke="#F1F0EE" d="M91 51l12 38M119 54q-9 0-9 16t9 16 9-16-9-16M137 62l10-8v32"/></svg></div>
+<h1>Calculadora Científica</h1><p>Calcule com constantes físicas e explore funções reais.</p></header>
+<main>
+<div role="tablist" aria-label="Calculadoras"><button role="tab" id="aba1" aria-selected="true" aria-controls="cientifica">Calculadora Científica</button><button role="tab" id="aba2" aria-selected="false" aria-controls="analise">Funções</button></div>
+<div id="cientifica" role="tabpanel" aria-labelledby="aba1">
+<section>
+<div class="linha"><label>Ângulo <select id="angulo"><option value="graus">Graus</option><option value="radianos">Radianos</option><option value="grados">Grados</option></select></label><label>Formato <select id="modo"><option value="normal">Normal</option><option value="fixo">Fixo</option><option value="cientifico">Científico</option><option value="engenharia">Engenharia</option></select></label>
+<label id="rotuloCasas" hidden><span></span> <input id="casas" value="4" size="2" inputmode="numeric"></label><button id="forma">Alternar forma</button></div>
+<label for="campo">Expressão</label><math-field id="campo" aria-label="Expressão"></math-field>
+<div id="visor" role="status"><span id="exato"></span><strong id="resultado"></strong></div>
+<div id="erro" role="alert"></div><div id="espera" role="status"></div><div id="usadas"></div><div class="atalhos"><button id="constante">Constante</button><button id="ans">Ans</button><button id="grau">°</button><button id="minutos">′</button><button id="segundos">″</button></div>
+<form id="teclas"></form>
+<small>Use ponto e vírgula entre argumentos, como mdc(12;18). Até 10³⁰⁸, com cerca de 15 algarismos de precisão.</small>
+<div class="linha"><label>Memória <select id="letra"></select></label><button id="guardar">Guardar em…</button><button id="usar">Inserir letra</button></div>
+<div id="exemplosContas"></div><details><summary>Histórico</summary><div id="historico"></div></details>
+<details><summary>Polar ↔ retangular</summary><form id="polar">
+<label>Converter <select id="direcao"><option>Retangular → polar</option><option>Polar → retangular</option></select></label>
+<div class="linha"><label><span id="primeira">x</span> <input id="a" size="7"></label><label><span id="segunda">y</span> <input id="b" size="7"></label><button type="submit">Converter</button></div><output id="coordenadas"></output></form></details></section>
+<aside><h2>Constantes</h2>
+<label>Buscar por nome, símbolo ou código<input id="busca" type="search" placeholder="Avogadro, Nₐ ou 01"></label>
+<label>Algarismos significativos das constantes<input id="precisao" inputmode="numeric" placeholder="Todos"></label>
+<div role="alert" id="erroPrecisao"></div>
+<small>De 1 a 15 ou vazio para usar todos. Só as constantes são arredondadas antes da conta. O resultado mantém sua precisão.</small>
+<p>A calculadora não faz conta com unidades. Confira se as suas combinam com as das constantes.</p>
+<div id="lista"></div><small>CODATA 2022, NIST</small></aside></div>
+<div id="analise" role="tabpanel" aria-labelledby="aba2" hidden>
+<section><form id="entrada">
+<label for="funcao">Função real · ângulos em radianos</label>
+<math-field id="funcao" aria-label="Função real"></math-field>
+<div class="linha"><button type="submit" id="analisar">Analisar</button><button type="button" id="cancelar">Cancelar</button><span id="estado" role="status"></span></div>
+<div id="entendi"></div>
+<div class="linha"><label>Variável <select id="variavel"><option>x</option></select></label><div id="parametros" class="linha"></div></div>
+</form><div id="exemplosFuncoes"></div>
+<button id="abrir">Abrir todos</button> <button id="fechar">Fechar todos</button></section>
+<section><h2>Domínio</h2><div id="dominio"></div></section>
+<section><h2>Zeros e f(0)</h2><div id="zeros"></div></section>
+<section><h2>Quadro de sinais</h2><div id="sinais"></div></section>
+<section><h2>Assíntotas, furos e saltos</h2><div id="assintotas"></div></section>
+<section><h2>Limites</h2>
+<form id="tendencia" class="linha"><label for="ponto" id="tende">x →</label><math-field id="ponto" aria-label="Ponto do limite">2</math-field><button type="button" id="mais">∞</button><button type="button" id="menos">−∞</button>
+<label>Lado <select id="lado"><option value="0">Ambos</option><option value="-1">Esquerda</option><option value="1">Direita</option></select></label><button type="submit">Calcular limite</button></form><div id="limite"></div></section>
+<section><h2>Gráfico</h2><form id="faixa" class="linha">
+<label>De <input id="inicio" size="6" value="-10"></label><label>Até <input id="fim" size="6" value="10"></label>
+<button type="submit">Desenhar</button><button type="button" id="aproximar" aria-label="Aproximar">+</button><button type="button" id="afastar" aria-label="Afastar">−</button></form>
+<div id="curva"></div></section>
+<section><h2>Tabela de valores</h2><form class="linha" id="intervalo">
+<label>Início <input id="primeiro" size="6" value="-5"></label><label>Fim <input id="ultimo" size="6" value="5"></label>
+<label>Passo <input id="passo" size="6" value="1"></label><button type="submit">Gerar tabela</button></form><small>Até 200 linhas</small><div id="tabela"></div></section></div>
+</main>
+<script src="js/bibliotecas/python-dados.js"></script>
+<script src="js/python-modulos.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/bibliotecas/mathlive.min.js"></script>
+<script src="js/bibliotecas/leitor-latex.js"></script>
+<script src="js/dados-constantes.js"></script>
+<script src="js/constantes.js"></script>
+<script src="js/escrita.js"></script>
+<script src="js/cientifica.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/operacoes.js"></script>
+<script src="js/bibliotecas/jsxgraphcore.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/tela.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+# Espectros reais não entram no Git
+*.dx
+*.jdx
+*.zip
+__pycache__/
+graphify-out/

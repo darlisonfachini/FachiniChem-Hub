@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de ¹H · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="busca/busca.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 160 75"><path d="M10 68H150" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round"/><path d="M34 64V46M42 64V20M50 64V20M58 64V46M108 64V37M117 64V12M126 64V37" fill="none" stroke="#FF9B71" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <h1>Simulador de ¹H</h1>
+    <p>Monte um espectro a partir de uma molécula ou dos seus próprios δ e J.</p>
+    <div class="entrada">
+      <div class="alternar" role="tablist" aria-label="De onde vêm os sinais">
+        <button type="button" role="tab" id="aba-molecula" aria-controls="painel-molecula" aria-selected="true">Molécula</button>
+        <button type="button" role="tab" id="aba-sinais" aria-controls="painel-sinais" aria-selected="false" tabindex="-1">Meus sinais</button>
+      </div>
+      <form id="form-busca" class="so-molecula">
+        <label class="so-leitor" for="busca">Molécula: nome, SMILES, InChI, InChIKey ou número CAS</label>
+        <input id="busca" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nome, SMILES, InChI, InChIKey ou CAS" aria-describedby="dica-busca">
+        <button type="submit" class="principal">Simular</button>
+      </form>
+    </div>
+    <div class="exemplos so-molecula"><span>Exemplos:</span><span id="exemplos-molecula"></span></div>
+    <p id="dica-busca" class="dica so-molecula">Também dá para colar ou arrastar até aqui um arquivo MOL. Nome, CAS e InChIKey são enviados ao OPSIN e ao PubChem; o resto fica no seu computador.</p>
+    <p id="achado" class="so-molecula" role="status"></p>
+    <p id="erro-busca" class="erro so-molecula" role="alert"></p>
+    <div id="opcoes-busca" class="so-molecula"></div>
+  </header>
+
+  <main>
+    <div id="painel-sinais" role="tabpanel" aria-labelledby="aba-sinais" hidden>
+    <section id="sinais" class="painel" aria-labelledby="titulo-sinais">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-sinais">Sinais</h2>
+        <button type="button" id="acrescentar">+ Sinal</button>
+      </div>
+      <div class="exemplos"><span>Exemplos:</span><span id="exemplos"></span></div>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th scope="col">Sinal</th><th scope="col">δ (ppm)</th><th scope="col">Nº de H</th><th><span class="so-leitor">Remover</span></th></tr></thead>
+          <tbody id="linhas-sinais"></tbody>
+        </table>
+      </div>
+      <p id="erro-sinais" class="erro" role="alert"></p>
+    </section>
+
+    <section id="acoplamentos" class="painel" aria-labelledby="titulo-acoplamentos">
+      <h2 id="titulo-acoplamentos">Acoplamentos J (Hz)</h2>
+      <div class="rolagem"><table id="tabela-j"></table></div>
+      <p class="dica">Vazio quer dizer que os dois sinais não se acoplam. H com o mesmo δ e o mesmo J com todos os vizinhos, como os de um CH₃, ficam em um sinal só.</p>
+      <p id="erro-j" class="erro" role="alert"></p>
+    </section>
+    </div>
+
+    <section id="espectro" class="painel" aria-labelledby="titulo-espectro">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-espectro">Espectro simulado</h2>
+        <div class="alternar" role="group" aria-label="Modo do espectro">
+          <button type="button" id="um-campo" aria-pressed="true">Um campo</button>
+          <button type="button" id="comparar" aria-pressed="false">Comparar campos</button>
+        </div>
+      </div>
+      <div class="controles">
+        <label id="rotulo-campo">Campo <select id="campo"></select></label>
+        <label>Largura (Hz) <input id="largura" inputmode="decimal" value="1,0" size="4"></label>
+        <label id="rotulo-integral"><input type="checkbox" id="integral"> Integral</label>
+        <label id="rotulo-esconder" class="so-molecula"><input type="checkbox" id="esconder"> Esconder OH, NH e SH</label>
+        <span class="faixa" id="faixa">
+          <label><span id="rotulo-de">De</span> <input id="de" inputmode="decimal" size="5"></label>
+          <label>a <input id="ate" inputmode="decimal" size="5"></label> ppm
+          <button type="button" id="ver-tudo" disabled>Ver tudo</button>
+        </span>
+      </div>
+      <p id="erro-controles" class="erro" role="alert"></p>
+      <div id="grafico"></div>
+      <div id="graficos" hidden></div>
+      <p id="dica-zoom" class="dica">Arraste sobre o espectro para ampliar. Dois cliques voltam ao todo.</p>
+      <div id="avisos"></div>
+    </section>
+
+    <div id="painel-molecula" role="tabpanel" aria-labelledby="aba-molecula">
+      <section class="painel" aria-labelledby="titulo-molecula">
+        <div class="titulo-com-botao">
+          <h2 id="titulo-molecula">Molécula</h2>
+          <span id="abrir-com"></span>
+        </div>
+        <p class="dica">Passe o mouse em um sinal para ver o H.</p>
+        <div id="estrutura"></div>
+      </section>
+      <section id="ampliado" class="painel" aria-labelledby="titulo-zoom">
+        <h2 id="titulo-zoom">Zoom</h2>
+        <p class="dica">Arraste sobre o espectro para escolher outra região.</p>
+        <div id="grafico-zoom"></div>
+      </section>
+      <section id="previstos" class="painel" aria-labelledby="titulo-previstos">
+        <div class="titulo-com-botao">
+          <h2 id="titulo-previstos">Sinais previstos</h2>
+          <button type="button" id="editar">Editar em “Meus sinais”</button>
+        </div>
+        <p class="cuidado">Os δ são estimativas: compare com a faixa. Os J são valores típicos. Clique em um valor para corrigir.</p>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th scope="col">Sinal</th><th scope="col">H</th><th scope="col">δ (ppm)</th><th scope="col">Faixa provável</th><th scope="col">Confiança</th><th scope="col">Forma</th><th scope="col">J (Hz)</th><th scope="col">Nº de H</th></tr></thead>
+            <tbody id="linhas-previstos"></tbody>
+          </table>
+        </div>
+        <p id="erro-previstos" class="erro" role="alert"></p>
+        <div id="avisos-molecula"></div>
+        <p class="dica">Os δ vêm de espectros medidos em solventes diferentes, reunidos pelo nmrshiftdb2. A faixa vai do percentil 10 ao 90 dos H com a mesma vizinhança. A confiança é boa com faixa menor que 0,5 ppm e 8 exemplos ou mais.</p>
+      </section>
+    </div>
+
+    <section id="listagem" class="painel" aria-labelledby="titulo-listagem">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-listagem">Listagem de sinais</h2>
+        <label class="idioma">Idioma <select id="idioma"><option value="pt">Português</option><option value="en">English</option></select></label>
+      </div>
+      <textarea id="texto" readonly rows="3" aria-labelledby="titulo-listagem"></textarea>
+      <div class="baixar">
+        <button type="button" id="copiar" class="principal">Copiar texto</button>
+        <button type="button" id="baixar-png">Imagem PNG</button>
+        <button type="button" id="baixar-svg">Imagem SVG</button>
+        <button type="button" id="baixar-csv">Tabela CSV</button>
+        <button type="button" id="baixar-dx">Espectro JCAMP-DX</button>
+        <span id="aviso-copia" role="status"></span>
+      </div>
+      <p class="dica">O arquivo JCAMP-DX abre no Processador Espectral e em outros programas de RMN.</p>
+    </section>
+  </main>
+
+  <script src="js/bibliotecas/openchemlib.js"></script>
+  <script src="busca/inchi.js"></script>
+  <script src="busca/traducao.js"></script>
+  <script src="busca/busca.js"></script>
+  <script src="dados/deslocamentos.js"></script>
+  <script src="js/ambiente.js"></script>
+  <script src="js/deslocamento.js"></script>
+  <script src="js/previsao.js"></script>
+  <script src="js/spins.js"></script>
+  <script src="js/sinais.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/molecula.js"></script>
+  <script src="js/estrutura.js"></script>
+  <script src="js/pagina.js"></script>
+  <script src="js/aba-molecula.js"></script>
+  <script src="js/saida.js"></script>
+  <script src="js/painel-saida.js"></script>
+  <!-- O botão "Abrir com" vem do Hub. Sem a pasta dele ao lado, a página funciona sem o botão. -->
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+</body>
+</html>

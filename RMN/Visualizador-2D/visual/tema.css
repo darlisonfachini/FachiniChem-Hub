@@ -1,0 +1,83 @@
+/* Visual do FachiniChem Hub, igual em todas as ferramentas.
+   O original fica no repositório do Hub, em ferramentas/visual. Mude lá e copie a pasta para cada ferramenta. */
+@font-face {
+  font-family: "Geist Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(geist-latin-wght-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(geist-extra-wght-normal.woff2) format("woff2");
+  unicode-range: U+2070, U+2074-2079, U+2080-2089;
+}
+
+:root {
+  color-scheme: dark;
+  --fundo: #141312;
+  --painel: #1d1c1b;
+  --campo: #252423;
+  --realce: #353230;
+  --borda: #373533;
+  --borda-campo: #76716b;
+  --texto: #f1f0ee;
+  --texto-suave: #c9c5c0;
+  --destaque: #ff9b71;
+  --sobre-destaque: #1d1c1b;
+  --erro: #ff8f9c;
+  --letra: "Geist Variable", "Segoe UI", system-ui, sans-serif;
+  --canto: 12px;
+  --canto-campo: 8px;
+}
+
+body { background: var(--fundo); color: var(--texto); font-family: var(--letra); }
+
+/* Barra de volta, no topo da página. */
+.volta { border-bottom: 1px solid var(--borda); }
+.volta a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1200px;
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 0 20px;
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.volta svg { width: 18px; height: 18px; fill: none; stroke: var(--texto-suave); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease; }
+.volta span { color: var(--destaque); }
+.volta a:hover svg { transform: translateX(-3px); stroke: var(--destaque); }
+.volta a:focus-visible { outline: 2px solid var(--destaque); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .volta svg { transition: none; } }
+/* Ferramenta que fica dentro de um quadro: volta para ele, e o logo leva à página inicial. */
+.com-quadro { display: flex; justify-content: space-between; padding: 0 max(0px, (100% - 1200px) / 2); }
+.com-quadro a { margin: 0; white-space: nowrap; }
+@media (max-width: 460px) { .com-quadro .casa { display: none; } }
+
+/* A mesma figura da caixa do Hub, apagada, ao lado do título. */
+.topo { position: relative; padding-top: 28px; }
+.topo h1 { margin: 0 0 6px; color: var(--texto); font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; }
+.figura-topo { position: absolute; top: 14px; right: 20px; width: 170px; opacity: .5; pointer-events: none; }
+.figura-topo svg { display: block; width: 100%; height: auto; }
+@media (max-width: 799px) { .figura-topo { display: none; } }
+
+h2, h3, legend { color: var(--texto); font-weight: 600; letter-spacing: -0.01em; }
+
+/* Botão "Abrir com" (js/abrir-com.js, no Hub), ao lado do título de um painel. */
+.titulo-com-botao { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.abrir-com { position: relative; flex: none; margin: -6px 0 8px; }
+.abrir-com[hidden] { display: none; }
+.abrir-com summary { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--destaque); border-radius: var(--canto-campo); background: var(--campo); color: var(--destaque); font-weight: 600; white-space: nowrap; list-style: none; cursor: pointer; }
+.abrir-com summary::-webkit-details-marker { display: none; }
+.abrir-com summary:hover, .abrir-com a:hover { background: var(--realce); }
+.abrir-com summary:focus-visible, .abrir-com a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.abrir-com svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.abrir-com ul { position: absolute; z-index: 10; top: calc(100% + 6px); right: 0; width: min(320px, 78vw); margin: 0; padding: 6px; border: 1px solid var(--borda-campo); border-radius: var(--canto); background: var(--painel); box-shadow: 0 12px 32px rgb(0 0 0 / .5); list-style: none; }
+.abrir-com a { display: block; padding: 10px 12px; border-radius: var(--canto-campo); color: var(--texto); text-decoration: none; }
+.abrir-com small { display: block; color: var(--texto-suave); font-size: .875rem; }

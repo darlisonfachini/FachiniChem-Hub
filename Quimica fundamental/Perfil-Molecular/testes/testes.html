@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Testes do Perfil Molecular</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    li { padding: 4px 0; overflow-wrap: anywhere; }
+    .passou::marker { content: "✔ "; color: #1a7f37; }
+    .falhou::marker { content: "✘ "; color: #b42318; }
+    .falhou { color: #b42318; }
+  </style>
+</head>
+<body>
+  <h1>Testes do Perfil Molecular</h1>
+  <p id="resumo">Rodando...</p>
+  <ol id="lista"></ol>
+  <script src="../js/bibliotecas.js"></script>
+  <script src="../js/leitura.js"></script>
+  <script src="../js/representacoes.js"></script>
+  <script src="../js/estereo.js"></script>
+  <script src="../js/propriedades.js"></script>
+  <script src="../js/isotopos.js"></script>
+  <script src="../js/composicao.js"></script>
+  <script src="../js/modelo3d.js"></script>
+  <script src="../js/sinais.js"></script>
+  <script src="../js/servicos.js"></script>
+  <script src="../js/imagem.js"></script>
+  <script src="../js/bibliotecas/openchemlib.js"></script>
+  <script src="../js/bibliotecas/openchemlib-dados.js"></script>
+  <script src="../js/bibliotecas/inchi.js"></script>
+  <script src="../js/bibliotecas/rdkit.js"></script>
+  <script src="../js/bibliotecas/rdkit-wasm.js"></script>
+  <script src="referencia_rdkit.js"></script>
+  <script src="../testes/respostas_servicos.js"></script>
+  <script src="../testes/imagens_exemplo.js"></script>
+  <script src="testes.js"></script>
+</body>
+</html>

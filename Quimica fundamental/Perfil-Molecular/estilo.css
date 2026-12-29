@@ -1,0 +1,134 @@
+/* As cores e a letra vêm de visual/tema.css. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  line-height: 1.45;
+}
+
+header, main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 0; }
+main > * { min-width: 0; }
+@media (max-width: 899px) { main { grid-template-columns: 1fr; } }
+
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+header p { margin: 0; color: var(--texto-suave); }
+::placeholder { color: #a3a09b; opacity: 1; }
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.entrada { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.entrada > label:first-child { font-weight: 600; }
+.entrada textarea, .entrada input[type="text"] {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto-campo);
+  background: var(--campo);
+  color: var(--texto);
+  font-family: Consolas, monospace;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+/* O campo de arquivo fica escondido, mas ainda recebe o foco do teclado. */
+#arquivo { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#arquivo:focus-visible { outline: none; }
+.botao:has(+ #arquivo:focus-visible) { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+button, .botao {
+  padding: 8px 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto-campo);
+  background: var(--campo);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover:enabled, .botao:hover { background: var(--realce); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: default; }
+button[type="submit"] { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+button[type="submit"]:hover:enabled { background: #ffb899; }
+
+.exemplos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; color: var(--texto-suave); font-size: 0.9rem; }
+.exemplos button { padding: 3px 10px; border-radius: 999px; }
+
+.recado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+/* A classe acima não pode desfazer o `hidden`. */
+.recado[hidden] { display: none; }
+header .mensagem { min-height: 1.5em; color: var(--texto); overflow-wrap: anywhere; }
+header .mensagem.erro { color: var(--erro); font-weight: 600; }
+
+.painel { padding: 20px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+/* O editor desenha linhas pretas, então precisa de fundo branco. */
+#editor { height: 420px; border-radius: var(--canto-campo); overflow: hidden; background: #ffffff; }
+.dica { margin: 10px 0 0; color: var(--texto-suave); font-size: 0.9rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+#achados, #conferir, #estereo, #modelo, #sinais, #propriedades, #composicao, #oxidacao, #empirica { grid-column: 1 / -1; }
+/* Fundo branco: uma imagem transparente tem traços pretos. */
+#conferir img { display: block; max-width: 100%; max-height: 260px; border-radius: var(--canto-campo); background: #ffffff; }
+#conferir .aviso { margin: 0 0 12px; color: var(--destaque); font-weight: 600; }
+#modelo-texto { margin: 0 0 8px; }
+/* Baixo o bastante para sempre sobrar página onde rolar com o dedo. */
+#visor { position: relative; height: min(360px, 50vh); overflow: hidden; border-radius: var(--canto-campo); }
+#estereo .dica { margin: 0; }
+#estereo-atalho { margin: 0 0 12px; }
+#estereo-atalho a { color: var(--destaque); }
+.opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+.opcoes img { display: block; width: 100%; margin-bottom: 6px; border-radius: 4px; background: #ffffff; }
+
+.representacoes { margin: 0; }
+.representacoes dt { color: var(--texto-suave); font-size: 0.9rem; }
+.representacoes dd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 1.5em; margin: 2px 0 14px; }
+.representacoes dd.acoes { justify-content: flex-start; margin-top: 6px; }
+.representacoes dd.nomes { align-items: center; margin-top: -8px; }
+.representacoes .nomes .dica { flex: 1 1 200px; margin: 0; }
+.representacoes .ausente { color: var(--texto-suave); font-family: inherit; }
+.representacoes code { min-width: 0; overflow-wrap: anywhere; font-family: Consolas, monospace; }
+.representacoes dd button { flex: none; padding: 4px 10px; font-size: 0.9rem; }
+
+.propriedades { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 0; }
+.propriedades dt { color: var(--texto-suave); font-size: 0.9rem; }
+.propriedades dd { margin: 2px 0 0; }
+.propriedades dd.dica { font-size: 0.85rem; }
+
+#sinais-texto { margin: 0; }
+#sinais-avisos { margin: 0 0 12px; padding-left: 20px; color: var(--destaque); }
+#sinais-avisos:empty { display: none; }
+/* Fica à vista enquanto a lista de sinais rola. */
+#sinais-desenho { position: sticky; top: 0; display: block; width: 100%; height: min(300px, 40vh); border-radius: var(--canto-campo); background: #ffffff; object-fit: contain; }
+.colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 12px; }
+@media (max-width: 599px) { .colunas { grid-template-columns: 1fr; } }
+.colunas h3 { margin: 0; font-size: 1rem; }
+.colunas p { margin: 4px 0 8px; }
+#dept { margin-top: 20px; }
+#dept table, #composicao table, #empirica table { width: 100%; border-collapse: collapse; }
+#dept th, #dept td, #composicao th, #composicao td, #empirica th, #empirica td { padding: 8px 10px; border-bottom: 1px solid var(--borda); text-align: left; }
+#dept thead th, #composicao thead th, #empirica thead th { color: var(--texto-suave); font-weight: 500; }
+#dept tfoot th, #dept tfoot td { border-bottom: 0; font-weight: 600; }
+#dept .ausente { color: var(--texto-suave); }
+@media (max-width: 480px) { #dept th, #dept td, #composicao th, #composicao td, #empirica th, #empirica td { padding: 8px 4px; font-size: .9rem; } }
+.lista { display: grid; gap: 6px; }
+/* A margem impede que o foco do teclado deixe o botão sob o desenho. */
+.sinal { text-align: left; scroll-margin-top: min(310px, 42vh); }
+.sinal.realcado { border-color: var(--destaque); background: var(--realce); }
+.sinal small { display: block; color: var(--texto-suave); }
+
+#composicao .colunas { gap: 16px 32px; }
+#composicao tbody th, #empirica tbody th { font-weight: 600; }
+/* Barras do padrão isotópico: a altura é a intensidade. */
+#isotopos-grafico { display: flex; justify-content: center; margin: 12px 0; padding: 12px 8px 8px; border-radius: var(--canto-campo); background: var(--campo); color: var(--texto-suave); font-size: .85rem; text-align: center; }
+#isotopos-grafico > div { flex: 0 1 64px; min-width: 0; }
+#isotopos-grafico > div > div { display: flex; align-items: flex-end; justify-content: center; height: 150px; margin-bottom: 6px; border-bottom: 1px solid var(--borda-campo); }
+#isotopos-grafico i { width: 6px; min-height: 1px; border-radius: 2px 2px 0 0; background: var(--destaque); }
+
+#oxidacao-desenho { position: sticky; top: 0; display: block; width: 100%; height: min(300px, 40vh); border-radius: var(--canto-campo); background: #ffffff; object-fit: contain; }
+
+#empirica > .dica { margin: 0; }
+#empirica .mensagem { margin: 0; overflow-wrap: anywhere; }
+#empirica .mensagem.erro { color: var(--erro); font-weight: 600; }
+#empirica #analise { flex: 2 1 260px; }
+#empirica #massa-medida { flex: 0 1 110px; }
+#empirica-resultado { margin-top: 12px; overflow-x: auto; }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Cálculo Diferencial e Integral · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="js/bibliotecas/mathlive-fonts.css">
+<link rel="stylesheet" href="js/bibliotecas/jsxgraph.css">
+<link rel="stylesheet" href="estilo.css">
+<body>
+<nav class="volta com-quadro" aria-label="Voltar">
+  <a href="../../Hub/index.html#calculadora-cientifica" title="Voltar para Calculadoras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Calculadoras</a>
+  <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo"><div class="figura-topo"><svg viewBox="0 0 320 150" fill="none" stroke-width="2.5"><path stroke="#A3A09B" d="M45 110H275M100 140V10"/><path stroke="#F1F0EE" d="M50 130Q150 -80 270 110"/><path stroke="#FF9B71" d="M120 10L270 75"/></svg></div>
+<h1>Calculadora de Cálculo Diferencial e Integral</h1><p>Quanto dá esta derivada ou integral, e como se chega lá?</p></header>
+<main>
+<form id="dados" novalidate>
+<label for="campo">Função ou expressão completa</label><math-field id="campo"></math-field>
+<div id="teclas"></div><label><input id="mais" type="checkbox"> Teclado completo</label>
+<div id="extra" hidden></div>
+<div class="linha" id="opcoes"></div>
+<div class="linha" id="valores"></div>
+<p id="erro" role="alert"></p>
+<div class="linha"><button type="submit">Calcular</button><button type="button" id="cancelar">Cancelar</button><span role="status" id="estado"></span></div>
+</form>
+<section hidden id="leitura"><h2>Entendi assim</h2><math-field read-only id="conta"></math-field></section>
+<div id="saida"></div>
+</main>
+<script src="js/bibliotecas/mathlive.min.js"></script>
+<script src="js/bibliotecas/leitor-latex.js"></script>
+<script src="js/bibliotecas/jsxgraphcore.js"></script>
+<script src="js/bibliotecas/python-dados.js"></script>
+<script src="js/python-modulos.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/escrita.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/tela.js"></script>
+</body></html>

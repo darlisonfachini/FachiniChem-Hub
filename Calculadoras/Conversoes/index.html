@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Conversões · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css"><link rel="stylesheet" href="estilo.css"></head><body>
+<nav class="volta com-quadro" aria-label="Voltar">
+  <a href="../../Hub/index.html#calculadora-cientifica" title="Voltar para Calculadoras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Calculadoras</a>
+  <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo"><div class="figura-topo"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#F1F0EE" d="M30 30H290V120H30Z"/><path stroke="#A3A09B" d="M55 30v22m25-22v12m25-12v22m25-22v12m25-12v22m25-22v12m25-12v22m25-22v12m25-12v22"/><path stroke="#FF9B71" d="M70 84h180l-16-16m16 16-16 16M70 84l16-16M70 84l16 16"/></svg></div>
+<h1>Calculadora de Conversões</h1>Converta unidades e acompanhe cada etapa da conta.</header>
+<main>
+<form id="dados">
+<label>Expressão livre<input id="livre" placeholder="Ex. (250 + 150) mL para L" autocomplete="off"></label>
+<small>Use os símbolos da lista de unidades. O ponto vale como vírgula: escreva 1234, e não 1.234.</small>
+<div class="dupla"><label>Buscar grandeza ou unidade<input type="search" id="busca" placeholder="Pressão, energia, nm…"></label><label>Grandeza<select id="grupo"></select></label></div>
+<div class="par"><label>De<select id="de"></select></label><button type="button" id="trocar" aria-label="Inverter unidades">⇄</button><label>Para<select id="para"></select></label></div>
+<label>Valor ou cálculo<input id="x" value="250" autocomplete="off"></label>
+<div id="extras" class="dupla"></div>
+<details><summary>Teclado científico</summary><div id="teclas"></div></details>
+<details id="aba"><summary id="tituloPrecisao">Algarismos significativos</summary>
+<label>Quantos algarismos significativos usar?<input id="precisao" inputmode="numeric" placeholder="De 1 a 15 · opcional"></label>
+<small>Em branco, você faz o arredondamento. O resultado aparece com até 15 algarismos.</small>
+<label>Notação<select id="modo"><option>Automática</option><option>Científica</option></select></label></details>
+<p id="erro" role="alert"></p><button type="submit">Converter</button>
+</form>
+<div class="coluna">
+<section><h2>Resultado</h2><div role="status"><div id="entendi"></div><output id="res"></output></div>
+<div id="acoes"><button id="copiar">Copiar resultado</button> <button id="favoritar">☆ Favoritar</button></div>
+<p id="aviso" role="status"></p><h3>Desenvolvimento</h3><div id="passos"></div><button id="conta">Copiar cálculo</button></section>
+<section><h2>Outras equivalências</h2><div id="outras"></div></section>
+</div>
+<details class="painel"><summary>Converter em lote</summary><p>Usa as unidades e os parâmetros dos seletores acima.</p><label>Um valor por linha<textarea id="lote" rows="4"></textarea></label>
+<button id="gerar">Converter lista</button> <button id="baixar" disabled>Baixar CSV</button><pre id="lista" role="status"></pre></details>
+<details class="painel"><summary>Favoritos e histórico</summary><p id="memoria"></p><h3>Favoritos</h3><div id="favoritos"></div><h3>Últimas conversões</h3><div id="historico"></div><button id="limpar">Limpar histórico</button></details>
+<footer><a href="../../Quimica fundamental/Solucoes/index.html">Concentrações e soluções</a> · <a href="../../RMN/Conversor-RMN/index.html">Conversor de RMN</a>
+<details><summary>Convenções e fontes</summary>Temperatura absoluta. Caloria termoquímica. hp mecânico. Galão US líquido. Gás ideal com pressão absoluta. Fóton no vácuo. Use a densidade nas condições da amostra. A precisão exibida não representa incerteza experimental.
+<p>Referências externas · <a href="https://www.bipm.org/en/measurement-units/si-defining-constants">BIPM · SI</a> · <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST · SP 811</a> · <a href="https://physics.nist.gov/cuu/Constants/Table/allascii.txt">CODATA</a></p></details></footer></main>
+<script src="js/dados.js"></script><script src="js/calculo.js"></script><script src="js/tela.js"></script></body></html>

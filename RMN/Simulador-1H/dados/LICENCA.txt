@@ -1,0 +1,11 @@
+deslocamentos.js
+================
+
+A tabela deste arquivo foi calculada a partir do nmrshiftdb2 (https://nmrshiftdb.nmr.uni-koeln.de),
+arquivo nmrshiftdb2withsignals.sd, baixado de https://sourceforge.net/projects/nmrshiftdb2/.
+Cada linha traz a mediana e os percentis 10 e 90 dos deslocamentos de ¹H de átomos com a mesma
+vizinhança. O programa que a gera é scripts/gerar_deslocamentos.js.
+
+Segundo páginas de terceiros, os dados do nmrshiftdb2 são distribuídos sob a GNU Free Documentation
+License. O texto oficial não pôde ser aberto quando este arquivo foi feito: confira antes de publicar.
+A tabela segue a licença dos dados de origem, separada da licença do resto do programa.

@@ -1,0 +1,31 @@
+nmrexp-*.js
+===========
+
+NMRexp: A database of 3.37 million experimental NMR spectra. Wang, J.-J.; Zhu, R. Zenodo, 2025.
+https://doi.org/10.5281/zenodo.17296666
+Licença: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Lido da cópia https://huggingface.co/datasets/structure-epflai/nmrexp (ml_ready).
+Mudanças: só ¹³C e ¹H; ficaram os δ, o número de H, o solvente, o SMILES e o DOI do artigo; saíram o sinal
+do solvente, as listas incompletas, as listas repetidas no mesmo artigo e os espectros de ¹³C longe do
+previsto para a estrutura. Os δ de ¹³C foram arredondados para 0,1 ppm e os de ¹H para 0,01 ppm.
+
+nmrshiftdb2-*.js
+================
+
+Contains information from nmrshiftdb2 (www.nmrshiftdb.org), which is made available here under the
+nmrshiftdb2 Database License.
+https://nmrshiftdb.nmr.uni-koeln.de/nmrshiftdbhtml/nmrshiftdb2datalicense.txt
+
+Lido do nmrshiftdb2withsignals.sd, baixado de https://sourceforge.net/projects/nmrshiftdb2/.
+Mudanças: só ¹³C e ¹H; ficaram os δ, o número de H, o SMILES e o número do registro.
+
+As duas bases ficam em arquivos separados, cada uma com a sua licença, separadas da licença do programa.
+O indice.js só diz onde cada coisa está dentro desses arquivos.
+
+solventes.js
+============
+
+Valores de Fulmer, G. R. e col. Organometallics 2010, 29, 2176-2179 (10.1021/om100106e), © American
+Chemical Society. Aqui, só os valores, com citação.

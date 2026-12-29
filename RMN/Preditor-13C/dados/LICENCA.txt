@@ -1,0 +1,14 @@
+rede.js e vizinhancas.js
+========================
+
+Contains information from nmrshiftdb2 (www.nmrshiftdb.org), which is made available here under the
+nmrshiftdb2 Database License.
+https://nmrshiftdb.nmr.uni-koeln.de/nmrshiftdbhtml/nmrshiftdb2datalicense.txt
+
+Os arquivos desta pasta foram calculados a partir do nmrshiftdb2withsignals.sd, baixado de
+https://sourceforge.net/projects/nmrshiftdb2/. São os pesos de uma rede treinada com os deslocamentos
+de ¹³C da base e um resumo dos deslocamentos por vizinhança do átomo. Os programas que os geram estão
+em treino/.
+
+A licença não diz se os pesos de uma rede são uma base derivada. Aqui eles são tratados como se fossem:
+os arquivos desta pasta seguem a licença do nmrshiftdb2, separada da licença do resto do programa.

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Busca de Espectros · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 160 75"><path d="M8 66H152" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round"/><path d="M8 61.9L10 61.8L12 61.8L14 61.7L16 61.7L18 61.5L20 61.1L22 60.2L23 59.0L24 56.3L24.6 52.7L25.2 46.2L25.6 40.6L26 37.8L26.4 40.6L26.8 46.1L27.4 52.6L28 56.2L29 58.8L30 59.9L32 60.3L33 60.0L34 58.7L34.6 57.0L35.2 53.8L35.6 51.0L36 49.7L36.4 51.1L36.8 53.9L37.4 57.2L38 59.0L39 60.4L40 61.0L42 61.4L44 61.6L46 61.7L48 61.8L50 61.8L66 61.7L68 61.6L70 61.5L72 61.4L74 61.0L76 60.1L77 59.0L78 56.4L78.6 53.1L79.2 47.0L79.6 41.9L80 39.3L80.4 41.8L80.8 46.8L81.4 52.7L82 55.8L83 57.9L84 58.4L85 58.0L86 56.3L87 51.9L87.6 46.0L88 39.4L88.2 35.1L88.6 26.0L89 21.3L89.4 26.0L89.8 35.1L90 39.4L90.4 46.0L91 51.9L92 56.3L93 58.0L94 58.4L95 57.9L96 55.8L96.6 52.7L97.2 46.8L97.6 41.8L98 39.3L98.4 41.9L98.8 47.0L99.4 53.1L100 56.4L101 59.0L102 60.1L104 61.0L106 61.3L108 61.5L110 61.6L112 61.7L124 61.7L126 61.6L128 61.4L130 61.0L132 59.8L133 58.4L134 55.0L134.6 50.5L135.2 42.3L135.6 35.5L136 31.9L136.4 35.5L136.8 42.3L137.4 50.5L138 55.0L139 58.4L140 59.8L142 61.0L144 61.4L146 61.6L148 61.7L150 61.8L152 61.8" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="89" cy="34" r="24" fill="#FF9B71" fill-opacity=".14" stroke="#FF9B71" stroke-width="2.5"/><path d="M106.5 51.5L120 65" fill="none" stroke="#FF9B71" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <h1>Busca de Espectros</h1>
+    <p>Cole os sinais e veja quais moléculas já publicadas têm o espectro mais parecido.</p>
+  </header>
+
+  <main>
+    <section class="painel" aria-labelledby="titulo-entrada">
+      <h2 id="titulo-entrada">O que você mediu</h2>
+      <form id="form" novalidate>
+        <div class="duas">
+          <div>
+            <label for="sinais-c">Sinais de ¹³C (cole a listagem ou só os δ)</label>
+            <textarea id="sinais-c" rows="2" spellcheck="false" placeholder="166,8; 150,8; 131,5..." aria-describedby="lido-c"></textarea>
+            <p id="lido-c" class="dica" role="status"></p>
+          </div>
+          <div>
+            <label for="sinais-h">Sinais de ¹H (de preferência com a integral)</label>
+            <textarea id="sinais-h" rows="2" spellcheck="false" placeholder="7,85 (d, 2H), 6,63 (d, 2H), 4,31 (q, 2H)..." aria-describedby="lido-h"></textarea>
+            <p id="lido-h" class="dica" role="status"></p>
+          </div>
+        </div>
+        <div class="acoes">
+          <label class="lado">Solvente <select id="solvente"><option value="">não informado</option></select></label>
+          <label class="lado">Fórmula, se souber <input id="formula" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="C9H11NO2"></label>
+          <button type="submit" id="buscar" class="principal">Buscar</button>
+        </div>
+      </form>
+      <div class="exemplos"><span>Exemplos:</span><span id="exemplos"></span></div>
+      <p class="dica">Basta o ¹³C ou o ¹H. Os sinais não saem do seu computador.</p>
+      <div id="como" class="dica">
+        <p>Como escrever os sinais: só os δ, separados por ponto e vírgula, ou a listagem como sai no artigo.</p>
+        <dl>
+          <dt>¹³C</dt>
+          <dd>166,8; 150,8; 131,5; 119,9; 113,7; 60,3; 14,4</dd>
+          <dd>δ 143,9 (C), 128,5 (2CH), 128,0 (2CH), 126,1 (CH), 28,8 (CH₂), 15,3 (CH₃)</dd>
+          <dt>¹H</dt>
+          <dd>7,85; 6,63; 4,31; 1,36</dd>
+          <dd>δ 7,28 (m, 2H), 7,19 (m, 3H), 2,64 (q, 2H), 1,23 (t, 3H)</dd>
+        </dl>
+        <p>No ¹H, a segunda forma acerta mais, porque traz as integrais.</p>
+      </div>
+      <div id="andamento" hidden><progress id="barra" max="1" value="0" aria-label="Andamento da busca"></progress><span id="etapa" role="status"></span></div>
+      <p id="erro" class="erro" role="alert"></p>
+    </section>
+
+    <div id="resultados" hidden>
+      <section class="painel" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista">Espectros mais parecidos</h2>
+        <p id="sobre" class="dica" role="status"></p>
+        <div id="cartoes"></div>
+        <button type="button" id="ver-todas" hidden></button>
+        <p id="acerto" class="dica">Em testes com moléculas que estão na base, a certa ficou em 1º em 90% das buscas com ¹³C, em 70% com ¹H e integral e em 54% só com os δ de ¹H. Com ¹³C e a fórmula, em 99%. Se a sua não estiver na base, as primeiras costumam ter pedaços em comum com ela.</p>
+        <p class="dica">Espectro parecido não prova a estrutura: isômeros podem ter espectros quase iguais, e a base pode ter erros. Confira no artigo.</p>
+      </section>
+
+      <section id="sinais" class="painel" aria-labelledby="titulo-sinais">
+        <div class="titulo-com-botao">
+          <h2 id="titulo-sinais">Sinal por sinal</h2>
+          <div class="alternar" role="group" aria-label="Núcleo mostrado">
+            <button type="button" id="aba-c" aria-pressed="true">¹³C</button>
+            <button type="button" id="aba-h" aria-pressed="false">¹H</button>
+          </div>
+          <span id="abrir-com"></span>
+        </div>
+        <p id="qual" class="dica"></p>
+        <p class="legenda">Seu espectro</p>
+        <div id="espelho"></div>
+        <p class="legenda">Espectro da base</p>
+        <div class="detalhe">
+          <table>
+            <thead><tr><th scope="col">Seu sinal (ppm)</th><th scope="col">Na base (ppm)</th><th scope="col">Diferença</th><th scope="col">Situação</th></tr></thead>
+            <tbody id="linhas"></tbody>
+          </table>
+          <div>
+            <div id="molecula" class="figura"></div>
+            <h3 id="titulo-fontes">Onde foi publicado</h3>
+            <ul id="fontes"></ul>
+            <p id="mais-fontes" class="dica"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="painel" aria-labelledby="titulo-relatorio">
+        <h2 id="titulo-relatorio">Lista em texto</h2>
+        <textarea id="texto" readonly rows="8" aria-labelledby="titulo-relatorio"></textarea>
+        <div class="acoes">
+          <button type="button" id="copiar" class="principal">Copiar texto</button>
+          <button type="button" id="baixar-csv">Tabela CSV</button>
+          <span id="aviso-copia" role="status"></span>
+        </div>
+      </section>
+    </div>
+
+    <p id="origem" class="dica">Espectros do <a href="https://doi.org/10.5281/zenodo.17296666" rel="noreferrer">NMRexp</a> (Wang e Zhu, CC BY 4.0) e do <a href="https://nmrshiftdb.nmr.uni-koeln.de" rel="noreferrer">nmrshiftdb2</a>.</p>
+  </main>
+
+  <script src="js/bibliotecas/openchemlib.js"></script>
+  <script src="dados/solventes.js"></script>
+  <script src="dados/indice.js"></script>
+  <script src="js/leitura.js"></script>
+  <script src="js/comparacao.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/base.js"></script>
+  <script src="js/busca.js"></script>
+  <script src="js/estrutura.js"></script>
+  <script src="js/pagina.js"></script>
+  <script src="js/relatorio.js"></script>
+  <script src="js/espelho.js"></script>
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+</body>
+</html>

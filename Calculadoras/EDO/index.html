@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Equações Diferenciais · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="js/bibliotecas/mathlive-fonts.css">
+<link rel="stylesheet" href="js/bibliotecas/mathlive-static.css">
+<link rel="stylesheet" href="js/bibliotecas/jsxgraph.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<nav class="volta com-quadro" aria-label="Voltar">
+  <a href="../../Hub/index.html#calculadora-cientifica" title="Voltar para Calculadoras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Calculadoras</a>
+  <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo"><svg viewBox="0 0 320 150" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+<defs><path id="linha" d="M30 0l10 8m20 -8l10 8m20 -8l10 8m20 -8l10 8m20 -8l10 8m20 -8l10 8m20 -8l10 8m20 -8l10 8m20 -8l10 8"/></defs>
+<g stroke="#A3A09B"><use href="#linha" y="18"/><use href="#linha" y="44"/><use href="#linha" transform="translate(0 106) scale(1 -1)"/><use href="#linha" transform="translate(0 132) scale(1 -1)"/></g>
+<path stroke="#F1F0EE" stroke-dasharray="10 20" d="M30 75H285"/>
+<path stroke="#FF9B71" stroke-width="3" d="M25 8Q90 75 284 75"/>
+</svg></div>
+<h1>Calculadora de Equações Diferenciais</h1>
+<p>Qual função resolve esta equação e como se chega nela?</p>
+</header>
+<main>
+<p>Até 6ª ordem · Condições no mesmo ponto · Parâmetros positivos · Sistemas de 2 ou 3 equações</p>
+<form id="dados">
+<div id="modos"></div>
+<div id="individual">
+<label for="campo">Equação diferencial</label>
+<math-field id="campo" math-virtual-keyboard-policy="manual" aria-label="Equação diferencial">y'+2y=x</math-field>
+<div id="teclas"></div>
+<button type="button" id="condicao" aria-expanded="false">+ Condição inicial</button>
+<div id="iniciais" hidden></div>
+</div>
+<div id="sistemaCampos"></div>
+<p id="erro" role="alert"></p>
+<button type="submit" id="resolver">Resolver</button>
+<button type="button" id="cancelar" hidden>Cancelar</button>
+<span role="status" id="estado"></span>
+</form>
+<section id="leitura" hidden></section>
+<section id="resultado" hidden></section>
+<section id="passos" hidden></section>
+<section id="numeros" hidden></section>
+<section id="grafico" hidden></section>
+<p>Não inclui equações parciais, condições de contorno, atraso, degrau ou impulso. Cada conta tem limite de 30 segundos. Os cálculos ficam neste navegador.</p>
+</main>
+<script src="js/bibliotecas/mathlive.min.js"></script>
+<script src="js/bibliotecas/leitor-latex.js"></script>
+<script src="js/bibliotecas/python-dados.js"></script>
+<script src="js/python-modulos.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/escrita.js"></script>
+<script src="js/formula.js"></script>
+<script src="js/apresentacao.js"></script>
+<script src="js/bibliotecas/jsxgraphcore.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/tela.js"></script>
+</body></html>

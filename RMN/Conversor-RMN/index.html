@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de RMN · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+<body>
+<nav class="volta com-quadro" aria-label="Voltar">
+  <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+  <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo"><div class="figura-topo"><svg viewBox="0 0 160 75" aria-hidden="true"><text x="34" y="44" text-anchor="middle" font-size="23" font-weight="600" fill="#F1F0EE">ppm</text><text x="128" y="44" text-anchor="middle" font-size="23" font-weight="600" fill="#F1F0EE">Hz</text><path d="M68 30H100M94 24l6 6-6 6" fill="none" stroke="#FF9B71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 46H70M76 40l-6 6 6 6" fill="none" stroke="#FF9B71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h1>Conversor de RMN</h1>Quanto vale isto em Hz, em ppm ou em outro aparelho?</header>
+<main>
+<section id="aparelho">
+<h2>Aparelho</h2>
+<div class="grade">
+<label>Campo<input id="valor" value="400" inputmode="decimal"></label>
+<label>Unidade<select id="unidade"><option>MHz (¹H)</option><option>tesla</option></select></label>
+<label>Buscar núcleo<input id="busca" type="search" placeholder="13C, C13 ou carbono"></label>
+<label>Núcleo observado<select id="nucleo"></select></label>
+</div>
+<div id="atalhos"></div>
+<div id="dados"></div><small id="detalhes"></small>
+</section>
+<div id="resumo" role="status"></div>
+<section id="converter">
+<div class="titulo-com-botao"><h2>Converter</h2><span id="abrir-com"></span></div>
+<div class="linha" id="abas">
+<button aria-pressed="true">Distância</button><button aria-pressed="false">Dois sinais</button><button aria-pressed="false">Posição</button>
+</div>
+<div class="grade" id="distancia">
+<label>Quero saber<select id="alvo"><option>Hz</option><option>ppm</option><option>Aparelho</option></select></label>
+<label>Δδ (ppm)<input id="ppm" value="0,040"></label>
+<label>Δν (Hz)<input id="hz"></label>
+</div>
+<div class="grade" id="sinais" hidden>
+<label>Unidade das posições<select id="escala"><option>ppm</option><option>Hz</option></select></label>
+<label>Posição 1<input id="primeiro"></label>
+<label>Posição 2<input id="segundo"></label>
+<label>J (Hz, opcional)<input id="j"></label>
+</div>
+<div class="grade" id="posicao" hidden>
+<label>Informar<select id="origem"><option value="ppm">δ (ppm)</option><option value="Hz">Diferença (Hz)</option><option value="MHz">Frequência absoluta (MHz)</option></select></label>
+<label>Posição<input id="entrada"></label>
+</div>
+<div id="resultado" role="status"></div>
+<div id="avisos"></div>
+</section>
+<section id="outros">
+<h2>Em outros aparelhos</h2>
+<div class="linha" id="escolha">Manter fixo
+<label><input type="radio" name="fixo" id="deslocamento" checked> Deslocamento (ppm)</label>
+<label><input type="radio" name="fixo" id="acoplamento"> Acoplamento J (Hz)</label>
+</div>
+<small id="explicacao"></small>
+<div class="rolagem" tabindex="0" aria-label="Comparação de aparelhos">
+<table><thead id="colunas"></thead><tbody id="linhas"></tbody></table>
+</div>
+</section>
+</main>
+<script src="js/dados-nucleos.js"></script>
+<script src="js/calculo.js"></script>
+<script src="../../Hub/js/ferramentas.js"></script>
+<script src="../../Hub/js/abrir-com.js"></script>
+<script src="js/tela.js"></script>
+</body></html>
+

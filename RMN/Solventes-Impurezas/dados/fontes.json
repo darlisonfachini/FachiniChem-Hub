@@ -1,0 +1,23 @@
+{
+  "cseri2023": {
+    "nome": "Cseri 2023",
+    "citacao": "Cseri, L. e col. ACS Sustainable Chem. Eng. 2023, 11, 5696-5725",
+    "doi": "10.1021/acssuschemeng.3c00244",
+    "licenca": "CC BY 4.0",
+    "prioridade": 1
+  },
+  "babij2016": {
+    "nome": "Babij 2016",
+    "citacao": "Babij, N. R. e col. Org. Process Res. Dev. 2016, 20, 661-667",
+    "doi": "10.1021/acs.oprd.5b00417",
+    "licenca": "ACS AuthorChoice, uso não comercial",
+    "prioridade": 2
+  },
+  "fulmer2010": {
+    "nome": "Fulmer 2010",
+    "citacao": "Fulmer, G. R. e col. Organometallics 2010, 29, 2176-2179",
+    "doi": "10.1021/om100106e",
+    "licenca": "© American Chemical Society; aqui, só os valores, com citação",
+    "prioridade": 3
+  }
+}

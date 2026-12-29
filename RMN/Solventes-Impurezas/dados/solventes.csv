@@ -1,0 +1,13 @@
+id,nome,sinonimos,h,mult_h,agua,c,mult_c,fonte
+cdcl3,CDCl₃,cdcl3|cdcl 3|clorofórmio-d|chloroform-d|chloroform-d1|clorofórmio deuterado|deuterated chloroform|deuterochloroform,7.26,s,1.56,77.16,t,fulmer2010
+acetona,Acetona-d₆,acetone-d6|d6-acetone|cd3cocd3|acetona-d6|acetone|(cd3)2co,2.05,quint,2.84,29.84|206.26,sept|s,fulmer2010
+dmso,DMSO-d₆,dmso-d6|d6-dmso|dimethyl sulfoxide-d6|dimetilsulfóxido-d6|cd3socd3|dmso|(cd3)2so,2.50,quint,3.33,39.52,sept,fulmer2010
+cd3cn,CD₃CN,cd3cn|d3-acetonitrile|mecn-d3|acetonitrila-d3|acetonitrile-d3,1.94,quint,2.13,1.32|118.26,sept|s,fulmer2010
+cd3od,CD₃OD,cd3od|d4-meoh|meoh-d4|d4-methanol|methanol-d|meod|meod-d4|metanol-d4|methanol-d4,3.31,quint,4.87,49.00,sept,fulmer2010
+d2o,D₂O,d2o|d 2 o|deuterium oxide|water-d2|água deuterada|óxido de deutério|h2o+d2o,4.79,s,4.79,,,fulmer2010
+c6d6,C₆D₆,c6d6|d6-benzene|benzeno-d6|benzene-d6,7.16,s,0.40,128.06,t,fulmer2010
+cd2cl2,CD₂Cl₂,cd2cl2|methylene chloride-d2|dichloromethane-d2|dcm-d2|diclorometano-d2,5.32,t,1.52,53.84,quint,fulmer2010
+thf,THF-d₈,thf-d8|d8-thf|thf|tetra-hidrofurano-d8|tetrahydrofuran-d8,1.72|3.58,m|m,2.46,67.21|25.31,quint|quint,fulmer2010
+tolueno,Tolueno-d₈,toluene-d8|tol-d8|d8-toluene|tolueno-d8|tolueno|toluene,2.08|6.97|7.01|7.09,quint|m|m|m,0.43,137.48|128.87|127.96|125.13|20.43,s|t|t|t|sept,fulmer2010
+c6d5cl,C₆D₅Cl,c6d5cl|clorobenzeno-d5|chlorobenzene-d5,6.96|6.99|7.14,m|m|m,1.03,134.19|129.26|128.25|125.96,s|t|t|t,fulmer2010
+tfe,TFE-d₃,tfe-d3|tfe|trifluoroetanol-d3|trifluoroethanol-d3,5.02|3.88,s|m,3.66,61.50|126.28,m|q,fulmer2010

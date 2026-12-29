@@ -1,0 +1,81 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.5}
+header,main{max-width:1200px;margin:auto;padding:18px}
+main{padding-top:0}
+section,aside{background:var(--painel);border:1px solid var(--borda);border-radius:var(--canto);padding:20px;min-width:0}
+h2,h3,p{margin:0 0 10px}
+h2{font-size:1.16rem}
+small,label,header p{color:var(--texto-suave)}
+button,input,select,math-field{font:inherit;background:var(--campo);color:var(--texto);padding:8px;border:1px solid var(--borda-campo);border-radius:var(--canto-campo);max-width:100%;min-width:0}
+button,summary{cursor:pointer}
+button:hover{background:var(--realce)}
+button[type=submit]{background:var(--destaque);color:var(--sobre-destaque);font-weight:700}
+:focus-visible,math-field:focus-within{outline:2px solid var(--destaque);outline-offset:2px}
+[role=tablist],.linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+[role=tab]{background:none;border:0;border-radius:0;padding:10px}
+[aria-selected=true]{border-bottom:3px solid var(--destaque);font-weight:650}
+math-field{display:block;width:100%;font-size:1.45rem;--caret-color:var(--destaque);--smart-fence-color:var(--texto-suave)}
+math-field::part(menu-toggle),math-field::part(virtual-keyboard-toggle){display:none}
+#visor{font-size:1.65rem;color:var(--destaque);text-align:right;min-height:64px;padding:10px 0;overflow-wrap:anywhere}
+[role=alert]{color:var(--erro)}
+.grupo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0}
+.grupo button{padding:7px 0;font-size:.93rem}
+.grupo:last-child button{font-size:1.12rem;font-weight:600}
+details{border-top:1px solid var(--borda);padding:9px 0}
+summary{font-weight:550}
+@media(max-width:540px){header,main{padding:10px}section,aside{padding:12px}.grupo button{font-size:.8rem}.grupo{gap:3px}}
+#cientifica{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;align-items:start}
+aside input{display:block;width:100%;margin:4px 0 10px}
+aside p,#usadas,#espera{font-size:.9rem;margin:8px 0}
+#lista{max-height:420px;overflow:auto;border-top:1px solid var(--borda)}
+#lista button{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid var(--borda);background:transparent}
+#lista button:hover{background:var(--realce)}
+#lista small{display:block}
+#lista h3{font-size:1rem;padding-top:10px;margin:0}
+@media(max-width:850px){#cientifica{grid-template-columns:minmax(0,1fr)}}
+section>.linha{margin-top:10px}#historico button{display:block;width:100%;overflow-wrap:anywhere}#polar label{display:block;margin:8px 0}
+#analise{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#ponto{width:130px;font-size:1.1rem}
+#entrada .linha{margin:10px 0}
+#analise .formula{overflow:auto;padding:5px 0;font-size:1.16rem}
+#analise details{margin-top:6px}
+#analise details .formula{font-size:1rem}
+#analise section{overflow-wrap:anywhere}
+#analise button[aria-pressed=true]{border-color:var(--destaque)}
+#analise .valor{color:var(--destaque)}
+#parametros input{width:90px}
+#analise p{margin:6px 0}
+.quadro{display:flex;overflow:auto}.quadro>div{flex:none;text-align:center;border:1px solid var(--borda);padding:6px 14px}
+#curva .jxgbox{height:clamp(300px,40vw,480px);background:var(--campo);border-color:var(--borda);width:100%;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--borda);padding:5px 12px}
+#tabela{max-height:460px;overflow:auto}
+#visor .formula{display:inline-block;max-width:100%;overflow:auto;vertical-align:middle}
+#exemplosFuncoes,#exemplosContas{margin:12px 0}
+#exemplosContas label,#exemplosFuncoes label{min-width:0}
+#estado,#erro,#usadas,#espera{overflow-wrap:anywhere}
+#erro:not(:empty){margin-bottom:8px}
+@media(max-width:540px){
+  button,input,select{min-height:42px}
+  .grupo button{font-size:clamp(.7rem,3.3vw,.9rem)}
+  .grupo:last-child button{font-size:.96rem}
+  #visor{font-size:1.3rem}
+  [role=tablist]{gap:2px}
+  [role=tab]{padding:8px}
+  .linha label{max-width:100%}
+}
+.atalhos{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:5px}
+.atalhos button{padding:6px 2px}
+.grupo:last-child button{background:var(--realce)}
+.grupo:last-child button:hover{border-color:var(--texto-suave)}
+.grupo:last-child button[type=submit]{background:var(--destaque)}
+#lista button small{margin-top:3px}
+#lista{max-height:510px}
+#dominio>.formula:first-child,#zeros>.formula:first-child,#limite>.formula:first-child{font-size:1.32rem}
+#teclas .grupo button:focus-visible{z-index:1}
+#estado{color:var(--texto-suave)}
+#analise details summary{padding:3px 0}
+#cientifica section>.linha:first-child{margin-top:0}
+#curva svg text{font-family:var(--letra)}
+#espera:empty,#usadas:empty{display:none}

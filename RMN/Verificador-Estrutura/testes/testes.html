@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testes do Verificador de Estrutura</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    li { padding: 4px 0; overflow-wrap: anywhere; }
+    .passou::marker { content: "✔ "; color: #1a7f37; }
+    .falhou::marker { content: "✘ "; color: #b42318; }
+    .falhou { color: #b42318; }
+  </style>
+</head>
+<body>
+  <h1>Testes do Verificador de Estrutura</h1>
+  <p id="resumo">Rodando...</p>
+  <ol id="lista"></ol>
+  <script src="../js/bibliotecas/openchemlib.js"></script>
+  <script src="../js/grafo.js"></script>
+  <script src="../dados/rede.js"></script>
+  <script src="../js/rede.js"></script>
+  <script src="../js/ambiente.js"></script>
+  <script src="../js/deslocamento.js"></script>
+  <script src="../dados/deslocamentos.js"></script>
+  <script src="../busca/traducao.js"></script>
+  <script src="../busca/busca.js"></script>
+  <script src="../dados/solventes.js"></script>
+  <script src="../dados/cortes.js"></script>
+  <script src="../js/leitura.js"></script>
+  <script src="../js/previsao-c.js"></script>
+  <script src="../js/previsao-h.js"></script>
+  <script src="../js/casamento.js"></script>
+  <script src="../js/veredito.js"></script>
+  <script src="../js/isomeros.js"></script>
+  <script src="../js/relatorio.js"></script>
+  <script src="testes.js"></script>
+  <script>
+    const resultados = rodarTestes();
+    for (const { nome, erro } of resultados) {
+      const item = document.createElement("li");
+      item.className = erro ? "falhou" : "passou";
+      item.textContent = erro ? `${nome}: ${erro}` : nome;
+      document.getElementById("lista").append(item);
+    }
+    const falhas = resultados.filter((r) => r.erro).length;
+    document.getElementById("resumo").textContent = `${resultados.length} testes, ${falhas} falhas`;
+  </script>
+</body>
+</html>

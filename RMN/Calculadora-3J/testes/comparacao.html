@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navegador contra RDKit</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .rolagem { overflow-x: auto; }
+    table { border-collapse: collapse; }
+    th, td { text-align: left; padding: 6px 12px; border-bottom: 1px solid #d5dbe1; vertical-align: top; }
+    .falhou, .resumo-falhou { color: #b42318; }
+    .passou, .resumo-passou { color: #1a7f37; }
+  </style>
+</head>
+<body>
+  <h1>Navegador contra RDKit</h1>
+  <p>Calcula 24 moléculas no navegador e compara com a referência do RDKit. Leva de dois a três minutos.</p>
+  <p id="resumo">Calculando...</p>
+  <div class="rolagem">
+    <table>
+      <thead>
+        <tr><th>Molécula</th><th>Confôrmeros até 3 kcal/mol (navegador / RDKit)</th><th>Maior diferença de ³J</th><th>Tempo</th><th>Resultado</th></tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </div>
+  <h2>H equivalentes</h2>
+  <ul id="simetria"></ul>
+  <script src="../js/openchemlib.js"></script>
+  <script src="../js/openchemlib-dados.js"></script>
+  <script src="../js/calculo.js"></script>
+  <script src="../js/simetria.js"></script>
+  <script src="../js/validacao.js"></script>
+  <script src="../js/conformeros.js"></script>
+  <script src="../dados/moleculas.js"></script>
+  <script src="referencia_rdkit.js"></script>
+  <script src="comparacao.js"></script>
+</body>
+</html>

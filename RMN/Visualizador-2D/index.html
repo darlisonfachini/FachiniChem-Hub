@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualizador de RMN 2D · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 160 75"><path d="M44 20H124V70H44Z" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 70L124 20" fill="none" stroke="#A3A09B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/><path d="M44 16.0L46 15.9L48 15.9L50 15.9L52 15.9L54 15.8L56 15.5L57 15.2L58 14.3L58.6 13.1L59.2 10.4L59.6 7.6L60 6.0L60.4 7.6L60.8 10.4L61.4 13.1L62 14.3L63 15.1L64 15.5L66 15.7L68 15.8L70 15.9L72 15.9L74 15.8L76 15.8L78 15.7L80 15.3L81 14.9L82 13.8L82.6 12.2L83.2 8.7L83.6 5.1L84 3.0L84.4 5.1L84.8 8.7L85.4 12.2L86 13.8L87 14.9L88 15.3L90 15.7L92 15.8L94 15.9L96 15.9L98 15.9L100 15.8L102 15.8L104 15.5L105 15.2L106 14.5L106.6 13.3L107.2 10.9L107.6 8.5L108 7.0L108.4 8.5L108.8 11.0L109.4 13.3L110 14.5L111 15.2L112 15.5L114 15.8L116 15.9L118 15.9L120 15.9L122 16.0L124 16.0" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="60" cy="60" rx="5.5" ry="4" fill="none" stroke="#F1F0EE" stroke-width="1.6"/><ellipse cx="60" cy="60" rx="2.2" ry="1.6" fill="#F1F0EE"/><ellipse cx="84" cy="45" rx="5.5" ry="4" fill="none" stroke="#F1F0EE" stroke-width="1.6"/><ellipse cx="84" cy="45" rx="2.2" ry="1.6" fill="#F1F0EE"/><ellipse cx="108" cy="30" rx="5.5" ry="4" fill="none" stroke="#F1F0EE" stroke-width="1.6"/><ellipse cx="108" cy="30" rx="2.2" ry="1.6" fill="#F1F0EE"/><ellipse cx="84" cy="60" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="84" cy="60" rx="2.2" ry="1.6" fill="#FF9B71"/><ellipse cx="60" cy="45" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="60" cy="45" rx="2.2" ry="1.6" fill="#FF9B71"/><ellipse cx="108" cy="45" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="108" cy="45" rx="2.2" ry="1.6" fill="#FF9B71"/><ellipse cx="84" cy="30" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="84" cy="30" rx="2.2" ry="1.6" fill="#FF9B71"/></svg></div>
+    <h1>Visualizador de RMN 2D</h1>
+    <p>COSY, HSQC, HMBC e outros. O espectro não sai do seu computador.</p>
+  </header>
+  <main>
+    <section id="soltar" class="painel">
+      <div class="acoes">
+        <button id="abrir-arquivo" type="button">Abrir arquivo</button>
+        <button id="abrir-pasta" type="button">Abrir pasta Bruker</button>
+        <span>ou solte .dx, .jdx ou .zip aqui</span>
+        <button id="abrir-exemplo" type="button" class="direita">Ver o exemplo</button>
+      </div>
+      <input id="arquivo" type="file" accept=".dx,.jdx,.zip" multiple hidden>
+      <input id="pasta" type="file" webkitdirectory hidden>
+      <p id="mensagem" role="status"></p>
+      <ul id="falhas" hidden></ul>
+    </section>
+
+    <section id="escolha" class="painel" hidden>
+      <h2>Escolha os experimentos</h2>
+      <ul id="itens"></ul>
+    </section>
+
+    <section id="abertos" class="painel" hidden>
+      <div class="titulo-linha">
+        <h2>Espectros abertos</h2>
+        <button id="fechar-todos" type="button">Fechar todos</button>
+      </div>
+      <div id="familias" class="acoes" role="group" aria-label="Núcleos do mapa" hidden></div>
+      <div id="fichas"></div>
+      <p class="dica">Marque os que aparecem no mapa. Clique no nome para ajustar o nível e ver as correlações dele.</p>
+    </section>
+
+    <section id="quadro" class="painel" aria-label="Mapa de contornos" hidden>
+      <div class="topo-quadro">
+        <p id="leitura" class="leitura"></p>
+        <div class="acoes">
+          <button id="aproximar" type="button" aria-label="Aproximar">+</button>
+          <button id="afastar" type="button" aria-label="Afastar">−</button>
+          <button id="ver-tudo" type="button">Ver tudo</button>
+          <button id="tela-cheia" type="button">Tela cheia</button>
+        </div>
+      </div>
+      <div id="mapa" tabindex="0" role="group" aria-label="Mapa do espectro 2D"></div>
+      <div class="controles">
+        <label class="nivel"><span>Nível mínimo · <b id="nome-nivel"></b></span>
+          <input id="nivel" type="range" min="0" max="100" step="1">
+          <output id="valor-nivel" for="nivel"></output></label>
+        <label>Em cima <select id="cima"></select></label>
+        <label>Ao lado <select id="lado"></select></label>
+      </div>
+      <p class="dica">Arraste sobre o mapa para ampliar e dê dois cliques para ver tudo. Ctrl + roda do mouse aproxima no
+        cursor. No teclado: + e −, setas e 0.</p>
+    </section>
+
+    <section id="correlacoes" class="painel" hidden>
+      <div class="titulo-com-botao">
+        <h2>Correlações · <span id="nome-lista"></span></h2>
+        <span id="abrir-com"></span>
+      </div>
+      <div class="acoes">
+        <button id="listar" type="button">Listar correlações</button>
+        <button id="marcar" type="button" aria-pressed="false">Marcar à mão</button>
+        <button id="limpar" type="button">Limpar</button>
+        <button id="desfazer" type="button" hidden>Desfazer</button>
+      </div>
+      <p id="aviso-lista" class="dica" role="status"></p>
+      <fieldset id="ch2" hidden>
+        <legend>Este HSQC tem sinais positivos e negativos. Quais são os CH₂?</legend>
+        <label><input type="radio" name="ch2" value="mais"> <i id="tom-mais"></i> positivos</label>
+        <label><input type="radio" name="ch2" value="menos"> <i id="tom-menos"></i> negativos</label>
+        <label><input type="radio" name="ch2" value="" checked> não sei</label>
+      </fieldset>
+      <div class="rolagem">
+        <table id="tabela" hidden>
+          <thead><tr><th scope="col">nº</th><th scope="col" id="c-f2"></th><th scope="col" id="c-f1"></th>
+            <th scope="col">tipo</th><th scope="col">intensidade</th><th scope="col">observação</th><th scope="col">excluir</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pronto" class="painel" hidden>
+      <h2>Copiar e baixar</h2>
+      <div class="acoes">
+        <label>Idioma <select id="idioma"><option value="pt">Português</option><option value="en">English</option></select></label>
+        <button id="copiar" type="button">Copiar texto</button>
+        <button id="csv" type="button">Baixar CSV</button>
+        <label>Fundo <select id="fundo"><option value="claro">claro</option><option value="escuro">escuro</option></select></label>
+        <label><input id="com-numeros" type="checkbox"> números na imagem</label>
+        <button id="imagem" type="button">Baixar imagem</button>
+        <p id="aviso-copia" role="status"></p>
+      </div>
+      <textarea id="texto" rows="3" readonly aria-label="Texto das correlações"></textarea>
+      <p class="dica">O texto e o CSV trazem as listas de todos os espectros abertos. No texto, o ¹J provável fica de fora.</p>
+    </section>
+
+    <section id="ajustes" class="painel" hidden>
+      <h2>Ajustes · <span id="nome-ajustes"></span></h2>
+      <div class="campos">
+        <label>Experimento <select id="experimento"></select></label>
+      </div>
+      <p id="origem" class="dica"></p>
+      <fieldset id="fase" hidden>
+        <legend>Fase, em graus</legend>
+        <div id="controles-fase"></div>
+        <button id="fase-automatica" type="button">Voltar à fase automática</button>
+      </fieldset>
+      <fieldset>
+        <legend>Calibrar</legend>
+        <div class="calibrar">
+          <label><span id="cal-f2"></span> <input id="de-f2" type="text" inputmode="decimal" autocomplete="off"></label>
+          <label>deve ficar em <input id="para-f2" type="text" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <div class="calibrar">
+          <label><span id="cal-f1"></span> <input id="de-f1" type="text" inputmode="decimal" autocomplete="off"></label>
+          <label>deve ficar em <input id="para-f1" type="text" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <label class="marcavel"><input id="todos" type="checkbox"> aplicar também aos outros espectros com o mesmo núcleo</label>
+        <div class="acoes">
+          <button id="calibrar" type="button">Calibrar</button>
+          <button id="escala-original" type="button" hidden>Voltar à escala do arquivo</button>
+          <p id="aviso-calibrar" role="status"></p>
+        </div>
+      </fieldset>
+    </section>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/experimento.js"></script>
+  <script src="js/fid.js"></script>
+  <script src="js/bruker.js"></script>
+  <script src="js/jcamp.js"></script>
+  <script src="js/contorno.js"></script>
+  <script src="js/picos.js"></script>
+  <script src="js/leitura.js"></script>
+  <script src="js/correlacoes.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preditor de ¹³C · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="busca/busca.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 160 75"><path d="M10 68H150" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round"/><path d="M26 66V24M58 66V12M66 66V30M108 66V40M136 66V18" fill="none" stroke="#FF9B71" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <h1>Preditor de ¹³C</h1>
+    <p>Preveja os deslocamentos de ¹³C de uma molécula e veja em que cada valor se apoia.</p>
+    <div class="entrada">
+      <form id="form-busca">
+        <label class="so-leitor" for="busca">Molécula: nome, SMILES, InChI, InChIKey ou número CAS</label>
+        <input id="busca" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nome, SMILES, InChI, InChIKey ou CAS" aria-describedby="dica-busca">
+        <button type="submit" class="principal">Prever</button>
+      </form>
+    </div>
+    <div class="exemplos"><span>Exemplos:</span><span id="exemplos"></span></div>
+    <p id="dica-busca" class="dica">Também dá para colar ou arrastar até aqui um arquivo MOL. Nome, CAS e InChIKey são enviados ao OPSIN e ao PubChem; o resto fica no seu computador.</p>
+    <p id="achado" role="status"></p>
+    <p id="erro-busca" class="erro" role="alert"></p>
+    <div id="opcoes-busca"></div>
+  </header>
+
+  <main>
+    <section id="espectro" class="painel inteiro" aria-labelledby="titulo-espectro">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-espectro">Espectro previsto</h2>
+        <div class="alternar" role="group" aria-label="Experimentos mostrados">
+          <button type="button" id="so-c13" aria-pressed="false">Só ¹³C</button>
+          <button type="button" id="com-dept" aria-pressed="true">¹³C e DEPT</button>
+        </div>
+      </div>
+      <div id="grafico" class="grafico"></div>
+      <div class="rodape-grafico">
+        <p class="dica">A altura segue o número de carbonos iguais. Em um espectro real, carbonos sem H costumam sair menores. Arraste sobre o espectro para ampliar; dois cliques voltam ao todo.</p>
+        <button type="button" id="ver-tudo" disabled>Ver tudo</button>
+      </div>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-molecula">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-molecula">Molécula</h2>
+        <span id="abrir-com"></span>
+      </div>
+      <p class="dica">Aponte um sinal para ver o carbono. Clique para fixar.</p>
+      <div id="estrutura"></div>
+    </section>
+
+    <section id="apoio" class="painel" aria-labelledby="titulo-apoio" aria-live="polite">
+      <h2 id="titulo-apoio">Em que o valor se apoia</h2>
+      <p id="sobre-apoio" class="dica"></p>
+      <div id="evidencia"></div>
+    </section>
+
+    <section id="previstos" class="painel inteiro" aria-labelledby="titulo-previstos">
+      <h2 id="titulo-previstos">Sinais previstos</h2>
+      <p class="cuidado">Os δ são previsões, não medidas. Clique em um valor para corrigir.</p>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th scope="col">Sinal</th><th scope="col">Carbono</th><th scope="col">δ (ppm)</th><th scope="col">Faixa provável</th><th scope="col">Confiança</th><th scope="col">Nº de C</th><th scope="col">Parecidos na base</th></tr></thead>
+          <tbody id="linhas-previstos"></tbody>
+        </table>
+      </div>
+      <p id="erro-previstos" class="erro" role="alert"></p>
+      <div id="avisos"></div>
+      <p class="dica"><span id="erro-medido"></span> Dados do <a href="https://nmrshiftdb.nmr.uni-koeln.de" rel="noreferrer">nmrshiftdb2</a> (<a href="dados/LICENCA.txt">licença</a>). Estereoquímica e solvente não entram no cálculo.</p>
+      <p class="dica">A faixa provável contém cerca de 9 em cada 10 valores medidos. A confiança segue o erro esperado para o carbono: boa abaixo de 1 ppm, média abaixo de 2,5 ppm.</p>
+    </section>
+
+    <section class="painel inteiro" aria-labelledby="titulo-listagem">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-listagem">Listagem de sinais</h2>
+        <label class="idioma">Idioma <select id="idioma"><option value="pt">Português</option><option value="en">English</option></select></label>
+      </div>
+      <textarea id="texto" readonly rows="3" aria-labelledby="titulo-listagem"></textarea>
+      <div class="baixar">
+        <button type="button" id="copiar" class="principal">Copiar texto</button>
+        <button type="button" id="baixar-png">Imagem PNG</button>
+        <button type="button" id="baixar-svg">Imagem SVG</button>
+        <button type="button" id="baixar-csv">Tabela CSV</button>
+        <span id="aviso-copia" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/bibliotecas/openchemlib.js"></script>
+  <script src="busca/inchi.js"></script>
+  <script src="busca/traducao.js"></script>
+  <script src="busca/busca.js"></script>
+  <script src="dados/rede.js"></script>
+  <script src="dados/vizinhancas.js"></script>
+  <script src="js/grafo.js"></script>
+  <script src="js/rede.js"></script>
+  <script src="js/ambiente.js"></script>
+  <script src="js/vizinhanca.js"></script>
+  <script src="js/previsao.js"></script>
+  <script src="js/espectro.js"></script>
+  <script src="js/estrutura.js"></script>
+  <script src="js/pagina.js"></script>
+  <script src="js/saida.js"></script>
+  <!-- O botão "Abrir com" vem do Hub. Sem a pasta dele ao lado, a página funciona sem o botão. -->
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+</body>
+</html>

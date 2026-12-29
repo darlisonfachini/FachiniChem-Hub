@@ -1,0 +1,175 @@
+// Quadros e ferramentas do Hub.
+//
+// AREAS: os quadros da página inicial. figura: desenho em SVG, 320 por 150. Um quadro com emBreve
+// aparece tracejado e não abre. Um quadro com endereco é uma ferramenta só: abre direto, sem árvore.
+const AREAS = [
+  {
+    id: 'quimica-fundamental',
+    nome: 'Química fundamental',
+    frase: 'Moléculas, suas propriedades e as contas do laboratório.',
+    figura: `<svg viewBox="0 0 320 150" aria-hidden="true"><path d="M220.0 23.0L220.0 46.7 M210.5 63.2L190.0 75.0 M190.0 75.0L160.0 57.7 M160.0 57.7L130.0 75.0 M158.2 64.5L136.8 76.8 M130.0 75.0L100.0 57.7 M100.0 57.7L100.0 34.0 M105.0 57.7L105.0 34.0 M130.0 75.0L130.0 109.7 M130.0 109.7L160.0 127.0 M136.8 107.8L158.2 120.2 M160.0 127.0L190.0 109.7 M190.0 109.7L210.5 121.5 M190.0 109.7L190.0 75.0 M185.0 104.7L185.0 80.0" fill="none" stroke="#F1F0EE" stroke-width="2.2" stroke-linecap="round"/><text x="220.0" y="63.2" text-anchor="middle" font-size="16" font-weight="600" fill="#FF9B71">O</text><text x="100.0" y="28.5" text-anchor="middle" font-size="16" font-weight="600" fill="#FF9B71">O</text><text x="214.0" y="132.5" text-anchor="start" font-size="16" font-weight="600" fill="#FF9B71">OH</text></svg>`
+  },
+  {
+    id: 'rmn',
+    nome: 'RMN',
+    frase: 'Acoplamentos, espectros e listagens de sinais.',
+    figura: `<svg viewBox="0 0 320 150" aria-hidden="true"><path d="M20 122H300" fill="none" stroke="#A3A09B" stroke-width="1"/><text x="300" y="140" text-anchor="end" font-size="12" fill="#A3A09B">ppm</text><text x="160" y="140" text-anchor="middle" font-size="12" fill="#A3A09B">4,12</text><path d="M300.0 117.9L295.3 117.8L290.5 117.8L285.8 117.8L281.0 117.8L276.3 117.8L271.5 117.7L266.8 117.7L262.0 117.7L258.0 117.6L257.3 117.6L254.9 117.6L252.5 117.5L251.7 117.5L248.4 117.5L247.8 117.5L245.2 117.4L243.1 117.3L242.0 117.3L238.9 117.2L238.3 117.1L235.7 117.0L233.6 116.8L232.4 116.7L229.2 116.3L228.8 116.3L226.0 115.7L224.1 115.0L222.9 114.4L222.6 114.2L219.6 111.2L219.4 110.8L219.3 110.7L216.4 102.0L216.2 100.6L214.6 91.3L213.2 86.7L212.9 87.0L210.0 101.8L209.8 102.7L209.7 103.1L206.9 110.6L206.6 111.0L205.1 112.5L203.6 113.3L203.4 113.4L200.4 114.1L200.3 114.1L200.1 114.2L197.2 114.1L196.9 114.1L195.6 113.8L194.0 113.4L193.7 113.3L190.8 111.8L190.6 111.6L187.6 108.4L187.4 108.0L187.1 107.4L186.1 105.4L184.4 100.1L184.1 98.8L183.9 97.5L181.4 77.0L181.2 75.5L180.9 71.4L180.7 67.2L178.0 26.7L177.7 26.0L177.4 26.8L176.6 36.0L174.8 67.1L174.6 71.2L174.2 75.5L171.9 96.0L171.6 97.1L171.4 98.4L171.1 99.7L168.4 106.8L168.1 107.3L167.9 107.7L167.1 108.7L164.9 110.7L164.6 110.8L162.4 111.8L161.7 111.9L161.4 111.9L158.6 111.9L158.2 111.9L157.6 111.8L155.4 110.8L155.1 110.7L152.9 108.7L152.1 107.7L151.9 107.3L151.6 106.8L148.9 99.7L148.6 98.4L148.4 97.1L148.1 96.0L145.7 75.3L145.4 71.2L145.2 67.1L143.4 36.0L142.6 26.8L142.2 26.0L141.9 26.9L139.3 67.2L139.1 71.4L138.8 75.5L138.6 77.0L136.1 97.5L135.9 98.8L135.6 100.1L133.9 105.4L132.9 107.4L132.6 108.0L132.4 108.4L129.4 111.6L129.2 111.8L126.2 113.3L125.9 113.4L124.4 113.8L123.1 114.1L122.8 114.1L119.9 114.2L119.7 114.1L119.6 114.1L116.6 113.4L116.4 113.3L114.9 112.5L113.4 111.0L113.1 110.6L110.2 103.0L110.2 102.7L109.9 101.7L107.1 87.0L106.8 86.7L105.4 91.3L103.8 100.6L103.6 102.0L100.7 110.7L100.6 110.8L100.4 111.2L97.4 114.2L97.1 114.4L95.9 115.0L93.9 115.7L91.2 116.3L90.8 116.3L87.6 116.7L86.4 116.8L84.3 117.0L81.7 117.1L81.1 117.2L77.9 117.3L76.9 117.3L74.8 117.4L72.2 117.5L71.6 117.5L68.3 117.5L67.5 117.5L65.1 117.6L62.7 117.6L61.9 117.6L58.0 117.7L53.2 117.7L48.5 117.7L43.7 117.8L39.0 117.8L34.2 117.8L29.5 117.8L24.7 117.8L20.0 117.9" fill="none" stroke="#F1F0EE" stroke-width="1.8" stroke-linejoin="round"/><path d="M106 20H142M106 16V24M142 16V24" fill="none" stroke="#FF9B71" stroke-width="1.4"/><text x="98" y="24" text-anchor="end" font-size="12" font-weight="600" fill="#FF9B71">J = 7,1 Hz</text></svg>`
+  },
+  {
+    id: 'tabela-periodica',
+    nome: 'Tabela Periódica',
+    frase: 'Propriedades, elétrons, isótopos e núcleos de RMN.',
+    endereco: '../Tabela-Periodica/index.html',
+    figura: `<svg viewBox="0 0 320 150" aria-hidden="true"><path d="M26 20h12v12h-12zM281 20h12v12h-12zM26 35h12v12h-12zM41 35h12v12h-12zM206 35h12v12h-12zM236 35h12v12h-12zM251 35h12v12h-12zM266 35h12v12h-12zM281 35h12v12h-12zM26 50h12v12h-12zM41 50h12v12h-12zM206 50h12v12h-12zM221 50h12v12h-12zM236 50h12v12h-12zM251 50h12v12h-12zM266 50h12v12h-12zM281 50h12v12h-12zM26 65h12v12h-12zM41 65h12v12h-12zM206 65h12v12h-12zM221 65h12v12h-12zM236 65h12v12h-12zM251 65h12v12h-12zM266 65h12v12h-12zM281 65h12v12h-12zM26 80h12v12h-12zM41 80h12v12h-12zM206 80h12v12h-12zM221 80h12v12h-12zM236 80h12v12h-12zM251 80h12v12h-12zM266 80h12v12h-12zM281 80h12v12h-12zM26 95h12v12h-12zM41 95h12v12h-12zM206 95h12v12h-12zM221 95h12v12h-12zM236 95h12v12h-12zM251 95h12v12h-12zM266 95h12v12h-12zM281 95h12v12h-12zM26 110h12v12h-12zM41 110h12v12h-12zM206 110h12v12h-12zM221 110h12v12h-12zM236 110h12v12h-12zM251 110h12v12h-12zM266 110h12v12h-12zM281 110h12v12h-12z" fill="none" stroke="#F1F0EE" stroke-width="1.5" stroke-linejoin="round"/><path d="M56 65h12v12h-12zM71 65h12v12h-12zM86 65h12v12h-12zM101 65h12v12h-12zM116 65h12v12h-12zM131 65h12v12h-12zM146 65h12v12h-12zM161 65h12v12h-12zM176 65h12v12h-12zM191 65h12v12h-12zM56 80h12v12h-12zM71 80h12v12h-12zM86 80h12v12h-12zM101 80h12v12h-12zM116 80h12v12h-12zM131 80h12v12h-12zM146 80h12v12h-12zM161 80h12v12h-12zM176 80h12v12h-12zM191 80h12v12h-12zM56 95h12v12h-12zM71 95h12v12h-12zM86 95h12v12h-12zM101 95h12v12h-12zM116 95h12v12h-12zM131 95h12v12h-12zM146 95h12v12h-12zM161 95h12v12h-12zM176 95h12v12h-12zM191 95h12v12h-12zM56 110h12v12h-12zM71 110h12v12h-12zM86 110h12v12h-12zM101 110h12v12h-12zM116 110h12v12h-12zM131 110h12v12h-12zM146 110h12v12h-12zM161 110h12v12h-12zM176 110h12v12h-12zM191 110h12v12h-12z" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linejoin="round"/><path d="M221 35h12v12h-12z" fill="#FF9B71" stroke="#FF9B71" stroke-width="1.5" stroke-linejoin="round"/><path d="M164 41H201" fill="none" stroke="#FF9B71" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/><rect x="114" y="14" width="44" height="46" rx="6" fill="#FF9B71"/><text x="120" y="26" font-size="10" font-weight="600" fill="#1D1C1B">6</text><text x="136" y="49" text-anchor="middle" font-size="25" font-weight="600" fill="#1D1C1B">C</text></svg>`
+  },
+  {
+    id: 'calculadora-cientifica',
+    nome: 'Calculadoras',
+    frase: 'Contas científicas, funções, derivadas, integrais, matrizes, equações diferenciais e conversões.',
+    figura: `<svg viewBox="0 0 320 150" aria-hidden="true"><rect x="66" y="14" width="186" height="44" rx="8" fill="none" stroke="#F1F0EE" stroke-width="2"/><text x="240" y="43" text-anchor="end" font-size="19" fill="#F1F0EE">6,022 × 10²³</text><rect x="66" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="87" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">sen</text><rect x="114" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="135" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">log</text><rect x="162" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="183" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">√</text><rect x="210" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="231" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">x<tspan dy="-5" font-size="10">y</tspan></text><rect x="66" y="106" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="87" y="125.5" text-anchor="middle" font-size="14" fill="#F1F0EE">ln</text><rect x="114" y="106" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="135" y="125.5" text-anchor="middle" font-size="14" fill="#F1F0EE">π</text><rect x="162" y="106" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="183" y="125.5" text-anchor="middle" font-size="14" fill="#F1F0EE">e</text><rect x="210" y="106" width="42" height="29" rx="6" fill="#FF9B71" stroke="#FF9B71" stroke-width="1.5"/><text x="231" y="125.5" text-anchor="middle" font-size="14" fill="#1D1C1B">=</text></svg>`
+  }
+];
+
+// FERRAMENTAS: os blocos que saem de cada quadro, na ordem em que aparecem.
+// area: o id do quadro. resumo: até umas 45 letras.
+// figura: desenho em SVG com traços grossos, porque aparece pequeno. 160 por 75 ou a mesma proporção.
+// destaque: borda laranja em volta do bloco.
+// endereco: caminho a partir da pasta Hub. Sem ele, o bloco aparece como "Em breve".
+// comMolecula: só para a ferramenta que recebe uma molécula de outra (veja js/abrir-com.js). Diz, no
+// botão "Abrir com", o que ela mostra da molécula.
+// comSinais e comConversao: o mesmo, para quem recebe a listagem de sinais ou o núcleo e a frequência.
+// todosOsSinais: a ferramenta quer também os sinais de solvente e de impureza.
+const FERRAMENTAS = [
+  {
+    nome: 'Perfil Molecular',
+    area: 'quimica-fundamental',
+    resumo: 'Nome, propriedades, estrutura em 3D e sinais',
+    endereco: '../Quimica fundamental/Perfil-Molecular/index.html',
+    comMolecula: 'Nome, propriedades, 3D e sinais',
+    figura: `<svg viewBox="22 14 276 122" aria-hidden="true"><path d="M220.0 23.0L220.0 46.7 M210.5 63.2L190.0 75.0 M190.0 75.0L160.0 57.7 M160.0 57.7L130.0 75.0 M158.2 64.5L136.8 76.8 M130.0 75.0L100.0 57.7 M100.0 57.7L100.0 34.0 M105.0 57.7L105.0 34.0 M130.0 75.0L130.0 109.7 M130.0 109.7L160.0 127.0 M136.8 107.8L158.2 120.2 M160.0 127.0L190.0 109.7 M190.0 109.7L210.5 121.5 M190.0 109.7L190.0 75.0 M185.0 104.7L185.0 80.0" fill="none" stroke="#F1F0EE" stroke-width="2.2" stroke-linecap="round"/><text x="220.0" y="63.2" text-anchor="middle" font-size="16" font-weight="600" fill="#FF9B71">O</text><text x="100.0" y="28.5" text-anchor="middle" font-size="16" font-weight="600" fill="#FF9B71">O</text><text x="214.0" y="132.5" text-anchor="start" font-size="16" font-weight="600" fill="#FF9B71">OH</text></svg>`
+  },
+  {
+    nome: 'Soluções, pH e tampão',
+    area: 'quimica-fundamental',
+    resumo: 'Massa a pesar, diluição e receita do tampão',
+    endereco: '../Quimica fundamental/Solucoes/index.html',
+    comMolecula: 'Massa a pesar e diluição',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M29.5 42H50.5L59.6 59.5a4.6 4.6 0 0 1-4 6.8H24.400a4.6 4.6 0 0 1-4-6.800Z" fill="#FF9B71"/><path d="M32 9h16M34.5 9v22L18 60.500a6 6 0 0 0 5.3 8.500h33.400a6 6 0 0 0 5.3-8.500L45.5 31V9" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="58" r="2.2" fill="#1D1C1B" stroke="none" stroke-width="1.5"/><circle cx="45" cy="52" r="1.7" fill="#1D1C1B" stroke="none" stroke-width="1.5"/><path d="M84 9V66H148" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 59C108 56 114 54 116 37S124 17 146 14" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116" cy="37" r="4" fill="#FF9B71" stroke="none" stroke-width="1.5"/></svg>`
+  },
+  {
+    nome: 'Reações Químicas',
+    area: 'quimica-fundamental',
+    resumo: 'Balanceamento, limitante e rendimento',
+    endereco: '../Quimica fundamental/Reacoes-Quimicas/index.html',
+    comMolecula: 'Entra como reagente na equação',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><circle cx="11.5" cy="24" r="5.5" fill="#F1F0EE" stroke="none" stroke-width="1.5"/><circle cx="20.5" cy="24" r="5.5" fill="#F1F0EE" stroke="#252423" stroke-width="1.5"/><circle cx="11.5" cy="51" r="5.5" fill="#F1F0EE" stroke="none" stroke-width="1.5"/><circle cx="20.5" cy="51" r="5.5" fill="#F1F0EE" stroke="#252423" stroke-width="1.5"/><path d="M33 37.500h10M38 32.500v10" fill="none" stroke="#A3A09B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57" cy="37.5" r="8.5" fill="#FF9B71" stroke="none" stroke-width="1.5"/><circle cx="69" cy="37.5" r="8.5" fill="#FF9B71" stroke="#252423" stroke-width="1.5"/><path d="M85 37.500h24M103 31.500l6 6-6 6" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="26" r="5.5" fill="#F1F0EE" stroke="none" stroke-width="1.5"/><circle cx="142" cy="26" r="5.5" fill="#F1F0EE" stroke="none" stroke-width="1.5"/><circle cx="134" cy="20" r="8.5" fill="#FF9B71" stroke="#252423" stroke-width="1.5"/><circle cx="126" cy="58" r="5.5" fill="#F1F0EE" stroke="none" stroke-width="1.5"/><circle cx="142" cy="58" r="5.5" fill="#F1F0EE" stroke="none" stroke-width="1.5"/><circle cx="134" cy="52" r="8.5" fill="#FF9B71" stroke="#252423" stroke-width="1.5"/></svg>`
+  },
+  {
+    nome: 'Calculadora de ³J',
+    area: 'rmn',
+    resumo: 'Confôrmeros, curva de Karplus e multipleto',
+    endereco: '../RMN/Calculadora-3J/index.html',
+    comMolecula: 'Confôrmeros, curva de Karplus e multipleto',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M18 8V66H150" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.0 25.5L24.6 25.7L27.2 26.2L29.8 27.0L32.3 28.1L34.9 29.4L37.5 31.1L40.1 32.9L42.7 35.0L45.2 37.2L47.8 39.5L50.4 41.9L53.0 44.3L55.6 46.7L58.2 49.0L60.8 51.2L63.3 53.3L65.9 55.2L68.5 56.9L71.1 58.4L73.7 59.5L76.2 60.4L78.8 60.9L81.4 61.0L84.0 60.9L86.6 60.4L89.2 59.5L91.8 58.3L94.3 56.8L96.9 55.0L99.5 53.0L102.1 50.6L104.7 48.1L107.2 45.5L109.8 42.7L112.4 39.8L115.0 36.9L117.6 34.0L120.2 31.2L122.8 28.5L125.3 26.0L127.9 23.6L130.5 21.5L133.1 19.6L135.7 18.0L138.2 16.8L140.8 15.9L143.4 15.3L146.0 15.1" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M125.3 66V26.0H18" fill="none" stroke="#FF9B71" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><circle cx="125.3" cy="26.0" r="4.5" fill="#FF9B71" stroke="none" stroke-width="1.5"/></svg>`
+  },
+  {
+    nome: 'Processador Espectral',
+    area: 'rmn',
+    resumo: 'Tabela e listagem de sinais de ¹H e ¹³C',
+    endereco: '../RMN/Processador-Espectral/index.html',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M10 68H150" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 64.0L12 64.0L14 64.0L16 64.0L18 64.0L20 64.0L22 63.9L24 63.9L26 63.9L28 63.9L30 63.9L32 63.9L34 63.9L36 63.9L38 63.9L40 63.9L42 63.9L44 63.8L46 63.8L48 63.8L50 63.7L52 63.6L54 63.5L56 63.2L58 62.5L59 61.6L60 59.7L60.6 57.1L61.2 52.4L61.6 48.5L62 46.5L62.4 48.4L62.8 52.3L63.4 56.9L64 59.3L65 61.1L66 61.7L68 61.7L70 60.1L71 57.8L72 52.3L72.6 45.1L73.2 32.1L73.6 21.0L74 15.4L74.4 21.0L74.8 32.0L75.4 45.0L76 52.1L77 57.5L78 59.6L80 60.8L82 59.6L83 57.5L84 52.1L84.6 45.0L85.2 32.0L85.6 21.0L86 15.4L86.4 21.0L86.8 32.1L87.4 45.1L88 52.3L89 57.8L90 60.1L92 61.7L94 61.7L95 61.1L96 59.3L96.6 56.9L97.2 52.3L97.6 48.4L98 46.5L98.4 48.5L98.8 52.4L99.4 57.1L100 59.7L101 61.6L102 62.5L104 63.2L106 63.5L108 63.6L110 63.7L112 63.8L114 63.8L116 63.8L118 63.9L120 63.9L122 63.9L124 63.9L126 63.9L128 63.9L130 63.9L132 63.9L134 63.9L136 63.9L138 63.9L140 64.0L142 64.0L144 64.0L146 64.0L148 64.0L150 64.0" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 56C62 56 60 46 72 40S92 22 100 12H114" fill="none" stroke="#FF9B71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    nome: 'Simulador de ¹H',
+    area: 'rmn',
+    resumo: 'Espectro a partir da molécula ou de δ e J',
+    endereco: '../RMN/Simulador-1H/index.html',
+    comMolecula: 'Espectro de ¹H previsto, com δ e J',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M10 68H150" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 64V46M42 64V20M50 64V20M58 64V46M108 64V37M117 64V12M126 64V37" fill="none" stroke="#FF9B71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M10 63.9L12 63.8L14 63.8L16 63.8L18 63.7L20 63.7L22 63.6L24 63.5L26 63.3L28 63.0L30 62.2L31 61.2L32 59.1L32.6 56.3L33.2 51.3L33.6 47.1L34 44.9L34.4 46.9L34.8 50.9L35.4 55.6L36 58.1L37 59.5L38 59.2L39 57.4L40 52.6L40.6 46.0L41.2 34.0L41.6 23.9L42 18.7L42.4 23.8L42.8 33.8L43.4 45.6L44 52.0L45 56.4L46 57.5L47 56.4L48 52.0L48.6 45.6L49.2 33.8L49.6 23.8L50 18.7L50.4 23.9L50.8 34.0L51.4 46.0L52 52.6L53 57.4L54 59.2L55 59.4L56 58.0L56.6 55.6L57.2 50.9L57.6 46.9L58 44.9L58.4 47.1L58.8 51.3L59.4 56.3L60 59.1L61 61.2L62 62.2L64 63.0L66 63.3L68 63.5L70 63.6L72 63.6L74 63.7L76 63.7L78 63.7L80 63.7L82 63.8L84 63.8L86 63.7L88 63.7L90 63.7L92 63.7L94 63.6L96 63.5L98 63.4L100 63.2L102 62.7L104 61.6L105 60.2L106 57.1L106.6 53.0L107.2 45.6L107.6 39.3L108 36.1L108.4 39.2L108.8 45.3L109.4 52.5L110 56.3L111 58.9L112 59.5L113 58.9L114 56.7L115 51.0L115.6 43.3L116 34.7L116.2 29.1L116.6 17.2L117 11.2L117.4 17.2L117.8 29.1L118 34.7L118.4 43.3L119 51.0L120 56.7L121 58.9L122 59.5L123 58.9L124 56.3L124.6 52.5L125.2 45.3L125.6 39.2L126 36.1L126.4 39.3L126.8 45.6L127.4 53.0L128 57.1L129 60.3L130 61.6L132 62.8L134 63.2L136 63.4L138 63.6L140 63.7L142 63.7L144 63.8L146 63.8L148 63.8L150 63.9" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    nome: 'Preditor de ¹³C',
+    area: 'rmn',
+    resumo: 'Deslocamentos a partir da estrutura',
+    endereco: '../RMN/Preditor-13C/index.html',
+    comMolecula: 'Deslocamentos de ¹³C previstos e DEPT',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M34.0 16.0L51.3 26.0L51.3 46.0L34.0 56.0L16.7 46.0L16.7 26.0ZM35.5 22.1L45.3 27.7M45.3 44.3L35.5 49.9M21.2 41.6L21.2 30.4" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51.3" cy="26.0" r="4.5" fill="#FF9B71" stroke="none" stroke-width="1.5"/><path d="M59.3 23.0C72 12 88 10 101 15" fill="none" stroke="#FF9B71" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><path d="M72 66H152" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 65V42M119 65V30M129 65V36M143 65V52" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M107 65V21" fill="none" stroke="#FF9B71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    nome: 'Verificador de Estrutura',
+    area: 'rmn',
+    resumo: 'A estrutura combina com o espectro?',
+    endereco: '../RMN/Verificador-Estrutura/index.html',
+    comMolecula: 'Compara a estrutura com os sinais medidos',
+    comSinais: 'Leva os sinais; falta escrever a estrutura',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M26.0 19.0L41.6 28.0L41.6 46.0L26.0 55.0L10.4 46.0L10.4 28.0ZM27.4 24.5L36.2 29.5M36.2 44.5L27.4 49.5M14.5 42.1L14.5 31.9" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="37" r="15" fill="#FF9B71" stroke="none" stroke-width="1.5"/><path d="M73 37.500l5 5.5 9.5-11" fill="none" stroke="#1D1C1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 60H154" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 56.8L108 56.7L110 56.6L112 56.5L114 56.1L116 55.3L117 54.3L118 52.0L118.6 49.0L119.2 43.5L119.6 38.9L120 36.5L120.4 38.8L120.8 43.3L121.4 48.7L122 51.6L123 53.6L124 54.3L126 53.6L127 51.9L128 47.6L128.6 42.0L129.2 31.7L129.6 23.0L130 18.5L130.4 23.0L130.8 31.7L131.4 42.0L132 47.6L133 51.9L134 53.6L136 54.3L137 53.6L138 51.6L138.6 48.7L139.2 43.3L139.6 38.8L140 36.5L140.4 38.9L140.8 43.5L141.4 49.0L142 52.0L143 54.3L144 55.3L146 56.1L148 56.5L150 56.6L152 56.7L154 56.8" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    nome: 'Busca de Espectros',
+    area: 'rmn',
+    resumo: 'Encontra espectros parecidos',
+    endereco: '../RMN/Busca-Espectros/index.html',
+    comSinais: 'Moléculas com espectro parecido',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M8 66H152" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 61.9L10 61.8L12 61.8L14 61.7L16 61.7L18 61.5L20 61.1L22 60.2L23 59.0L24 56.3L24.6 52.7L25.2 46.2L25.6 40.6L26 37.8L26.4 40.6L26.8 46.1L27.4 52.6L28 56.2L29 58.8L30 59.9L32 60.3L33 60.0L34 58.7L34.6 57.0L35.2 53.8L35.6 51.0L36 49.7L36.4 51.1L36.8 53.9L37.4 57.2L38 59.0L39 60.4L40 61.0L42 61.4L44 61.6L46 61.7L48 61.8L50 61.8L52 61.8L54 61.8L56 61.8L58 61.8L60 61.8L62 61.8L64 61.8L66 61.7L68 61.6L70 61.5L72 61.4L74 61.0L76 60.1L77 59.0L78 56.4L78.6 53.1L79.2 47.0L79.6 41.9L80 39.3L80.4 41.8L80.8 46.8L81.4 52.7L82 55.8L83 57.9L84 58.4L85 58.0L86 56.3L87 51.9L87.6 46.0L88 39.4L88.2 35.1L88.6 26.0L89 21.3L89.4 26.0L89.8 35.1L90 39.4L90.4 46.0L91 51.9L92 56.3L93 58.0L94 58.4L95 57.9L96 55.8L96.6 52.7L97.2 46.8L97.6 41.8L98 39.3L98.4 41.9L98.8 47.0L99.4 53.1L100 56.4L101 59.0L102 60.1L104 61.0L106 61.3L108 61.5L110 61.6L112 61.7L114 61.7L116 61.7L118 61.7L120 61.7L122 61.7L124 61.7L126 61.6L128 61.4L130 61.0L132 59.8L133 58.4L134 55.0L134.6 50.5L135.2 42.3L135.6 35.5L136 31.9L136.4 35.5L136.8 42.3L137.4 50.5L138 55.0L139 58.4L140 59.8L142 61.0L144 61.4L146 61.6L148 61.7L150 61.8L152 61.8" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="89" cy="34" r="24" fill="#FF9B71" fill-opacity=".14" stroke="#FF9B71" stroke-width="2.5"/><path d="M106.5 51.500L120 65" fill="none" stroke="#FF9B71" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    nome: 'Visualizador de RMN 2D',
+    area: 'rmn',
+    resumo: 'COSY, HSQC e HMBC',
+    endereco: '../RMN/Visualizador-2D/index.html',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M44 20H124V70H44Z" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 70L124 20" fill="none" stroke="#A3A09B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/><path d="M44 16.0L46 15.9L48 15.9L50 15.9L52 15.9L54 15.8L56 15.5L57 15.2L58 14.3L58.6 13.1L59.2 10.4L59.6 7.6L60 6.0L60.4 7.6L60.8 10.4L61.4 13.1L62 14.3L63 15.1L64 15.5L66 15.7L68 15.8L70 15.9L72 15.9L74 15.8L76 15.8L78 15.7L80 15.3L81 14.9L82 13.8L82.6 12.2L83.2 8.7L83.6 5.1L84 3.0L84.4 5.1L84.8 8.7L85.4 12.2L86 13.8L87 14.9L88 15.3L90 15.7L92 15.8L94 15.9L96 15.9L98 15.9L100 15.8L102 15.8L104 15.5L105 15.2L106 14.5L106.6 13.3L107.2 10.9L107.6 8.5L108 7.0L108.4 8.5L108.8 11.0L109.4 13.3L110 14.5L111 15.2L112 15.5L114 15.8L116 15.9L118 15.9L120 15.9L122 16.0L124 16.0" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="60" cy="60" rx="5.5" ry="4" fill="none" stroke="#F1F0EE" stroke-width="1.6"/><ellipse cx="60" cy="60" rx="2.2" ry="1.6" fill="#F1F0EE"/><ellipse cx="84" cy="45" rx="5.5" ry="4" fill="none" stroke="#F1F0EE" stroke-width="1.6"/><ellipse cx="84" cy="45" rx="2.2" ry="1.6" fill="#F1F0EE"/><ellipse cx="108" cy="30" rx="5.5" ry="4" fill="none" stroke="#F1F0EE" stroke-width="1.6"/><ellipse cx="108" cy="30" rx="2.2" ry="1.6" fill="#F1F0EE"/><ellipse cx="84" cy="60" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="84" cy="60" rx="2.2" ry="1.6" fill="#FF9B71"/><ellipse cx="60" cy="45" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="60" cy="45" rx="2.2" ry="1.6" fill="#FF9B71"/><ellipse cx="108" cy="45" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="108" cy="45" rx="2.2" ry="1.6" fill="#FF9B71"/><ellipse cx="84" cy="30" rx="5.5" ry="4" fill="none" stroke="#FF9B71" stroke-width="1.6"/><ellipse cx="84" cy="30" rx="2.2" ry="1.6" fill="#FF9B71"/></svg>`
+  },
+  {
+    nome: 'Solventes e impurezas',
+    area: 'rmn',
+    resumo: 'De onde vem um sinal a mais no espectro',
+    endereco: '../RMN/Solventes-Impurezas/index.html',
+    comSinais: 'De onde pode vir cada sinal',
+    todosOsSinais: true,
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><path d="M34 12C44 26 50 34 50 44a16 16 0 0 1-32 0C18 34 24 26 34 12Z" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 45a9 9 0 0 0 9 9" fill="none" stroke="#FF9B71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 66H152" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 61.9L66 61.9L68 61.9L70 61.9L72 61.9L74 61.9L76 61.9L78 61.9L80 61.9L82 61.8L84 61.8L86 61.8L88 61.7L90 61.7L92 61.5L94 61.3L96 60.8L97 60.3L98 58.9L98.6 57.1L99.2 53.3L99.6 49.3L100 46.9L100.4 49.0L100.8 52.8L101.4 56.2L102 57.5L103 57.4L104 54.8L104.6 50.6L105.2 41.5L105.6 32.1L106 26.4L106.4 31.8L106.8 41.1L107.4 49.7L108 53.4L109 54.5L110 51.3L110.6 45.5L111.2 32.3L111.6 18.6L112 10.3L112.4 18.6L112.8 32.3L113.4 45.5L114 51.3L115 54.5L116 53.4L116.6 49.7L117.2 41.1L117.6 31.8L118 26.4L118.4 32.1L118.8 41.5L119.4 50.6L120 54.8L121 57.4L122 57.5L122.6 56.2L123.2 52.8L123.6 49.0L124 46.9L124.4 49.3L124.8 53.3L125.4 57.1L126 58.9L127 60.3L128 60.8L130 61.3L132 61.5L134 61.7L136 61.7L138 61.8L140 61.8L142 61.8L144 61.9L146 61.9L148 61.9L150 61.9L152 61.9" fill="none" stroke="#F1F0EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 62V51M140 62V48" fill="none" stroke="#FF9B71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    nome: 'Conversor de RMN',
+    area: 'rmn',
+    resumo: 'ppm, Hz e campo',
+    endereco: '../RMN/Conversor-RMN/index.html',
+    comConversao: 'ppm e Hz neste aparelho',
+    figura: `<svg viewBox="0 0 160 75" aria-hidden="true"><text x="34" y="44" text-anchor="middle" font-size="23" font-weight="600" fill="#F1F0EE">ppm</text><text x="128" y="44" text-anchor="middle" font-size="23" font-weight="600" fill="#F1F0EE">Hz</text><path d="M68 30H100M94 24l6 6-6 6" fill="none" stroke="#FF9B71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 46H70M76 40l-6 6 6 6" fill="none" stroke="#FF9B71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  },
+  {
+    nome: 'Calculadora Científica',
+    area: 'calculadora-cientifica',
+    resumo: 'Constantes físicas e gráfico de funções',
+    endereco: '../Calculadoras/Calculadora-Cientifica/index.html',
+    destaque: true,
+    figura: `<svg viewBox="28 4 266 140" fill="none" stroke-width="3" aria-hidden="true"><path stroke="#A3A09B" d="M35 90H290"/><path stroke="#FF9B71" stroke-dasharray="6 6" d="M193 12V140"/><path stroke="#FF9B71" d="M37 99Q178 102 183 140M203 10Q210 73 286 78"/><rect x="76" y="27" width="93" height="86" rx="12" stroke="#F1F0EE" fill="#1D1C1B"/><path stroke="#F1F0EE" d="M91 51l12 38M119 54q-9 0-9 16t9 16 9-16-9-16M137 62l10-8v32"/></svg>`
+  },
+  {
+    nome: 'Calculadora de Cálculo Diferencial e Integral',
+    area: 'calculadora-cientifica',
+    resumo: 'Derivadas e integrais passo a passo',
+    endereco: '../Calculadoras/Calculo-Diferencial-Integral/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" d="M45 110H275M100 140V10"/><path stroke="#F1F0EE" d="M50 130Q150 -80 270 110"/><path stroke="#FF9B71" d="M120 10L270 75"/></svg>`
+  },
+  {
+    nome: 'Calculadora de Álgebra Linear',
+    area: 'calculadora-cientifica',
+    resumo: 'Matrizes e sistemas passo a passo',
+    endereco: '../Calculadoras/Algebra-Linear/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#F1F0EE" d="M100 14H78V136H100M220 14H242V136H220"/><path stroke="#A3A09B" stroke-width="7" d="M149 40h22m18 0h22M109 75h22m58 0h22M109 110h22m18 0h22"/><path stroke="#FF9B71" stroke-width="9" d="M109 40h22m18 35h22m18 35h22"/></svg>`
+  },
+  {
+    nome: 'Calculadora de Conversões',
+    area: 'calculadora-cientifica',
+    resumo: 'Unidades, massa e mol, fótons e gases',
+    endereco: '../Calculadoras/Conversoes/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#F1F0EE" d="M30 30H290V120H30Z"/><path stroke="#A3A09B" d="M55 30v22m25-22v12m25-12v22m25-22v12m25-12v22m25-22v12m25-12v22m25-22v12m25-12v22"/><path stroke="#FF9B71" d="M70 84h180l-16-16m16 16-16 16M70 84l16-16M70 84l16 16"/></svg>`
+  },
+  {
+    nome: 'Calculadora de Equações Diferenciais',
+    area: 'calculadora-cientifica',
+    resumo: 'EDOs e sistemas passo a passo',
+    endereco: '../Calculadoras/EDO/index.html',
+    figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" stroke-linecap="round" d="M40 22l18 14M40 52l18 8M40 98l18 -8M40 128l18 -14M80 22l18 14M80 52l18 8M80 98l18 -8M80 128l18 -14M120 22l18 14M120 52l18 8M120 98l18 -8M120 128l18 -14M160 22l18 14M160 52l18 8M160 98l18 -8M160 128l18 -14M200 22l18 14M200 52l18 8M200 98l18 -8M200 128l18 -14M240 22l18 14M240 52l18 8M240 98l18 -8M240 128l18 -14M280 22l18 14M280 52l18 8M280 98l18 -8M280 128l18 -14"/><path stroke="#F1F0EE" d="M30 75H290"/><path stroke="#FF9B71" stroke-width="5" d="M30 8Q95 75 290 73"/></svg>`
+  }
+];

@@ -1,0 +1,153 @@
+/* As cores e a letra vêm de visual/tema.css. */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; line-height: 1.45; }
+
+header, main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+main { padding-top: 0; }
+main, #resultados { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+.principal, .principal:hover:enabled { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+header p { margin: 0; color: var(--texto-suave); }
+
+button, input, select {
+  padding: 7px 11px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto-campo);
+  background: var(--campo);
+  color: var(--texto);
+  font: inherit;
+}
+button, select { cursor: pointer; }
+button:hover:enabled { background: var(--realce); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--erro); }
+a { color: var(--destaque); }
+
+.painel { min-width: 0; padding: 20px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+.dica { margin: 12px 0 0; color: var(--texto-suave); font-size: .9rem; }
+.dica:empty { display: none; }
+.erro { margin: 10px 0 0; color: var(--erro); font-weight: 600; }
+.erro:empty { display: none; }
+.cuidado { margin: 12px 0 0; color: #ffd08a; font-size: .9rem; }
+.ok { color: #8fd6a0; }
+.fora { color: #ff7b7b; }
+.sem { color: #ffc46b; }
+.fraco { color: var(--texto-suave); }
+
+/* Entrada */
+label { display: block; margin-bottom: 6px; color: var(--texto-suave); font-size: .9rem; }
+.linha { display: flex; flex-wrap: wrap; gap: 12px; }
+.linha input { flex: 1 1 220px; min-width: 0; }
+.achado { overflow-wrap: anywhere; }
+#outras .estrutura-campo, .duas { margin-top: 14px; }
+.duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 799px) { .duas { grid-template-columns: minmax(0, 1fr); } }
+textarea {
+  display: block; width: 100%; padding: 9px 12px; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo);
+  background: var(--campo); color: var(--texto); font: inherit; line-height: 1.5; resize: vertical;
+  field-sizing: content; min-height: 2.9em; max-height: 14em; scrollbar-color: var(--borda-campo) var(--campo);
+}
+#lido-c, #lido-h { margin-top: 6px; overflow-wrap: anywhere; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.solvente { display: flex; align-items: center; gap: 8px; margin: 0; }
+.exemplos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; color: var(--texto-suave); font-size: .9rem; }
+.exemplos > span:last-child { display: contents; }
+.exemplos button { padding: 3px 10px; border-radius: 999px; }
+
+/* Desenhos de moléculas */
+.figura { display: flex; justify-content: center; align-items: center; min-width: 0; }
+.figura svg { width: 100%; max-height: 260px; color: var(--texto); }
+.figura text { font: 14px var(--letra); fill: currentColor; stroke: none; }
+.figura .letra { fill: var(--destaque); font-size: 12px; font-weight: 700; cursor: pointer; }
+.figura .letra.aceso { fill: var(--texto); }
+.halo { fill: var(--destaque); opacity: 0; cursor: pointer; }
+.halo.aceso { opacity: .45; }
+
+/* Veredito */
+.ver { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: center; }
+@media (max-width: 640px) { .ver { grid-template-columns: minmax(0, 1fr); } }
+.selo { margin: 0 0 6px; font-size: 1.7rem; font-weight: 700; }
+h2.ok { color: #8fd6a0; }
+h2.fora { color: #ff7b7b; }
+h2.sem { color: #ffc46b; }
+.ver p { margin-top: 0; margin-bottom: 0; }
+.ver p.dica, .ver p.cuidado { margin-top: 10px; }
+.ver ul { margin: 8px 0 0; padding-left: 20px; }
+.ver li { margin: 4px 0; }
+
+/* Classificação */
+#andamento { color: var(--texto-suave); font-size: .9rem; white-space: nowrap; }
+#cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.cartao { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px; background: none; text-align: left; border-color: var(--borda); }
+.cartao.melhor { border-color: var(--destaque); }
+.cartao[aria-pressed="true"] { background: var(--campo); box-shadow: inset 0 0 0 1px var(--texto-suave); }
+.ordem { position: absolute; color: var(--destaque); font-weight: 700; }
+.cartao .figura { height: 130px; }
+.cartao .figura svg { height: 100%; max-height: 100%; }
+.cartao small { color: var(--texto-suave); font-size: .85rem; }
+.cartao small.sem { color: #ffc46b; }
+.cartao small:empty { display: none; }
+#ver-todas { margin-top: 14px; }
+
+/* Sinal por sinal */
+#sinais .titulo-com-botao { flex-wrap: wrap; justify-content: flex-start; }
+#abrir-com { margin-left: auto; }
+.alternar { display: inline-flex; flex: none; margin: -6px 0 8px; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); overflow: hidden; }
+.alternar button { padding-inline: 16px; border: 0; border-radius: 0; background: none; }
+.alternar button:focus-visible { outline-offset: -2px; }
+.alternar [aria-pressed="true"], .alternar [aria-pressed="true"]:hover:enabled { background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+#sinais .titulo-com-botao + .dica { margin: -4px 0 10px; }
+.legenda { margin: 6px 0; color: var(--texto-suave); font-size: .85rem; }
+#espelho svg { display: block; }
+#espelho text { fill: #a3a09b; font: 13px var(--letra); }
+#espelho path { fill: none; cursor: pointer; }
+#espelho .linha-eixo { stroke: #5a5753; cursor: default; }
+#espelho .pico { stroke: var(--texto); stroke-width: 2; }
+#espelho .ligacao { stroke: var(--texto); stroke-dasharray: 3 3; opacity: .7; }
+#espelho .alvo { stroke: transparent; stroke-width: 10; }
+#espelho .fora { stroke: #ff7b7b; }
+#espelho .sem { stroke: #ffc46b; }
+#espelho .fraco { stroke: #76716b; }
+#espelho .pico.aceso, #espelho .ligacao.aceso { stroke: var(--destaque); stroke-width: 3.5; opacity: 1; }
+
+.detalhe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px; align-items: start; margin-top: 12px; }
+.detalhe .figura { position: sticky; top: 12px; min-height: 180px; }
+.detalhe.grande { grid-template-columns: minmax(0, 1fr); }
+.detalhe.grande .figura { position: static; order: -1; }
+.detalhe.grande .figura svg { max-height: 420px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { padding: 4px 8px 6px 4px; color: var(--texto-suave); font-size: .9rem; font-weight: 500; text-align: left; }
+td { padding: 5px 8px 5px 4px; border-top: 1px solid var(--borda); }
+tbody th { padding: 5px 8px 5px 4px; border-top: 1px solid var(--borda); }
+tbody th button { min-width: 2.4em; padding: 4px 6px; border-color: transparent; background: none; color: var(--destaque); font-weight: 700; text-align: left; }
+tr.aceso { background: var(--realce); }
+@media (max-width: 999px) {
+  .detalhe { grid-template-columns: minmax(0, 1fr); }
+  .detalhe .figura { position: static; order: -1; }
+}
+
+/* Em tela estreita, cada sinal é um cartão: letra, grupo e situação em cima, o resto embaixo. */
+@media (max-width: 700px) {
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody { display: block; }
+  tr { display: grid; grid-template-columns: 2.8em minmax(0, 1fr); column-gap: 8px; padding: 8px 4px; border-top: 1px solid var(--borda); }
+  :is(tbody th, td) { grid-column: 2; padding: 1px 0; border: 0; }
+  tbody th { grid-column: 1; grid-row: 1 / span 6; align-self: start; padding: 0; }
+  td[data-rotulo] { font-size: .9rem; }
+  td[data-rotulo]::before { content: attr(data-rotulo) ": "; color: var(--texto-suave); }
+  td.grupo { font-weight: 600; }
+}
+
+#texto { min-height: 12em; max-height: 24em; font-size: .9rem; }
+
+@media (max-width: 480px) {
+  header, main { padding-inline: 12px; }
+  .painel { padding: 14px; }
+  .titulo-com-botao { flex-wrap: wrap; }
+}

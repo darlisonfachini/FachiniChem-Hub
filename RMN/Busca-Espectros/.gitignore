@@ -1,0 +1,5 @@
+graphify-out/
+__pycache__/
+.superpowers/
+montar/saida/
+testes/medir/saida/

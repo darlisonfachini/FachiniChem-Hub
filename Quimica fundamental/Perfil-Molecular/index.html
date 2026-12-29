@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil Molecular · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#quimica-fundamental" title="Voltar para Química fundamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Química fundamental</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" ><path d="M220.0 23.0L220.0 46.7 M210.5 63.2L190.0 75.0 M190.0 75.0L160.0 57.7 M160.0 57.7L130.0 75.0 M158.2 64.5L136.8 76.8 M130.0 75.0L100.0 57.7 M100.0 57.7L100.0 34.0 M105.0 57.7L105.0 34.0 M130.0 75.0L130.0 109.7 M130.0 109.7L160.0 127.0 M136.8 107.8L158.2 120.2 M160.0 127.0L190.0 109.7 M190.0 109.7L210.5 121.5 M190.0 109.7L190.0 75.0 M185.0 104.7L185.0 80.0" fill="none" stroke="#FF9B71" stroke-width="2.2" stroke-linecap="round"/><text x="220.0" y="63.2" text-anchor="middle" font-size="16" font-weight="600" fill="#FF9B71">O</text><text x="100.0" y="28.5" text-anchor="middle" font-size="16" font-weight="600" fill="#FF9B71">O</text><text x="214.0" y="132.5" text-anchor="start" font-size="16" font-weight="600" fill="#FF9B71">OH</text></svg></div>
+    <h1>Perfil Molecular</h1>
+    <p>Informe uma molécula em qualquer representação e veja todas as outras.</p>
+    <form id="form-entrada">
+      <fieldset disabled class="entrada">
+        <label for="entrada">Molécula</label>
+        <textarea id="entrada" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="SMILES, InChI, InChIKey, número CAS, nome ou o conteúdo de um arquivo MOL"></textarea>
+        <button type="submit">Ler</button>
+        <label class="botao" for="arquivo">Abrir arquivo</label>
+        <input id="arquivo" type="file" accept=".mol,.sdf,.sd,.smi,.smiles,.txt,.png,.jpg,.jpeg,.webp,.gif,.bmp">
+        <button type="button" id="limpar">Limpar</button>
+      </fieldset>
+      <fieldset disabled class="exemplos">
+        <span>Exemplos:</span>
+        <button type="button" data-exemplo="CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O">mentol</button>
+        <button type="button" data-exemplo="InChI=1S/C8H10N4O2/c1-10-4-9-6-5(10)7(13)12(3)8(14)11(6)2/h4H,1-3H3">cafeína (InChI)</button>
+        <button type="button" data-exemplo="CC(=O)Nc1ccc(O)cc1">paracetamol</button>
+        <button type="button" data-exemplo="ibuprofeno">ibuprofeno</button>
+      </fieldset>
+    </form>
+    <div class="recado">
+      <p id="mensagem" class="mensagem" role="status"></p>
+      <button type="button" id="como-nome" hidden>Ler como nome</button>
+    </div>
+    <div id="busca" class="recado" hidden>
+      <p id="busca-texto"></p>
+      <button type="button" id="buscar">Buscar</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="achados" class="painel" aria-labelledby="titulo-achados" hidden>
+      <h2 id="titulo-achados">Qual destas estruturas?</h2>
+      <div id="achados-opcoes" class="opcoes"></div>
+    </section>
+
+    <section id="conferir" class="painel" aria-labelledby="titulo-conferir" hidden>
+      <h2 id="titulo-conferir">Confira a leitura</h2>
+      <p id="conferir-aviso" class="aviso" hidden>Esta leitura é duvidosa. Compare cada átomo e ligação com a imagem.</p>
+      <img id="conferir-imagem" alt="A imagem que foi lida">
+      <p class="dica">Compare a imagem com o desenho e corrija no editor o que estiver diferente.</p>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-desenho">
+      <h2 id="titulo-desenho">Desenho</h2>
+      <div id="editor"></div>
+      <p class="dica">Desenhe do zero ou altere a molécula. O resto da página acompanha.</p>
+      <div class="acoes">
+        <button type="button" data-baixar="svg" disabled>Baixar desenho (SVG)</button>
+      </div>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-representacoes">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-representacoes">Representações</h2>
+        <span id="abrir-com"></span>
+      </div>
+      <p id="estereo-atalho" hidden><a href="#estereo">A estereoquímica não está definida: ver as opções</a></p>
+      <dl class="representacoes">
+        <dt>Fórmula</dt>
+        <dd><span id="formula"></span></dd>
+        <dt>Massa molar</dt>
+        <dd><span id="massa"></span></dd>
+        <dt>SMILES</dt>
+        <dd><code id="smiles"></code><button type="button" data-copiar="smiles" disabled>Copiar</button></dd>
+        <dt>InChI</dt>
+        <dd><code id="inchi"></code><button type="button" data-copiar="inchi" disabled>Copiar</button></dd>
+        <dt>InChIKey</dt>
+        <dd><code id="inchikey"></code><button type="button" data-copiar="inchikey" disabled>Copiar</button></dd>
+        <dt>Nome popular</dt>
+        <dd><span id="popular"></span><button type="button" data-copiar="popular" disabled hidden>Copiar</button></dd>
+        <dt>Nome IUPAC</dt>
+        <dd><code id="iupac"></code><button type="button" data-copiar="iupac" disabled hidden>Copiar</button></dd>
+        <dt>Número CAS</dt>
+        <dd><code id="cas"></code><button type="button" data-copiar="cas" disabled hidden>Copiar</button></dd>
+        <dd class="acoes nomes">
+          <button type="button" id="buscar-nomes" disabled>Buscar nomes e CAS</button>
+          <span id="nomes-texto" class="dica" role="status"></span>
+        </dd>
+        <dt>MOL</dt>
+        <dd class="acoes">
+          <button type="button" data-copiar="mol" disabled>Copiar</button>
+          <button type="button" data-baixar="mol" disabled>Baixar</button>
+        </dd>
+      </dl>
+    </section>
+
+    <section id="estereo" class="painel" aria-labelledby="titulo-estereo" hidden>
+      <h2 id="titulo-estereo">A estereoquímica não está definida</h2>
+      <p id="estereo-texto" class="dica"></p>
+      <p id="estereo-ponte" class="dica" hidden>Esta molécula tem anéis com ponte: algumas destas opções podem ser impossíveis de montar.</p>
+      <div id="estereo-opcoes" class="opcoes"></div>
+    </section>
+
+    <section id="modelo" class="painel" aria-labelledby="titulo-modelo" hidden>
+      <h2 id="titulo-modelo">Modelo 3D</h2>
+      <p id="modelo-texto" class="dica" role="status"></p>
+      <div id="visor"></div>
+      <p id="modelo-legenda" class="dica" hidden></p>
+      <div class="acoes">
+        <button type="button" id="baixar-3d" disabled>Baixar MOL 3D</button>
+      </div>
+    </section>
+
+    <section id="sinais" class="painel" aria-labelledby="titulo-sinais" hidden>
+      <h2 id="titulo-sinais">Sinais esperados</h2>
+      <p id="sinais-texto" class="dica" role="status"></p>
+      <div id="sinais-conteudo" hidden>
+        <ul id="sinais-avisos"></ul>
+        <!-- O desenho fica à vista só até o fim deste bloco. -->
+        <div>
+          <img id="sinais-desenho" alt="Molécula com os átomos do sinal escolhido em destaque">
+          <p class="dica">Passe o mouse ou toque num sinal para ver seus átomos. Sinais podem se sobrepor: um espectro real pode mostrar menos.</p>
+          <div class="colunas">
+            <div>
+              <h3>¹H</h3>
+              <p id="total-h"></p>
+              <div id="lista-h" class="lista"></div>
+              <div id="trocaveis">
+                <p class="dica">H em O, N ou S: podem trocar e nem sempre aparecem.</p>
+                <div id="lista-trocaveis" class="lista"></div>
+              </div>
+            </div>
+            <div>
+              <h3>¹³C</h3>
+              <p id="total-c"></p>
+              <div id="lista-c" class="lista"></div>
+            </div>
+          </div>
+        </div>
+        <div id="dept">
+          <h3 id="titulo-dept">DEPT-135 e DEPT-90</h3>
+          <table aria-labelledby="titulo-dept">
+            <thead>
+              <tr><th scope="col">Sinal</th><th scope="col">Carbono</th><th scope="col">DEPT-135</th><th scope="col">DEPT-90</th></tr>
+            </thead>
+            <tbody id="dept-linhas"></tbody>
+            <tfoot>
+              <tr><th scope="row" colspan="2">Sinais a esperar</th><td id="total-135"></td><td id="total-90"></td></tr>
+            </tfoot>
+          </table>
+          <p class="dica">Fase usual: no DEPT-135, CH e CH₃ para cima e CH₂ para baixo. Alguns espectros são processados com a fase invertida.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="propriedades" class="painel" aria-labelledby="titulo-propriedades" hidden>
+      <h2 id="titulo-propriedades">Propriedades</h2>
+      <dl class="propriedades">
+        <div>
+          <dt>Massa exata</dt>
+          <dd id="massaExata"></dd>
+          <dd class="dica">Soma das massas do isótopo mais comum de cada átomo, ou do isótopo marcado.</dd>
+        </div>
+        <div>
+          <dt>logP</dt>
+          <dd id="logP"></dd>
+          <dd class="dica">Preferência por gordura (positivo) ou por água (negativo). É uma estimativa, pelo método de Crippen.</dd>
+        </div>
+        <div>
+          <dt>TPSA</dt>
+          <dd id="tpsa"></dd>
+          <dd class="dica">Área da superfície polar da molécula. Quanto maior, mais difícil atravessar membranas.</dd>
+        </div>
+        <div>
+          <dt>Doadores de ligação de hidrogênio</dt>
+          <dd id="doadores"></dd>
+          <dd class="dica">Ligações O–H e N–H (regra de Lipinski).</dd>
+        </div>
+        <div>
+          <dt>Aceptores de ligação de hidrogênio</dt>
+          <dd id="aceptores"></dd>
+          <dd class="dica">Átomos de O e N (regra de Lipinski).</dd>
+        </div>
+        <div>
+          <dt>Ligações giráveis</dt>
+          <dd id="giraveis"></dd>
+          <dd class="dica">Ligações simples, fora de anéis, que mudam a forma da molécula ao girar. A ligação C–N de amida não conta.</dd>
+        </div>
+        <div>
+          <dt>Anéis</dt>
+          <dd id="aneis"></dd>
+          <dd class="dica">Menor número de anéis que descreve a estrutura.</dd>
+        </div>
+        <div>
+          <dt>Estereocentros</dt>
+          <dd id="estereocentros"></dd>
+          <dd class="dica">Átomos de quiralidade, definidos ou não. Ligações duplas E/Z não entram.</dd>
+        </div>
+        <div>
+          <dt>Grau de insaturação</dt>
+          <dd id="insaturacoes"></dd>
+          <dd class="dica">Anéis mais ligações duplas (a tripla vale duas), pela fórmula molecular.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="composicao" class="painel" aria-labelledby="titulo-composicao" hidden>
+      <h2 id="titulo-composicao">Composição e padrão isotópico</h2>
+      <div class="colunas">
+        <div>
+          <h3 id="titulo-elementar">Composição em massa</h3>
+          <table id="elementar" aria-labelledby="titulo-elementar">
+            <thead><tr><th scope="col">Elemento</th><th scope="col">Átomos</th><th scope="col">Massa</th></tr></thead>
+            <tbody id="elementar-linhas"></tbody>
+          </table>
+          <p id="elementar-falta" class="dica" hidden>Não conheço a massa de um dos isótopos marcados.</p>
+        </div>
+        <div>
+          <h3 id="titulo-isotopos">Padrão isotópico</h3>
+          <p id="isotopos-texto" class="dica"></p>
+          <div id="isotopos">
+            <div id="isotopos-grafico" aria-hidden="true"></div>
+            <table aria-labelledby="titulo-isotopos">
+              <thead><tr><th scope="col">Pico</th><th scope="col" id="isotopos-massa">Massa (u)</th><th scope="col">Intensidade</th></tr></thead>
+              <tbody id="isotopos-linhas"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oxidacao" class="painel" aria-labelledby="titulo-oxidacao" hidden>
+      <h2 id="titulo-oxidacao">Estados de oxidação</h2>
+      <div class="colunas">
+        <img id="oxidacao-desenho" alt="Molécula com os átomos do estado de oxidação escolhido em destaque">
+        <div>
+          <div id="oxidacao-lista" class="lista"></div>
+          <p class="dica">Passe o mouse ou toque para ver os átomos. Os elétrons de cada ligação contam para o átomo mais eletronegativo, pela escala de Pauling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="empirica" class="painel" aria-labelledby="titulo-empirica">
+      <h2 id="titulo-empirica">Fórmula empírica</h2>
+      <p class="dica">A partir das porcentagens de uma análise elementar. Não depende da molécula acima.</p>
+      <form id="form-empirica" class="entrada">
+        <label for="analise">Porcentagens</label>
+        <input id="analise" type="text" autocomplete="off" spellcheck="false" placeholder="C 40,0; H 6,7; O 53,3">
+        <label for="massa-medida">Massa molar (opcional)</label>
+        <input id="massa-medida" type="text" inputmode="decimal" autocomplete="off" placeholder="180,2">
+        <button type="submit">Calcular</button>
+      </form>
+      <div class="recado">
+        <p id="empirica-mensagem" class="mensagem" role="status"></p>
+        <button type="button" id="completar-o" hidden></button>
+      </div>
+      <div id="empirica-resultado" hidden>
+        <table aria-labelledby="titulo-empirica">
+          <thead><tr><th scope="col">Elemento</th><th scope="col">Medida</th><th scope="col">Mols em 100 g</th><th scope="col">Proporção</th><th scope="col">Átomos</th><th scope="col">Calculada</th></tr></thead>
+          <tbody id="empirica-linhas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- A ordem importa: a página aparece antes das bibliotecas, que somam cerca de 13 MB. -->
+  <script src="js/bibliotecas.js"></script>
+  <script src="js/leitura.js"></script>
+  <script src="js/representacoes.js"></script>
+  <script src="js/estereo.js"></script>
+  <script src="js/propriedades.js"></script>
+  <script src="js/isotopos.js"></script>
+  <script src="js/composicao.js"></script>
+  <script src="js/modelo3d.js"></script>
+  <script src="js/sinais.js"></script>
+  <script src="js/servicos.js"></script>
+  <script src="js/imagem.js"></script>
+  <script src="js/bibliotecas/openchemlib.js"></script>
+  <script src="js/bibliotecas/openchemlib-dados.js"></script>
+  <script src="js/bibliotecas/3Dmol-min.js"></script>
+  <script src="js/bibliotecas/inchi.js"></script>
+  <script src="js/bibliotecas/rdkit.js"></script>
+  <script src="js/bibliotecas/rdkit-wasm.js"></script>
+  <!-- O botão "Abrir com" vem do Hub. Sem a pasta dele ao lado, a página funciona sem o botão. -->
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+</body>
+</html>

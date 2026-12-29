@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Testes do Processador Espectral</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    li { padding: 4px 0; overflow-wrap: anywhere; }
+    .passou::marker { content: "✔ "; color: #1a7f37; }
+    .falhou::marker { content: "✘ "; color: #b42318; }
+    .falhou { color: #b42318; }
+  </style>
+</head>
+<body>
+  <h1>Testes do Processador Espectral</h1>
+  <p id="resumo">Rodando...</p>
+  <ol id="lista"></ol>
+  <script src="../js/tabela.js"></script>
+  <script src="../js/texto.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="testes.js"></script>
+</body>
+</html>

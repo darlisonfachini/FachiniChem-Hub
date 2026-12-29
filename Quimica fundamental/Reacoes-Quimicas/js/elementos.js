@@ -1,0 +1,23 @@
+// Os 118 elementos: símbolo e nome.
+const ELEMENTOS = {
+  H: "hidrogênio", He: "hélio", Li: "lítio", Be: "berílio", B: "boro", C: "carbono",
+  N: "nitrogênio", O: "oxigênio", F: "flúor", Ne: "neônio", Na: "sódio", Mg: "magnésio",
+  Al: "alumínio", Si: "silício", P: "fósforo", S: "enxofre", Cl: "cloro", Ar: "argônio",
+  K: "potássio", Ca: "cálcio", Sc: "escândio", Ti: "titânio", V: "vanádio", Cr: "cromo",
+  Mn: "manganês", Fe: "ferro", Co: "cobalto", Ni: "níquel", Cu: "cobre", Zn: "zinco",
+  Ga: "gálio", Ge: "germânio", As: "arsênio", Se: "selênio", Br: "bromo", Kr: "criptônio",
+  Rb: "rubídio", Sr: "estrôncio", Y: "ítrio", Zr: "zircônio", Nb: "nióbio", Mo: "molibdênio",
+  Tc: "tecnécio", Ru: "rutênio", Rh: "ródio", Pd: "paládio", Ag: "prata", Cd: "cádmio",
+  In: "índio", Sn: "estanho", Sb: "antimônio", Te: "telúrio", I: "iodo", Xe: "xenônio",
+  Cs: "césio", Ba: "bário", La: "lantânio", Ce: "cério", Pr: "praseodímio", Nd: "neodímio",
+  Pm: "promécio", Sm: "samário", Eu: "európio", Gd: "gadolínio", Tb: "térbio", Dy: "disprósio",
+  Ho: "hólmio", Er: "érbio", Tm: "túlio", Yb: "itérbio", Lu: "lutécio", Hf: "háfnio",
+  Ta: "tântalo", W: "tungstênio", Re: "rênio", Os: "ósmio", Ir: "irídio", Pt: "platina",
+  Au: "ouro", Hg: "mercúrio", Tl: "tálio", Pb: "chumbo", Bi: "bismuto", Po: "polônio",
+  At: "astato", Rn: "radônio", Fr: "frâncio", Ra: "rádio", Ac: "actínio", Th: "tório",
+  Pa: "protactínio", U: "urânio", Np: "netúnio", Pu: "plutônio", Am: "amerício", Cm: "cúrio",
+  Bk: "berquélio", Cf: "califórnio", Es: "einstênio", Fm: "férmio", Md: "mendelévio", No: "nobélio",
+  Lr: "laurêncio", Rf: "rutherfórdio", Db: "dúbnio", Sg: "seabórgio", Bh: "bóhrio", Hs: "hássio",
+  Mt: "meitnério", Ds: "darmstádtio", Rg: "roentgênio", Cn: "copernício", Nh: "nihônio", Fl: "fleróvio",
+  Mc: "moscóvio", Lv: "livermório", Ts: "tenesso", Og: "oganessônio",
+};

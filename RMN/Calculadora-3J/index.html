@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de ³J · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" ><path d="M40 16V122H298" fill="none" stroke="#A3A09B" stroke-width="1"/><text x="40" y="140" text-anchor="middle" font-size="12" fill="#A3A09B">0°</text><text x="165" y="140" text-anchor="middle" font-size="12" fill="#A3A09B">90°</text><text x="290" y="140" text-anchor="middle" font-size="12" fill="#A3A09B">180°</text><text x="32" y="26" text-anchor="end" font-size="12" fill="#A3A09B">³J</text><path d="M40.0 47.8L44.2 48.0L48.3 48.6L52.5 49.5L56.7 50.7L60.8 52.3L65.0 54.2L69.2 56.3L73.3 58.8L77.5 61.5L81.7 64.3L85.8 67.4L90.0 70.6L94.2 73.9L98.3 77.2L102.5 80.6L106.7 83.9L110.8 87.2L115.0 90.4L119.2 93.5L123.3 96.3L127.5 99.0L131.7 101.4L135.8 103.6L140.0 105.4L144.2 107.0L148.3 108.1L152.5 109.0L156.7 109.4L160.8 109.5L165.0 109.1L169.2 108.4L173.3 107.3L177.5 105.8L181.7 103.9L185.8 101.7L190.0 99.2L194.2 96.3L198.3 93.2L202.5 89.8L206.7 86.2L210.8 82.4L215.0 78.5L219.2 74.5L223.3 70.4L227.5 66.3L231.7 62.2L235.8 58.1L240.0 54.2L244.2 50.4L248.3 46.8L252.5 43.4L256.7 40.3L260.8 37.4L265.0 34.9L269.2 32.7L273.3 30.9L277.5 29.5L281.7 28.4L285.8 27.8L290.0 27.6" fill="none" stroke="#F1F0EE" stroke-width="2.4"/><path d="M123.3 122V96.3H40" fill="none" stroke="#FF9B71" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="123.3" cy="96.3" r="5.5" fill="#FF9B71"/></svg></div>
+    <h1>Calculadora de ³J por conformação</h1>
+    <p>Como a forma de uma molécula aparece no espectro de RMN de ¹H.</p>
+    <div class="abas" role="tablist" aria-label="Como escolher a molécula">
+      <button type="button" role="tab" id="aba-prontas" aria-controls="painel-prontas" aria-selected="true">Moléculas prontas</button>
+      <button type="button" role="tab" id="aba-busca" aria-controls="painel-busca" aria-selected="false" tabindex="-1">Pesquisar molécula</button>
+    </div>
+    <div id="painel-prontas" role="tabpanel" aria-labelledby="aba-prontas">
+      <div class="escolha">
+        <label for="molecula">Molécula</label>
+        <select id="molecula"></select>
+      </div>
+    </div>
+    <div id="painel-busca" role="tabpanel" aria-labelledby="aba-busca" hidden>
+      <form id="form-busca" class="escolha">
+        <label for="busca">Molécula</label>
+        <input id="busca" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nome, SMILES, InChI, InChIKey ou CAS" aria-describedby="dica-busca">
+        <button type="submit">Calcular</button>
+      </form>
+      <p id="dica-busca" class="dica">Também dá para colar ou arrastar até aqui um arquivo MOL. Nome, CAS e InChIKey são enviados ao OPSIN e ao PubChem; o resto fica no seu computador.</p>
+    </div>
+    <form id="opcoes" class="opcoes" hidden>
+      <p id="opcoes-titulo"></p>
+      <p id="opcoes-aviso" class="avisos"></p>
+      <fieldset>
+        <legend id="opcoes-legenda"></legend>
+        <div id="opcoes-lista" class="opcoes-lista"></div>
+      </fieldset>
+      <button type="submit">Calcular</button>
+    </form>
+    <div id="andamento" class="andamento" hidden>
+      <label for="progresso">Calculando confôrmeros</label>
+      <progress id="progresso" max="1" value="0"></progress>
+      <span id="porcentagem"></span>
+      <button type="button" id="cancelar">Cancelar</button>
+    </div>
+    <p id="mensagem-calculo" class="mensagem" role="status"></p>
+  </header>
+
+  <main>
+    <section class="painel" aria-labelledby="titulo-molecula">
+      <div class="titulo-com-botao">
+        <h2 id="titulo-molecula"></h2>
+        <span id="abrir-com"></span>
+      </div>
+      <div id="visor3d"></div>
+      <div class="passos">
+        <button type="button" id="conformero-anterior">‹ Anterior</button>
+        <button type="button" id="conformero-proximo">Próximo ›</button>
+      </div>
+      <p id="legenda-conformero" class="legenda"></p>
+      <ul id="avisos-molecula" class="avisos"></ul>
+      <p id="legenda-par" class="legenda"></p>
+      <p id="aviso-par" class="aviso-par" role="status"></p>
+      <p class="dica">Clique em dois H de carbonos vizinhos para trocar o par. Arraste para girar. Use a roda do mouse ou dois dedos para aproximar.</p>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-curva">
+      <h2 id="titulo-curva">Curva de Karplus</h2>
+      <div id="curva"></div>
+      <p class="legenda"><span id="legenda-pontos"></span> Quanto maior o ponto, maior a população. <span id="legenda-curvas"></span></p>
+      <p class="dica">Clique num ponto para ver o confôrmero em 3D. Se os pontos se cobrirem, use os botões Anterior e Próximo.</p>
+    </section>
+
+    <section class="painel largo" aria-label="Equação, temperatura e acoplamento">
+      <fieldset class="equacao">
+        <legend>Equação</legend>
+        <label><input type="radio" name="equacao" value="haasnoot" checked> Haasnoot-Altona</label>
+        <label><input type="radio" name="equacao" value="karplus"> Karplus simples</label>
+      </fieldset>
+      <p id="substituintes" class="dica"></p>
+      <p id="aviso-equacao" class="avisos" role="status"></p>
+      <div class="controle">
+        <label for="temperatura">Temperatura</label>
+        <input id="temperatura" type="range" min="200" max="400" step="1" value="298">
+        <output id="valor-temperatura" for="temperatura"></output>
+      </div>
+      <div class="resultados">
+        <p id="j-previsto" class="destaque" aria-live="polite"></p>
+        <p id="j-experimental"></p>
+      </div>
+      <p id="comparacao" class="legenda"></p>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-multipleto">
+      <h2 id="titulo-multipleto">Multipleto simulado</h2>
+      <div id="multipleto"></div>
+      <p id="legenda-multipleto" class="legenda"></p>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-limitacoes">
+      <h2 id="titulo-limitacoes">Limitações do modelo</h2>
+      <ul class="limitacoes">
+        <li><strong>Energias em fase gasosa.</strong> O campo de força MMFF94 não inclui o solvente. Isso pesa mais nas glicoses e na molécula clorada.</li>
+        <li><strong>Populações só pela energia.</strong> O cálculo usa a energia de cada mínimo e ignora a entropia vibracional.</li>
+        <li><strong>Karplus simples.</strong> ³J(φ) = 7,76·cos²φ − 1,10·cosφ + 1,40 depende só do ângulo. A eletronegatividade dos substituintes fica de fora.</li>
+        <li><strong>Haasnoot-Altona.</strong> Corrige a curva pela eletronegatividade e pela posição dos quatro átomos ligados aos dois carbonos. No ajuste dos autores, o desvio típico foi de 0,4 a 0,5 Hz. Eles não a recomendam para etanos 1,2-dissubstituídos, como X-CH₂-CH₂-Y. Fonte das duas equações: Haasnoot, de Leeuw e Altona, <cite>Tetrahedron</cite> 1980, 36, 2783.</li>
+        <li><strong>Anéis de cinco membros.</strong> Um efeito através do espaço muda os J cis, e a equação não o inclui. Em prolinas, pares cis que ela prevê com até 0,4 Hz de diferença chegam a diferir 1,1 Hz no experimento. Fonte: de Leeuw, van Beuzekom e Altona, <cite>J. Comput. Chem.</cite> 1983, 4, 438.</li>
+        <li><strong>Multipleto de primeira ordem.</strong> O desenho mostra só o acoplamento entre os H escolhidos.</li>
+        <li><strong>Moléculas por nome ou SMILES.</strong> Os confôrmeros vêm de uma busca por amostragem feita no navegador, e a página avisa quando pode faltar algum. Não há valor experimental para comparar. São aceitas moléculas neutras com até 30 átomos além dos H.</li>
+        <li><strong>Só a forma desenhada.</strong> Tautômeros e a forma aberta dos açúcares são outras moléculas, e a página não as inclui na conta. Confôrmeros, como cadeira e gauche, já entram todos.</li>
+        <li><strong>Temperatura do experimento.</strong> O valor experimental é fixo e não acompanha o controle de temperatura. Compare perto de 298 K.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- A ordem importa: biblioteca 3D, dados, cálculo e tela. A OpenChemLib é grande e só
+       serve para o SMILES, então vem no fim, para a página aparecer antes. -->
+  <script src="js/3Dmol-min.js"></script>
+  <script src="dados/moleculas.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/simetria.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/conformeros.js"></script>
+  <script src="js/isomeros.js"></script>
+  <script src="busca/inchi.js"></script>
+  <script src="busca/traducao.js"></script>
+  <script src="busca/busca.js"></script>
+  <!-- O botão "Abrir com" vem do Hub. Sem a pasta dele ao lado, a página funciona sem o botão. -->
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="js/openchemlib.js"></script>
+  <script src="js/openchemlib-dados.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificador de Estrutura · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="busca/busca.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#rmn" title="Voltar para RMN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>RMN</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <h1>Verificador de Estrutura</h1>
+    <p>Veja se uma estrutura combina com os sinais de ¹H e ¹³C que você mediu.</p>
+  </header>
+
+  <main>
+    <section class="painel" aria-labelledby="titulo-entrada">
+      <h2 id="titulo-entrada">O que comparar</h2>
+      <form id="form" novalidate>
+        <div class="estrutura-campo">
+          <label for="busca">Estrutura proposta: nome, SMILES, InChI, InChIKey, CAS ou arquivo MOL</label>
+          <div class="linha">
+            <input id="busca" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nome, SMILES, InChI, InChIKey ou CAS">
+            <button type="button" id="mais">+ Outra estrutura</button>
+          </div>
+          <p class="dica achado" role="status"></p>
+          <div class="opcoes"></div>
+        </div>
+        <div id="outras"></div>
+        <div class="duas">
+          <div>
+            <label for="sinais-c">Sinais de ¹³C (cole a listagem ou só os δ)</label>
+            <textarea id="sinais-c" rows="2" spellcheck="false" placeholder="166,8; 146,5; 131,4..." aria-describedby="lido-c"></textarea>
+            <p id="lido-c" class="dica" role="status"></p>
+          </div>
+          <div>
+            <label for="sinais-h">Sinais de ¹H (opcional)</label>
+            <textarea id="sinais-h" rows="2" spellcheck="false" placeholder="7,41 (1H), 7,33 (1H), 4,32 (q, 2H)..." aria-describedby="lido-h"></textarea>
+            <p id="lido-h" class="dica" role="status"></p>
+          </div>
+        </div>
+        <div class="acoes">
+          <label class="solvente">Solvente <select id="solvente"><option value="">não informado</option></select></label>
+          <button type="submit" id="verificar" class="principal">Verificar</button>
+        </div>
+      </form>
+      <div class="exemplos"><span>Exemplos:</span><span id="exemplos"></span></div>
+      <p class="dica">Nome, CAS e InChIKey são enviados ao OPSIN e ao PubChem; o resto fica no seu computador.</p>
+      <p id="erro" class="erro" role="alert"></p>
+    </section>
+
+    <div id="resultados" hidden>
+      <section id="veredito" class="painel ver">
+        <div id="desenho-proposta" class="figura"></div>
+        <div>
+          <h2 id="titulo-veredito" class="selo" aria-live="polite"></h2>
+          <p id="frase"></p>
+          <ul id="motivos"></ul>
+          <div id="avisos"></div>
+          <p class="dica">Combinar não prova a estrutura: mostra que os sinais não a contradizem.</p>
+        </div>
+      </section>
+
+      <section class="painel" aria-labelledby="titulo-classificacao">
+        <div class="titulo-com-botao">
+          <h2 id="titulo-classificacao">Outras estruturas que explicam os sinais</h2>
+          <span id="andamento" role="status"></span>
+        </div>
+        <div id="cartoes"></div>
+        <button type="button" id="ver-todas" hidden></button>
+        <p id="sobre-isomeros" class="dica"></p>
+        <p class="dica">Nos testes com espectros reais, a estrutura certa ficou em 1º lugar em 88% dos casos só com ¹³C, em 90% com ¹³C e ¹H e em 57% só com ¹H. Se a 2ª estiver praticamente empatada, os sinais não bastam para escolher.</p>
+      </section>
+
+      <section id="sinais" class="painel" aria-labelledby="titulo-sinais">
+        <div class="titulo-com-botao">
+          <h2 id="titulo-sinais">Sinal por sinal</h2>
+          <div class="alternar" role="group" aria-label="Núcleo mostrado">
+            <button type="button" id="aba-c" aria-pressed="true">¹³C</button>
+            <button type="button" id="aba-h" aria-pressed="false">¹H</button>
+          </div>
+          <span id="abrir-com"></span>
+        </div>
+        <p class="dica">Aponte um sinal para ver os átomos. Clique para fixar.</p>
+        <p class="legenda">Medido</p>
+        <div id="espelho"></div>
+        <p id="previsto-para" class="legenda"></p>
+        <div class="detalhe">
+          <table>
+            <thead><tr><th scope="col">Sinal</th><th scope="col" id="coluna-grupo">Carbono</th><th scope="col">Previsto (ppm)</th><th scope="col">Faixa provável</th><th scope="col">Medido (ppm)</th><th scope="col">Diferença</th><th scope="col">Situação</th></tr></thead>
+            <tbody id="linhas"></tbody>
+          </table>
+          <div id="molecula" class="figura"></div>
+        </div>
+        <p class="dica">Os δ previstos são estimativas, não medidas. Dados do <a href="https://nmrshiftdb.nmr.uni-koeln.de" rel="noreferrer">nmrshiftdb2</a>.</p>
+      </section>
+
+      <section class="painel" aria-labelledby="titulo-relatorio">
+        <h2 id="titulo-relatorio">Relatório</h2>
+        <textarea id="texto" readonly rows="8" aria-labelledby="titulo-relatorio"></textarea>
+        <div class="acoes">
+          <button type="button" id="copiar" class="principal">Copiar texto</button>
+          <button type="button" id="baixar-csv">Tabela CSV</button>
+          <span id="aviso-copia" role="status"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/bibliotecas/openchemlib.js"></script>
+  <script src="busca/inchi.js"></script>
+  <script src="busca/traducao.js"></script>
+  <script src="busca/busca.js"></script>
+  <script src="dados/rede.js"></script>
+  <script src="dados/deslocamentos.js"></script>
+  <script src="dados/solventes.js"></script>
+  <script src="dados/cortes.js"></script>
+  <script src="js/grafo.js"></script>
+  <script src="js/rede.js"></script>
+  <script src="js/ambiente.js"></script>
+  <script src="js/deslocamento.js"></script>
+  <script src="js/leitura.js"></script>
+  <script src="js/previsao-c.js"></script>
+  <script src="js/previsao-h.js"></script>
+  <script src="js/casamento.js"></script>
+  <script src="js/veredito.js"></script>
+  <script src="js/isomeros.js"></script>
+  <script src="js/estrutura.js"></script>
+  <script src="js/pagina.js"></script>
+  <script src="js/relatorio.js"></script>
+  <script src="js/espelho.js"></script>
+  <!-- O botão "Abrir com" vem do Hub. Sem a pasta dele ao lado, a página funciona sem o botão. -->
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+</body>
+</html>

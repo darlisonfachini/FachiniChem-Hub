@@ -1,0 +1,1708 @@
+tabela,nucleo,solvente,delta,composto,grupo,mult
+1,h,cdcl3,8.62-8.61,pyridine,"CH (2,6)",m
+1,h,cdcl3,2.17,acetone,CH3,s
+1,h,cdcl3,8.03,formic acid,HCO,s
+1,h,cdcl3,2.14,methyl ethyl ketone,CH3CO,s
+1,h,cdcl3,7.68,pyridine,CH (4),"tt, 7.6, 1.8"
+1,h,cdcl3,2.13,MIBK,CH,"nonet, 6.8"
+1,h,cdcl3,7.38-7.28,benzyl alcohol,CH,m
+1,h,cdcl3,2.12,MIBK,CH3CO,s
+1,h,cdcl3,7.38-7.28,benzyl alcohol,CH,m
+1,h,cdcl3,2.10,acetic acid,CH3,s
+1,h,cdcl3,7.36-7.22,chlorobenzene,CH,m
+1,h,cdcl3,2.10,acetonitrile,CH3,s
+1,h,cdcl3,7.32-7.27,anisole,"CH (3,5)",m
+1,h,cdcl3,2.09,glycol diacetate,CH3,s
+1,h,cdcl3,7.30-7.26,pyridine,"CH (3,5)",m
+1,h,cdcl3,2.06,iso-butyl acetate,CH3CO,s
+1,h,cdcl3,7.30-7.26,ethyl benzene,"CH (3,5)",m
+1,h,cdcl3,2.06,methyl acetate,CH3CO,s
+1,h,cdcl3,7.28-7.24,toluene,"CH (3,5)",m
+1,h,cdcl3,2.05,iso-amyl acetate,CH3CO,s
+1,h,cdcl3,7.23-7.15,ethyl benzene,"CH (2,6)",m
+1,h,cdcl3,2.05,n-butyl acetate,CH3CO,s
+1,h,cdcl3,7.23-7.15,ethyl benzene,CH (4),m
+1,h,cdcl3,2.05,ethyl acetate,CH3CO,s
+1,h,cdcl3,7.18-7.14,toluene,"CH (2,4,6)",m
+1,h,cdcl3,2.03-1.81,2-MeTHF,"Hc, HD, HE",m
+1,h,cdcl3,7.15,m-xylene,CH (5),"t, 7.5"
+1,h,cdcl3,2.02,iso-propyl acetate,CH3CO,s
+1,h,cdcl3,7.14-7.09,p-cymene,ArH,m
+1,h,cdcl3,2.00-1.94,DMPU,CH2,m
+1,h,cdcl3,7.14-7.08,o-xylene,CH,m
+1,h,cdcl3,1.92,iso-butyl acetate,CH,"nonet, 6.7"
+1,h,cdcl3,7.06,p-xylene,CH,s
+1,h,cdcl3,1.87-1.84,tetrahydrofuran,CH2,m
+1,h,cdcl3,7.00-6.96,m-xylene,"CH (2,4,6)",m
+1,h,cdcl3,1.84-1.86,cyclohexanone,"CH2 (3,5)",m
+1,h,cdcl3,6.97-6.89,anisole,"CH (2,4,6)",m
+1,h,cdcl3,1.77,iso-butanol,CH,"nonet, 6.6"
+1,h,cdcl3,5.30,dichloromethane,CH2,s
+1,h,cdcl3,1.74-1.50,CPME,CH2,m
+1,h,cdcl3,4.99,iso-propyl acetate,CH,"sept, 6.3"
+1,h,cdcl3,1.72,iso-amyl alcohol,CH,"nonet, 6.7"
+1,h,cdcl3,4.71,benzyl alcohol,CH2,"d, 5.9"
+1,h,cdcl3,1.71-1.73,cyclohexanone,CH2 (4),m
+1,h,cdcl3,4.30-4.22,L-ethyl lactate,CH,m
+1,h,cdcl3,1.70-1.60,methyl cyclohexane,CH2,m
+1,h,cdcl3,4.27,glycol diacetate,CH2,s
+1,h,cdcl3,1.68,iso-amyl acetate,CH,"nonet, 6.7"
+1,h,cdcl3,4.25,L-ethyl lactate,CH2,"q, 7.1"
+1,h,cdcl3,1.64,benzyl alcohol,OH,"t, 5.9"
+1,h,cdcl3,4.12,ethyl acetate,C*H2*CH3,"q, 7"
+1,h,cdcl3,1.64-1.57,n-butyl acetate,OCH2C*H2*,m
+1,h,cdcl3,4.10,iso-amyl acetate,OCH2,"t, 6.8"
+1,h,cdcl3,1.60-1.52,n-butanol,C*H2*CH2OH,m
+1,h,cdcl3,4.07,n-butyl acetate,OCH2,"t, 6.7"
+1,h,cdcl3,1.52,iso-amyl acetate,C*H2*CH,"q, 6.9"
+1,h,cdcl3,4.03,iso-propanol,CH,"sept, 6.1"
+1,h,cdcl3,1.49,TAME,CH2,"q, 7.5"
+1,h,cdcl3,3.94,2-MeTHF,CH,"dp, 7.9, 6.1"
+1,h,cdcl3,1.47,iso-amyl alcohol,C*H2*CH,"q, 6.8"
+1,h,cdcl3,3.89,2-MeTHF,OC*HA*HB,"td, 7.7, 5.9"
+1,h,cdcl3,1.44-1.35,n-butanol,C*H2*CH3,m
+1,h,cdcl3,3.85,iso-butyl acetate,CH2,"d, 6.7"
+1,h,cdcl3,1.43-1.34,n-butyl acetate,C*H*2CH3,m
+1,h,cdcl3,3.82-3.78,CPME,CH,m
+1,h,cdcl3,1.43,cyclohexane,CH2,s
+1,h,cdcl3,3.81,anisole,OCH3,s
+1,h,cdcl3,1.42,L-ethyl lactate,C*H*3CH,"d, 6.9"
+1,h,cdcl3,3.79,dimethyl carbonate,CH3,s
+1,h,cdcl3,1.42,ethanol,OH,br s
+1,h,cdcl3,3.76,ethylene glycol,CH2,s
+1,h,cdcl3,1.41,2-MeTHF,HF,"ddt, 11.7, 8.8, 7.6"
+1,h,cdcl3,3.76-3.73,tetrahydrofuran,CH2O,m
+1,h,cdcl3,1.39-1.06,methyl cyclohexane,"CH2, CH",m
+1,h,cdcl3,3.72,ethanol,CH2,"q, 7.0"
+1,h,cdcl3,1.32-1.24,n-heptane,CH2,m
+1,h,cdcl3,3.71,2-MeTHF,OCHA*HB*,"td, 8.0, 6.3"
+1,h,cdcl3,1.31,L-ethyl lactate,C*H*3CH2,"t, 7.1"
+1,h,cdcl3,3.68,iso-amyl alcohol,C*H2*OH,"t, 6.8"
+1,h,cdcl3,1.30,iso-butanol,OH,"t, 5.5"
+1,h,cdcl3,3.67,methyl acetate,OCH3,s
+1,h,cdcl3,1.27,tert-butanol,CH3,s
+1,h,cdcl3,3.65,n-butanol,C*H2*OH,"t, 6.7"
+1,h,cdcl3,1.26,ethyl acetate,CH2C*H3*,"t, 7"
+1,h,cdcl3,3.49,methanol,CH3,s
+1,h,cdcl3,1.24,ethanol,CH3,"t, 7.0"
+1,h,cdcl3,3.41,iso-butanol,CH2,"dd, 6.5, 5.5"
+1,h,cdcl3,1.24,p-cymene,(CH3)2,"d, 6.9"
+1,h,cdcl3,3.41,ETBE,CH2,"q, 7.0"
+1,h,cdcl3,1.24,ethyl benzene,CH3,"t, 7.6"
+1,h,cdcl3,3.28,CPME,OCH3,s
+1,h,cdcl3,1.23,iso-propyl acetate,(CH3)2,"d, 6.3"
+1,h,cdcl3,3.25-3.22,DMPU,NCH2,m
+1,h,cdcl3,1.23,2-MeTHF,CH3,"d, 6.1"
+1,h,cdcl3,3.22,MTBE,OCH3,s
+1,h,cdcl3,1.21,iso-propanol,CH3,"d, 6.1"
+1,h,cdcl3,3.18,TAME,OCH3,s
+1,h,cdcl3,1.20,n-butanol,OH,br s
+1,h,cdcl3,3.05-3.02,sulfolane,CH2SO2,m
+1,h,cdcl3,1.20,ETBE,(CH3)3,s
+1,h,cdcl3,2.92,DMPU,NCH3,s
+1,h,cdcl3,1.19,MTBE,CCH3,s
+1,h,cdcl3,2.87,p-cymene,C*H*(CH3)2,"sept, 6.9"
+1,h,cdcl3,1.17,ETBE,CH3,"t, 7.0"
+1,h,cdcl3,2.79,L-ethyl lactate,OH,"d, 5.5"
+1,h,cdcl3,1.13,TAME,(CH3)2,s
+1,h,cdcl3,2.65,ethyl benzene,CH2,"q, 7.6"
+1,h,cdcl3,1.06,methyl ethyl ketone,CH2C*H3*,"t, 7"
+1,h,cdcl3,2.62,dimethyl sulfoxide,CH3,s
+1,h,cdcl3,1.05,methanol,OH,br s
+1,h,cdcl3,2.46,methyl ethyl ketone,CH2,"q, 7"
+1,h,cdcl3,0.94,n-butanol,CH3,"t, 7.3"
+1,h,cdcl3,2.36,toluene,CH3,s
+1,h,cdcl3,0.94,n-butyl acetate,CH2C*H3*,"t, 7.4"
+1,h,cdcl3,2.33,cyclohexanone,"CH2 (2,6)","t, 7"
+1,h,cdcl3,0.93,iso-butyl acetate,(CH3)2,"d, 6.7"
+1,h,cdcl3,2.32,p-cymene,Ar-CH3,s
+1,h,cdcl3,0.92,iso-amyl acetate,(CH3)2,"d, 6.6"
+1,h,cdcl3,2.32,m-xylene,CH3,s
+1,h,cdcl3,0.92,iso-amyl alcohol,CH3,"d, 6.7"
+1,h,cdcl3,2.31,p-xylene,CH3,s
+1,h,cdcl3,0.92,iso-butanol,CH3,"d, 6.7"
+1,h,cdcl3,2.30,MIBK,CH2,"d, 7.0"
+1,h,cdcl3,0.92-0.82,methyl cyclohexane,CH2,m
+1,h,cdcl3,2.28,ethylene glycol,OH,br s
+1,h,cdcl3,0.92,MIBK,(CH3)2,"d, 6.7"
+1,h,cdcl3,2.26,o-xylene,CH3,s
+1,h,cdcl3,0.88,n-heptane,CH3,"t, 6.8"
+1,h,cdcl3,2.25-2.21,sulfolane,CH2,m
+1,h,cdcl3,0.87,TAME,CH2C*H3*,"t, 7.5"
+1,h,cdcl3,2.23,acetic anhydride,CH3,s
+1,h,cdcl3,0.86,methyl cyclohexane,CH3,"d, 6.6"
+2,c,cdcl3,212.57,cyclohexanone,CO,
+2,c,cdcl3,74.77,TAME,C,
+2,c,cdcl3,27.71,iso-butyl acetate,CH,
+2,c,cdcl3,209.56,methyl ethyl ketone,CO,
+2,c,cdcl3,72.87,MTBE,C,
+2,c,cdcl3,27.64,ETBE,(CH3)3,
+2,c,cdcl3,208.83,MIBK,CO,
+2,c,cdcl3,72.56,ETBE,C,
+2,c,cdcl3,27.00,cyclohexanone,"CH2 (3,5)",
+2,c,cdcl3,207.07,acetone,CO,
+2,c,cdcl3,70.63,iso-butyl acetate,CH2,
+2,c,cdcl3,26.99,MTBE,CCH3,
+2,c,cdcl3,175.99,acetic acid,CO,
+2,c,cdcl3,69.80,iso-butanol,CH2,
+2,c,cdcl3,26.94,cyclohexane,CH2,
+2,c,cdcl3,175.70,L-ethyl lactate,CO,
+2,c,cdcl3,69.15,tert-butanol,C,
+2,c,cdcl3,26.50,methyl cyclohexane,CH2,
+2,c,cdcl3,172.15,iso-amyl acetate,CO,
+2,c,cdcl3,68.00,tetrahydrofuran,CH2O,
+2,c,cdcl3,26.40,methyl cyclohexane,CH2,
+2,c,cdcl3,171.48,methyl acetate,CO,
+2,c,cdcl3,67.72,2-MeTHF,CH2O,
+2,c,cdcl3,25.92,2-MeTHF,*C*H2CH2O,
+2,c,cdcl3,171.36,ethyl acetate,CO,
+2,c,cdcl3,67.64,iso-propyl acetate,CH,
+2,c,cdcl3,25.68,tetrahydrofuran,CH2,
+2,c,cdcl3,171.20,n-butyl acetate,CO,
+2,c,cdcl3,66.78,L-ethyl lactate,CH,
+2,c,cdcl3,25.14,iso-propanol,CH3,
+2,c,cdcl3,171.19,iso-butyl acetate,CO,
+2,c,cdcl3,65.31,benzyl alcohol,CH2,
+2,c,cdcl3,25.09,iso-amyl acetate,CH,
+2,c,cdcl3,170.76,glycol diacetate,CO,
+2,c,cdcl3,64.50,iso-propanol,CH,
+2,c,cdcl3,24.97,cyclohexanone,CH2 (4),
+2,c,cdcl3,170.63,iso-propyl acetate,CO,
+2,c,cdcl3,64.36,n-butyl acetate,OCH2,
+2,c,cdcl3,24.74,iso-amyl alcohol,CH,
+2,c,cdcl3,166.38,acetic anhydride,CO,
+2,c,cdcl3,63.79,ethylene glycol,CH2,
+2,c,cdcl3,24.66,MIBK,CH,
+2,c,cdcl3,165.40,formic acid,CO,
+2,c,cdcl3,63.56,iso-amyl acetate,OCH2,
+2,c,cdcl3,24.50,TAME,(CH3)2,
+2,c,cdcl3,159.59,anisole,C (1),
+2,c,cdcl3,62.76,n-butanol,CH2OH,
+2,c,cdcl3,24.10,p-cymene,(CH3)2,
+2,c,cdcl3,156.85,DMPU,CO,
+2,c,cdcl3,62.21,glycol diacetate,CH2,
+2,c,cdcl3,23.55,CPME,"CH2 (3,4)",
+2,c,cdcl3,156.45,dimethyl carbonate,CO,
+2,c,cdcl3,61.63,L-ethyl lactate,CH2,
+2,c,cdcl3,22.91,methyl cyclohexane,CH3,
+2,c,cdcl3,149.90,pyridine,"CH (2,6)",
+2,c,cdcl3,61.36,iso-amyl alcohol,CH2OH,
+2,c,cdcl3,22.79,sulfolane,CH2,
+2,c,cdcl3,145.89,p-cymene,C (4),
+2,c,cdcl3,60.49,ethyl acetate,CH2,
+2,c,cdcl3,22.71,n-heptane,"CH2 (2,6)",
+2,c,cdcl3,144.25,ethylbenzene,C (1),
+2,c,cdcl3,58.28,ethanol,CH2,
+2,c,cdcl3,22.62,iso-amyl alcohol,CH3,
+2,c,cdcl3,140.98,benzyl alcohol,C (1),
+2,c,cdcl3,56.79,ETBE,CH2,
+2,c,cdcl3,22.55,MIBK,(CH3)2,
+2,c,cdcl3,137.88,toluene,C (1),
+2,c,cdcl3,56.30,CPME,CH3,
+2,c,cdcl3,22.45,iso-amyl acetate,(CH3)2,
+2,c,cdcl3,137.78,m-xylene,"C (1,3)",
+2,c,cdcl3,55.14,anisole,CH3,
+2,c,cdcl3,22.24,DMPU,CH2,
+2,c,cdcl3,136.49,o-xylene,C (1),
+2,c,cdcl3,54.89,dimethyl carbonate,CH3,
+2,c,cdcl3,22.15,acetic anhydride,CH3,
+2,c,cdcl3,135.89,pyridine,CH (4),
+2,c,cdcl3,53.52,dichloromethane,CH2,
+2,c,cdcl3,21.84,iso-propyl acetate,(CH3)2,
+2,c,cdcl3,135.14,p-cymene,C (1),
+2,c,cdcl3,52.82,MIBK,CH2,
+2,c,cdcl3,21.45,toluene,CH3,
+2,c,cdcl3,134.67,p-xylene,"C (1,4)",
+2,c,cdcl3,51.58,methyl acetate,OCH3,
+2,c,cdcl3,21.42,iso-propyl acetate,*C*H3CO,
+2,c,cdcl3,134.29,chlorobenzene,C (1),
+2,c,cdcl3,51.16,sulfolane,CH2SO2,
+2,c,cdcl3,21.33,m-xylene,CH3,
+2,c,cdcl3,129.91,m-xylene,CH (2),
+2,c,cdcl3,50.41,methanol,CH3,
+2,c,cdcl3,21.05,iso-amyl acetate,*C*H3CO,
+2,c,cdcl3,129.71,chlorobenzene,"CH (3,5)",
+2,c,cdcl3,49.45,MTBE,OCH3,
+2,c,cdcl3,21.04,ethyl acetate,*C*H3CO,
+2,c,cdcl3,129.59,o-xylene,"CH (3,6)",
+2,c,cdcl3,49.04,TAME,OCH3,
+2,c,cdcl3,20.99,n-butyl acetate,*C*H3CO,
+2,c,cdcl3,129.44,anisole,"CH (3,5)",
+2,c,cdcl3,47.93,DMPU,NCH2,
+2,c,cdcl3,20.97,2-MeTHF,CH3,
+2,c,cdcl3,129.05,toluene,"CH (2,6)",
+2,c,cdcl3,41.97,cyclohexanone,"CH2 (2,6)",
+2,c,cdcl3,20.95,p-cymene,Ar-CH3,
+2,c,cdcl3,128.98,p-cymene,"CH (2,6)",
+2,c,cdcl3,41.79,iso-amyl alcohol,*C*H2CH,
+2,c,cdcl3,20.94,p-xylene,CH3,
+2,c,cdcl3,128.92,p-xylene,"CH (2,3,5,6)",
+2,c,cdcl3,40.76,dimethyl sulfoxide,CH3,
+2,c,cdcl3,20.93,iso-butyl acetate,*C*H3CO,
+2,c,cdcl3,128.62,chlorobenzene,"CH (2,6)",
+2,c,cdcl3,37.29,iso-amyl acetate,*C*H2CH,
+2,c,cdcl3,20.81,acetic acid,CH3,
+2,c,cdcl3,128.54,benzyl alcohol,"CH (3,5)",
+2,c,cdcl3,36.89,methyl ethyl ketone,CH2,
+2,c,cdcl3,20.80,glycol diacetate,CH3,
+2,c,cdcl3,128.31,ethylbenzene,"CH (3,5)",
+2,c,cdcl3,35.67,DMPU,CH3,
+2,c,cdcl3,20.67,methyl acetate,*C*H3CO,
+2,c,cdcl3,128.24,toluene,"CH (3,5)",
+2,c,cdcl3,35.51,methyl cyclohexane,*C*H2CH,
+2,c,cdcl3,20.41,L-ethyl lactate,*C*H3CH,
+2,c,cdcl3,128.15,m-xylene,CH (5),
+2,c,cdcl3,34.91,n-butanol,*C*H2CH2OH,
+2,c,cdcl3,19.71,o-xylene,CH3,
+2,c,cdcl3,127.85,ethylbenzene,"CH (2,6)",
+2,c,cdcl3,33.70,p-cymene,*C*H(CH3)2,
+2,c,cdcl3,19.16,n-butyl acetate,*C*H2CH3,
+2,c,cdcl3,127.61,benzyl alcohol,CH (4),
+2,c,cdcl3,33.11,2-MeTHF,*C*H2CH,
+2,c,cdcl3,19.08,iso-butyl acetate,(CH3)2,
+2,c,cdcl3,126.98,benzyl alcohol,"CH (2,6)",
+2,c,cdcl3,32.79,methyl cyclohexane,CH,
+2,c,cdcl3,18.92,n-butanol,*C*H2CH3,
+2,c,cdcl3,126.43,chlorobenzene,CH (4),
+2,c,cdcl3,32.14,TAME,CH2,
+2,c,cdcl3,18.86,iso-butanol,CH3,
+2,c,cdcl3,126.28,p-cymene,"CH (3,5)",
+2,c,cdcl3,31.97,CPME,"CH2 (2,5)",
+2,c,cdcl3,18.41,ethanol,CH3,
+2,c,cdcl3,126.04,m-xylene,"CH (4,6)",
+2,c,cdcl3,31.91,n-heptane,"CH2 (3,5)",
+2,c,cdcl3,16.35,ETBE,CH3,
+2,c,cdcl3,125.79,o-xylene,"CH (4,5)",
+2,c,cdcl3,31.25,tert-butanol,CH3,
+2,c,cdcl3,15.60,ethylbenzene,CH3,
+2,c,cdcl3,125.58,ethylbenzene,CH (4),
+2,c,cdcl3,30.92,acetone,CH3,
+2,c,cdcl3,14.19,ethyl acetate,CH2*C*H3,
+2,c,cdcl3,125.31,toluene,CH(4),
+2,c,cdcl3,30.87,iso-butanol,CH,
+2,c,cdcl3,14.18,L-ethyl lactate,*C*H3CH2,
+2,c,cdcl3,123.71,pyridine,"CH (3,5)",
+2,c,cdcl3,30.70,n-butyl acetate,OCH2*C*H2,
+2,c,cdcl3,14.11,n-heptane,CH3,
+2,c,cdcl3,120.67,anisole,CH (4),
+2,c,cdcl3,30.34,MIBK,*C*H3CO,
+2,c,cdcl3,13.86,n-butanol,CH3,
+2,c,cdcl3,116.43,acetonitrile,CN,
+2,c,cdcl3,29.49,methyl ethyl ketone,*C*H3CO,
+2,c,cdcl3,13.71,n-butyl acetate,CH2*C*H3,
+2,c,cdcl3,113.93,anisole,"CH (2,6)",
+2,c,cdcl3,29.04,n-heptane,CH2 (4),
+2,c,cdcl3,8.22,TAME,CH2*C*H3,
+2,c,cdcl3,83.03,CPME,CH,
+2,c,cdcl3,28.89,ethylbenzene,CH2,
+2,c,cdcl3,7.86,methyl ethyl ketone,CH2*C*H3,
+2,c,cdcl3,75.23,2-MeTHF,CH,
+2,c,cdcl3,1.89,acetonitrile,CH3,
+3,h,acetona,8.59-8.57,pyridine,"CH (2,6)",m
+3,h,acetona,2.27,m-xylene,CH3,s
+3,h,acetona,8.11,formic acid,HCO,s
+3,h,acetona,2.26,p-xylene,CH3,s
+3,h,acetona,7.76,pyridine,CH (4),"tt, 7.6, 1.8"
+3,h,acetona,2.23,o-xylene,CH3,s
+3,h,acetona,7.42-7.31,chlorobenzene,CH,m
+3,h,acetona,2.21,acetic anhydride,CH3,s
+3,h,acetona,7.37-7.29,benzyl alcohol,CH,m
+3,h,acetona,2.21-2.17,sulfolane,CH2,m
+3,h,acetona,7.36-7.33,pyridine,"CH (3,5)",m
+3,h,acetona,2.12-2.02,MIBK,CH,m
+3,h,acetona,7.31-7.25,anisole,"CH (3,5)",m
+3,h,acetona,2.09,acetone,CH3,s
+3,h,acetona,7.29-7.25,ethyl benzene,"CH (3,5)",m
+3,h,acetona,2.07,methyl ethyl ketone,CH3CO,s
+3,h,acetona,7.26-7.22,toluene,"CH (3,5)",m
+3,h,acetona,2.06,MIBK,CH3CO,s
+3,h,acetona,7.25-7.20,benzyl alcohol,CH,m
+3,h,acetona,2.05,acetonitrile,CH3,s
+3,h,acetona,7.22-7.19,ethyl benzene,"CH (2,6)",m
+3,h,acetona,2.01,glycol diacetate,CH3,s
+3,h,acetona,7.18-7.12,toluene,"CH (2,4,6)",m
+3,h,acetona,2.00-1.75,2-MeTHF,"Hc, HD, HE",m
+3,h,acetona,7.17-7.13,ethyl benzene,CH (4),m
+3,h,acetona,1.99,iso-butyl acetate,CH3CO,s
+3,h,acetona,7.13-7.07,p-cymene,ArH,m
+3,h,acetona,1.98,methyl acetate,CH3CO,s
+3,h,acetona,7.12-7.03,o-xylene,CH,m
+3,h,acetona,1.97,iso-amyl acetate,CH3CO,s
+3,h,acetona,7.11,m-xylene,CH (5),"t, 7.5"
+3,h,acetona,1.97,n-butyl acetate,CH3CO,s
+3,h,acetona,7.05,p-xylene,CH,s
+3,h,acetona,1.97-1.92,DMPU,CH2,m
+3,h,acetona,6.99-6.94,m-xylene,"CH (2,4,6)",m
+3,h,acetona,1.97,ethyl acetate,CH3CO,s
+3,h,acetona,6.96-6.89,anisole,"CH (2,4,6)",m
+3,h,acetona,1.96,acetic acid,CH3,s
+3,h,acetona,5.63,dichloromethane,CH2,s
+3,h,acetona,1.94,iso-propyl acetate,CH3CO,s
+3,h,acetona,4.91,iso-propyl acetate,CH,"sept, 6.3"
+3,h,acetona,1.89,iso-butyl acetate,CH,"nonet, 6.7"
+3,h,acetona,4.63,benzyl alcohol,CH2,"d, 5.9"
+3,h,acetona,1.81-1.77,tetrahydrofuran,CH2,m
+3,h,acetona,4.24-4.09,L-ethyl lactate,CH,m
+3,h,acetona,1.79-1.83,cyclohexanone,"CH2 (3,5)",m
+3,h,acetona,4.24-4.09,L-ethyl lactate,CH2,m
+3,h,acetona,1.73,iso-amyl alcohol,CH,"nonet, 6.7"
+3,h,acetona,4.24,glycol diacetate,CH2,s
+3,h,acetona,1.72-1.44,CPME,CH2,m
+3,h,acetona,4.16,benzyl alcohol,OH,"t, 5.9"
+3,h,acetona,1.70-1.74,cyclohexanone,CH2 (4),m
+3,h,acetona,4.05,iso-amyl acetate,OCH2,"t, 6.8"
+3,h,acetona,1.70-1.59,methyl cyclohexane,CH2,m
+3,h,acetona,4.05,ethyl acetate,C*H2*CH3,"q, 7"
+3,h,acetona,1.69,iso-amyl acetate,CH,"nonet, 6.7"
+3,h,acetona,4.02,n-butyl acetate,OCH2,"t, 6.7"
+3,h,acetona,1.68,iso-butanol,CH,"nonet, 6.6"
+3,h,acetona,3.95-3.84,iso-propanol,CH,m
+3,h,acetona,1.62-1.55,n-butyl acetate,OCH2C*H2*,m
+3,h,acetona,3.83,2-MeTHF,CH,"dp, 7.9, 6.1"
+3,h,acetona,1.51-1.44,n-butanol,C*H2*CH2OH,m
+3,h,acetona,3.81,iso-butyl acetate,CH2,"d, 6.7"
+3,h,acetona,1.50,iso-amyl acetate,C*H2*CH,"q, 6.9"
+3,h,acetona,3.78,anisole,OCH3,s
+3,h,acetona,1.46,TAME,CH2,"q, 7.5"
+3,h,acetona,3.78,2-MeTHF,OC*HA*HB,"td, 7.7, 5.9"
+3,h,acetona,1.43,cyclohexane,CH2,s
+3,h,acetona,3.77-3.73,CPME,CH,m
+3,h,acetona,1.42-1.33,n-butyl acetate,C*H*2CH3,m
+3,h,acetona,3.72,dimethyl carbonate,CH3,s
+3,h,acetona,1.41-1.32,n-butanol,C*H2*CH3,m
+3,h,acetona,3.64-3.61,tetrahydrofuran,CH2O,m
+3,h,acetona,1.39,iso-amyl alcohol,C*H2*CH,"q, 6.8"
+3,h,acetona,3.59,methyl acetate,OCH3,s
+3,h,acetona,1.39-1.07,methyl cyclohexane,"CH2, CH",m
+3,h,acetona,3.58-3.54,ethylene glycol,CH2,m
+3,h,acetona,1.34,2-MeTHF,HF,"ddt, 11.7, 8.8, 7.6"
+3,h,acetona,3.58,2-MeTHF,OCHA*HB*,"td, 8.0, 6.3"
+3,h,acetona,1.33-1.25,n-heptane,CH2,m
+3,h,acetona,3.57,ethanol,CH2,"qd, 7.0, 5.2"
+3,h,acetona,1.32,L-ethyl lactate,C*H*3CH,"d, 6.9"
+3,h,acetona,3.56,iso-amyl alcohol,C*H2*OH,"td, 6.8, 5.2"
+3,h,acetona,1.23,L-ethyl lactate,C*H*3CH2,"t, 7.1"
+3,h,acetona,3.53,n-butanol,C*H2*OH,"td, 6.5, 5.3"
+3,h,acetona,1.20,p-cymene,(CH3)2,"d, 6.9"
+3,h,acetona,3.45,iso-butanol,OH,"t, 5.5"
+3,h,acetona,1.20,ethyl acetate,CH2C*H3*,"t, 7"
+3,h,acetona,3.39,ethanol,OH,"t, 5.2"
+3,h,acetona,1.20,ethyl benzene,CH3,"t, 7.6"
+3,h,acetona,3.39,iso-propanol,OH,"d, 4.3"
+3,h,acetona,1.19,iso-propyl acetate,(CH3)2,"d, 6.3"
+3,h,acetona,3.37,ETBE,CH2,"q, 7.0"
+3,h,acetona,1.18,tert-butanol,CH3,s
+3,h,acetona,3.35,n-butanol,OH,"t, 5.3"
+3,h,acetona,1.14,ETBE,(CH3)3,s
+3,h,acetona,3.34,iso-amyl alcohol,OH,"t, 5.2"
+3,h,acetona,1.14,2-MeTHF,CH3,"d, 6.1"
+3,h,acetona,3.31,methanol,CH3,"d, 5.3"
+3,h,acetona,1.13,MTBE,CCH3,s
+3,h,acetona,3.29,iso-butanol,CH2,"dd, 6.5, 5.5"
+3,h,acetona,1.12,ethanol,CH3,"t, 7.0"
+3,h,acetona,3.22,tert-butanol,OH,s
+3,h,acetona,1.10,iso-propanol,CH3,"d, 6.1"
+3,h,acetona,3.19,CPME,OCH3,s
+3,h,acetona,1.07,TAME,(CH3)2,s
+3,h,acetona,3.13,MTBE,OCH3,s
+3,h,acetona,1.06,ETBE,CH3,"t, 7.0"
+3,h,acetona,3.12,methanol,OH,"q, 5.3"
+3,h,acetona,0.96,methyl ethyl ketone,CH2C*H3*,"t, 7"
+3,h,acetona,3.10,TAME,OCH3,s
+3,h,acetona,0.93-0.83,methyl cyclohexane,CH2,m
+3,h,acetona,2.97-2.93,sulfolane,CH2SO2,m
+3,h,acetona,0.92,n-butyl acetate,CH2C*H3*,"t, 7.4"
+3,h,acetona,2.85,p-cymene,C*H*(CH3)2,"sept, 6.9"
+3,h,acetona,0.91,iso-amyl acetate,(CH3)2,"d, 6.6"
+3,h,acetona,2.81,DMPU,NCH3,s
+3,h,acetona,0.91,iso-butyl acetate,(CH3)2,"d, 6.7"
+3,h,acetona,2.63,ethyl benzene,CH2,"q, 7.6"
+3,h,acetona,0.90,n-butanol,CH3,"t, 7.3"
+3,h,acetona,2.52,dimethyl sulfoxide,CH3,s
+3,h,acetona,0.89,iso-amyl alcohol,CH3,"d, 6.7"
+3,h,acetona,2.45,methyl ethyl ketone,CH2,"q, 7"
+3,h,acetona,0.88,n-heptane,CH3,"t, 6.8"
+3,h,acetona,2.31,MIBK,CH2,"d, 7.0"
+3,h,acetona,0.88,MIBK,(CH3)2,"d, 6.7"
+3,h,acetona,2.31,toluene,CH3,s
+3,h,acetona,0.87,iso-butanol,CH3,"d, 6.7"
+3,h,acetona,2.27,cyclohexanone,"CH2 (2,6)","t, 7"
+3,h,acetona,0.85,methyl cyclohexane,CH3,"d, 6.6"
+3,h,acetona,2.27,p-cymene,Ar-CH3,s
+3,h,acetona,0.82,TAME,CH2C*H3*,"t, 7.5"
+4,c,acetona,210.36,cyclohexanone,CO,
+4,c,acetona,74.73,TAME,C,
+4,c,acetona,28.49,iso-butyl acetate,CH,
+4,c,acetona,208.30,methyl ethyl ketone,CO,
+4,c,acetona,72.81,MTBE,C,
+4,c,acetona,27.86,ETBE,(CH3)3,
+4,c,acetona,207.75,MIBK,CO,
+4,c,acetona,72.57,ETBE,C,
+4,c,acetona,27.68,cyclohexanone,"CH2 (3,5)",
+4,c,acetona,205.87,acetone,CO,
+4,c,acetona,70.71,iso-butyl acetate,CH2,
+4,c,acetona,27.51,cyclohexane,CH2,
+4,c,acetona,175.57,L-ethyl lactate,CO,
+4,c,acetona,69.46,iso-butanol,CH2,
+4,c,acetona,27.24,MTBE,CCH3,
+4,c,acetona,172.31,acetic acid,CO,
+4,c,acetona,68.16,tert-butanol,C,
+4,c,acetona,27.09,methyl cyclohexane,CH2,
+4,c,acetona,171.29,methyl acetate,CO,
+4,c,acetona,68.07,tetrahydrofuran,CH2O,
+4,c,acetona,26.97,methyl cyclohexane,CH2,
+4,c,acetona,171.02,iso-amyl acetate,CO,
+4,c,acetona,67.87,2-MeTHF,CH2O,
+4,c,acetona,26.47,2-MeTHF,*C*H2CH2O,
+4,c,acetona,170.96,ethyl acetate,CO,
+4,c,acetona,67.74,iso-propyl acetate,CH,
+4,c,acetona,26.19,tetrahydrofuran,CH2,
+4,c,acetona,170.94,n-butyl acetate,CO,
+4,c,acetona,67.43,L-ethyl lactate,CH,
+4,c,acetona,25.77,iso-amyl acetate,CH,
+4,c,acetona,170.89,iso-butyl acetate,CO,
+4,c,acetona,64.68,benzyl alcohol,CH2,
+4,c,acetona,25.77,iso-propanol,CH3,
+4,c,acetona,170.84,glycol diacetate,CO,
+4,c,acetona,64.44,n-butyl acetate,OCH2,
+4,c,acetona,25.59,cyclohexanone,CH2 (4),
+4,c,acetona,170.38,iso-propyl acetate,CO,
+4,c,acetona,64.28,ethylene glycol,CH2,
+4,c,acetona,25.43,iso-amyl alcohol,CH,
+4,c,acetona,167.44,acetic anhydride,CO,
+4,c,acetona,63.74,iso-propanol,CH,
+4,c,acetona,25.05,MIBK,CH,
+4,c,acetona,162.29,formic acid,CO,
+4,c,acetona,63.23,iso-amyl acetate,OCH2,
+4,c,acetona,24.73,TAME,(CH3)2,
+4,c,acetona,160.71,anisole,C (1),
+4,c,acetona,62.81,glycol diacetate,CH2,
+4,c,acetona,24.40,p-cymene,(CH3)2,
+4,c,acetona,157.04,dimethyl carbonate,CO,
+4,c,acetona,62.15,n-butanol,CH2OH,
+4,c,acetona,24.14,CPME,"CH2 (3,4)",
+4,c,acetona,156.97,DMPU,CO,
+4,c,acetona,61.17,L-ethyl lactate,CH2,
+4,c,acetona,23.33,n-heptane,"CH2 (2,6)",
+4,c,acetona,150.67,pyridine,"CH (2,6)",
+4,c,acetona,60.72,iso-amyl alcohol,CH2OH,
+4,c,acetona,23.31,sulfolane,CH2,
+4,c,acetona,146.54,p-cymene,C (4),
+4,c,acetona,60.56,ethyl acetate,CH2,
+4,c,acetona,23.16,methyl cyclohexane,CH3,
+4,c,acetona,144.99,ethylbenzene,C (1),
+4,c,acetona,57.76,ethanol,CH2,
+4,c,acetona,23.13,DMPU,CH2,
+4,c,acetona,143.42,benzyl alcohol,C (1),
+4,c,acetona,57.06,ETBE,CH2,
+4,c,acetona,22.98,iso-amyl alcohol,CH3,
+4,c,acetona,138.49,toluene,C (1),
+4,c,acetona,56.18,CPME,CH3,
+4,c,acetona,22.73,MIBK,(CH3)2,
+4,c,acetona,138.34,m-xylene,"C (1,3)",
+4,c,acetona,55.34,anisole,CH3,
+4,c,acetona,22.71,iso-amyl acetate,(CH3)2,
+4,c,acetona,137.03,o-xylene,C (1),
+4,c,acetona,54.95,dichloromethane,CH2,
+4,c,acetona,22.05,acetic anhydride,CH3,
+4,c,acetona,136.57,pyridine,CH (4),
+4,c,acetona,54.95,dimethyl carbonate,CH3,
+4,c,acetona,22.00,iso-propyl acetate,(CH3)2,
+4,c,acetona,135.70,p-cymene,C (1),
+4,c,acetona,52.80,MIBK,CH2,
+4,c,acetona,21.41,toluene,CH3,
+4,c,acetona,135.27,p-xylene,"C (1,4)",
+4,c,acetona,51.60,sulfolane,CH2SO2,
+4,c,acetona,21.32,m-xylene,CH3,
+4,c,acetona,134.63,chlorobenzene,C (1),
+4,c,acetona,51.51,methyl acetate,OCH3,
+4,c,acetona,21.29,2-MeTHF,CH3,
+4,c,acetona,130.94,chlorobenzene,"CH (3,5)",
+4,c,acetona,49.81,methanol,CH3,
+4,c,acetona,21.19,iso-propyl acetate,*C*H3CO,
+4,c,acetona,130.52,m-xylene,CH (2),
+4,c,acetona,49.35,MTBE,OCH3,
+4,c,acetona,20.94,p-cymene,Ar-CH3,
+4,c,acetona,130.28,o-xylene,"CH (3,6)",
+4,c,acetona,48.96,TAME,OCH3,
+4,c,acetona,20.94,p-xylene,CH3,
+4,c,acetona,130.21,anisole,"CH (3,5)",
+4,c,acetona,48.57,DMPU,NCH2,
+4,c,acetona,20.83,ethyl acetate,*C*H3CO,
+4,c,acetona,129.75,toluene,"CH (2,6)",
+4,c,acetona,42.80,iso-amyl alcohol,*C*H2CH,
+4,c,acetona,20.80,iso-amyl acetate,*C*H3CO,
+4,c,acetona,129.71,p-cymene,"CH (2,6)",
+4,c,acetona,42.24,cyclohexanone,"CH2 (2,6)",
+4,c,acetona,20.78,L-ethyl lactate,*C*H3CH,
+4,c,acetona,129.65,p-xylene,"CH (2,3,5,6)",
+4,c,acetona,41.23,dimethyl sulfoxide,CH3,
+4,c,acetona,20.76,n-butyl acetate,*C*H3CO,
+4,c,acetona,129.30,chlorobenzene,"CH (2,6)",
+4,c,acetona,38.18,iso-amyl acetate,*C*H2CH,
+4,c,acetona,20.69,iso-butyl acetate,*C*H3CO,
+4,c,acetona,129.12,ethylbenzene,"CH (3,5)",
+4,c,acetona,36.75,methyl ethyl ketone,CH2,
+4,c,acetona,20.63,glycol diacetate,CH3,
+4,c,acetona,129.03,toluene,"CH (3,5)",
+4,c,acetona,36.12,methyl cyclohexane,*C*H2CH,
+4,c,acetona,20.51,acetic acid,CH3,
+4,c,acetona,128.93,m-xylene,CH (5),
+4,c,acetona,35.93,n-butanol,*C*H2CH2OH,
+4,c,acetona,20.45,methyl acetate,*C*H3CO,
+4,c,acetona,128.92,benzyl alcohol,"CH (3,5)",
+4,c,acetona,35.60,DMPU,CH3,
+4,c,acetona,19.77,n-butyl acetate,*C*H2CH3,
+4,c,acetona,128.59,ethylbenzene,"CH (2,6)",
+4,c,acetona,34.40,p-cymene,*C*H(CH3)2,
+4,c,acetona,19.72,n-butanol,*C*H2CH3,
+4,c,acetona,127.65,chlorobenzene,CH (4),
+4,c,acetona,33.80,2-MeTHF,*C*H2CH,
+4,c,acetona,19.68,o-xylene,CH3,
+4,c,acetona,127.55,benzyl alcohol,CH (4),
+4,c,acetona,33.47,methyl cyclohexane,CH,
+4,c,acetona,19.36,iso-butanol,CH3,
+4,c,acetona,127.35,benzyl alcohol,"CH (2,6)",
+4,c,acetona,32.91,TAME,CH2,
+4,c,acetona,19.26,iso-butyl acetate,(CH3)2,
+4,c,acetona,126.99,p-cymene,"CH (3,5)",
+4,c,acetona,32.61,n-heptane,"CH2 (3,5)",
+4,c,acetona,18.87,ethanol,CH3,
+4,c,acetona,126.78,m-xylene,"CH (4,6)",
+4,c,acetona,32.51,CPME,"CH2 (2,5)",
+4,c,acetona,16.66,ETBE,CH3,
+4,c,acetona,126.58,o-xylene,"CH (4,5)",
+4,c,acetona,31.74,iso-butanol,CH,
+4,c,acetona,16.08,ethylbenzene,CH3,
+4,c,acetona,126.40,ethylbenzene,CH (4),
+4,c,acetona,31.61,tert-butanol,CH3,
+4,c,acetona,14.50,ethyl acetate,CH2*C*H3,
+4,c,acetona,126.11,toluene,CH(4),
+4,c,acetona,31.50,n-butyl acetate,OCH2*C*H2,
+4,c,acetona,14.48,L-ethyl lactate,*C*H3CH2,
+4,c,acetona,124.54,pyridine,"CH (3,5)",
+4,c,acetona,30.60,acetone,CH3,
+4,c,acetona,14.33,n-heptane,CH3,
+4,c,acetona,121.25,anisole,CH (4),
+4,c,acetona,30.15,MIBK,*C*H3CO,
+4,c,acetona,14.20,n-butanol,CH3,
+4,c,acetona,117.60,acetonitrile,CN,
+4,c,acetona,29.74,n-heptane,CH2 (4),
+4,c,acetona,13.94,n-butyl acetate,CH2*C*H3,
+4,c,acetona,114.68,anisole,"CH (2,6)",
+4,c,acetona,29.43,ethylbenzene,CH2,
+4,c,acetona,8.40,TAME,CH2*C*H3,
+4,c,acetona,83.35,CPME,CH,
+4,c,acetona,29.30,methyl ethyl ketone,*C*H3CO,
+4,c,acetona,8.03,methyl ethyl ketone,CH2*C*H3,
+4,c,acetona,75.50,2-MeTHF,CH,
+4,c,acetona,1.12,acetonitrile,CH3,
+5,h,dmso,8.59-8.57,pyridine,"CH (2,6)",m
+5,h,dmso,2.25,cyclohexanone,"CH2 (2,6)","t, 7"
+5,h,dmso,8.14,formic acid,HCO,s
+5,h,dmso,2.25,p-cymene,Ar-CH3,s
+5,h,dmso,7.79,pyridine,CH (4),"tt, 7.6, 1.8"
+5,h,dmso,2.24,p-xylene,CH3,s
+5,h,dmso,7.45-7.32,chlorobenzene,CH,m
+5,h,dmso,2.22,acetic anhydride,CH3,s
+5,h,dmso,7.40-7.37,pyridine,"CH (3,5)",m
+5,h,dmso,2.21,o-xylene,CH3,s
+5,h,dmso,7.36-7.28,benzyl alcohol,CH,m
+5,h,dmso,2.09,acetone,CH3,s
+5,h,dmso,7.31-7.26,anisole,"CH (3,5)",m
+5,h,dmso,2.09-2.05,sulfolane,CH2,m
+5,h,dmso,7.29-7.26,ethyl benzene,"CH (3,5)",m
+5,h,dmso,2.07,acetonitrile,CH3,s
+5,h,dmso,7.27-7.23,toluene,"CH (3,5)",m
+5,h,dmso,2.07,methyl ethyl ketone,CH3CO,s
+5,h,dmso,7.25-7.20,benzyl alcohol,CH,m
+5,h,dmso,2.06,MIBK,CH3CO,s
+5,h,dmso,7.22-7.14,ethyl benzene,"CH (2,6)",m
+5,h,dmso,2.02,glycol diacetate,CH3,s
+5,h,dmso,7.22-7.14,ethyl benzene,CH (4),m
+5,h,dmso,2.01,iso-butyl acetate,CH3CO,s
+5,h,dmso,7.19-7.13,toluene,"CH (2,4,6)",m
+5,h,dmso,2.00,methyl acetate,CH3CO,s
+5,h,dmso,7.14-7.04,o-xylene,CH,m
+5,h,dmso,1.99,iso-amyl acetate,CH3CO,s
+5,h,dmso,7.13,m-xylene,CH (5),"t, 7.5"
+5,h,dmso,1.99,n-butyl acetate,CH3CO,s
+5,h,dmso,7.12-7.07,p-cymene,ArH,m
+5,h,dmso,1.99,ethyl acetate,CH3CO,s
+5,h,dmso,7.05,p-xylene,CH,s
+5,h,dmso,1.99,MIBK,CH,"nonet, 6.8"
+5,h,dmso,6.99-6.95,m-xylene,"CH (2,4,6)",m
+5,h,dmso,1.97-1.72,2-MeTHF,"Hc, HD, HE",m
+5,h,dmso,6.94-6.90,anisole,"CH (2,4,6)",m
+5,h,dmso,1.96,iso-propyl acetate,CH3CO,s
+5,h,dmso,5.76,dichloromethane,CH2,s
+5,h,dmso,1.91,acetic acid,CH3,s
+5,h,dmso,5.35,L-ethyl lactate,OH,"d, 5.5"
+5,h,dmso,1.90-1.84,DMPU,CH2,m
+5,h,dmso,5.16,benzyl alcohol,OH,"t, 5.9"
+5,h,dmso,1.87,iso-butyl acetate,CH,"nonet, 6.7"
+5,h,dmso,4.86,iso-propyl acetate,CH,"sept, 6.3"
+5,h,dmso,1.78-1.75,tetrahydrofuran,CH2,m
+5,h,dmso,4.63,ethanol,OH,s
+5,h,dmso,1.74-1.78,cyclohexanone,"CH2 (3,5)",m
+5,h,dmso,4.49,benzyl alcohol,CH2,"d, 5.9"
+5,h,dmso,1.67-1.42,CPME,CH2,m
+5,h,dmso,4.46-4.43,ethylene glycol,OH,m
+5,h,dmso,1.67-1.57,methyl cyclohexane,CH2,m
+5,h,dmso,4.40,iso-butanol,OH,"t, 5.5"
+5,h,dmso,1.65,iso-amyl alcohol,CH,"nonet, 6.7"
+5,h,dmso,4.35,tert-butanol,OH,"t, 5.2"
+5,h,dmso,1.64,iso-amyl acetate,CH,"nonet, 6.7"
+5,h,dmso,4.34,iso-propanol,OH,"d, 4.3"
+5,h,dmso,1.64-1.66,cyclohexanone,CH2 (4),m
+5,h,dmso,4.31,n-butanol,OH,"t, 5.3"
+5,h,dmso,1.60,iso-butanol,CH,"nonet, 6.6"
+5,h,dmso,4.29,iso-amyl alcohol,OH,"t, 5.2"
+5,h,dmso,1.57-1.50,n-butyl acetate,OCH2C*H2*,m
+5,h,dmso,4.19,glycol diacetate,CH2,s
+5,h,dmso,1.45,iso-amyl acetate,C*H2*CH,"q, 6.9"
+5,h,dmso,4.14-4.08,L-ethyl lactate,CH,m
+5,h,dmso,1.43-1.25,n-butanol,C*H2*CH2OH,m
+5,h,dmso,4.10,methanol,OH,"q, 5.3"
+5,h,dmso,1.43-1.25,n-butanol,C*H2*CH3,m
+5,h,dmso,4.08,L-ethyl lactate,CH2,"q, 7.1"
+5,h,dmso,1.42,TAME,CH2,"q, 7.5"
+5,h,dmso,4.03,ethyl acetate,C*H2*CH3,"q, 7"
+5,h,dmso,1.40,cyclohexane,CH2,s
+5,h,dmso,4.02,iso-amyl acetate,OCH2,"t, 6.8"
+5,h,dmso,1.38-1.03,methyl cyclohexane,"CH2, CH",m
+5,h,dmso,3.99,n-butyl acetate,OCH2,"t, 6.7"
+5,h,dmso,1.37-1.27,n-butyl acetate,C*H*2CH3,m
+5,h,dmso,3.82,2-MeTHF,CH,"dp, 7.9, 6.1"
+5,h,dmso,1.31,iso-amyl alcohol,C*H2*CH,"q, 6.8"
+5,h,dmso,3.79,iso-butyl acetate,CH2,"d, 6.7"
+5,h,dmso,1.31,2-MeTHF,HF,"ddt, 11.7, 8.8, 7.6"
+5,h,dmso,3.77,iso-propanol,CH,"septd, 6.1, 4.3"
+5,h,dmso,1.30-1.22,n-heptane,CH2,m
+5,h,dmso,3.76-3.71,CPME,CH,m
+5,h,dmso,1.24,L-ethyl lactate,C*H*3CH,"d, 6.9"
+5,h,dmso,3.75,anisole,OCH3,s
+5,h,dmso,1.19,L-ethyl lactate,C*H*3CH2,"t, 7.1"
+5,h,dmso,3.75,2-MeTHF,OC*HA*HB,"td, 7.7, 5.9"
+5,h,dmso,1.17,p-cymene,(CH3)2,"d, 6.9"
+5,h,dmso,3.69,dimethyl carbonate,CH3,s
+5,h,dmso,1.17,ethyl acetate,CH2C*H3*,"t, 7"
+5,h,dmso,3.62-3.59,tetrahydrofuran,CH2O,m
+5,h,dmso,1.17,iso-propyl acetate,(CH3)2,"d, 6.3"
+5,h,dmso,3.57,methyl acetate,OCH3,s
+5,h,dmso,1.17,ethyl benzene,CH3,"t, 7.6"
+5,h,dmso,3.55,2-MeTHF,OCHA*HB*,"td, 8.0, 6.3"
+5,h,dmso,1.12,ETBE,(CH3)3,s
+5,h,dmso,3.44,ethanol,CH2,"qd, 7.0, 5.2"
+5,h,dmso,1.12,2-MeTHF,CH3,"d, 6.1"
+5,h,dmso,3.41,iso-amyl alcohol,C*H2*OH,"td, 6.8, 5.2"
+5,h,dmso,1.11,tert-butanol,CH3,s
+5,h,dmso,3.40-3.38,ethylene glycol,CH2,m
+5,h,dmso,1.11,MTBE,CCH3,s
+5,h,dmso,3.38,n-butanol,C*H2*OH,"td, 6.5, 5.3"
+5,h,dmso,1.06,ethanol,CH3,"t, 7.0"
+5,h,dmso,3.33,ETBE,CH2,"q, 7.0"
+5,h,dmso,1.05,TAME,(CH3)2,s
+5,h,dmso,3.20-3.17,DMPU,NCH2,m
+5,h,dmso,1.04,ETBE,CH3,"t, 7.0"
+5,h,dmso,3.17,methanol,CH3,"d, 5.3"
+5,h,dmso,1.04,iso-propanol,CH3,"d, 6.1"
+5,h,dmso,3.15,iso-butanol,CH2,"dd, 6.5, 5.5"
+5,h,dmso,0.91-0.81,methyl cyclohexane,CH2,m
+5,h,dmso,3.15,CPME,OCH3,s
+5,h,dmso,0.91,methyl ethyl ketone,CH2C*H3*,"t, 7"
+5,h,dmso,3.08,MTBE,OCH3,s
+5,h,dmso,0.89,n-butyl acetate,CH2C*H3*,"t, 7.4"
+5,h,dmso,3.05,TAME,OCH3,s
+5,h,dmso,0.88,iso-amyl acetate,(CH3)2,"d, 6.6"
+5,h,dmso,3.01-2.97,sulfolane,CH2SO2,m
+5,h,dmso,0.88,iso-butyl acetate,(CH3)2,"d, 6.7"
+5,h,dmso,2.83,p-cymene,C*H*(CH3)2,"sept, 6.9"
+5,h,dmso,0.86,n-butanol,CH3,"t, 7.3"
+5,h,dmso,2.75,DMPU,NCH3,s
+5,h,dmso,0.86,n-heptane,CH3,"t, 6.8"
+5,h,dmso,2.60,ethyl benzene,CH2,"q, 7.6"
+5,h,dmso,0.85,iso-amyl alcohol,CH3,"d, 6.7"
+5,h,dmso,2.54,dimethyl sulfoxide,CH3,s
+5,h,dmso,0.85,MIBK,(CH3)2,"d, 6.7"
+5,h,dmso,2.43,methyl ethyl ketone,CH2,"q, 7"
+5,h,dmso,0.84,methyl cyclohexane,CH3,"d, 6.6"
+5,h,dmso,2.30,MIBK,CH2,"d, 7.0"
+5,h,dmso,0.82,iso-butanol,CH3,"d, 6.7"
+5,h,dmso,2.30,toluene,CH3,s
+5,h,dmso,0.79,TAME,CH2C*H3*,"t, 7.5"
+5,h,dmso,2.26,m-xylene,CH3,s
+6,c,dmso,210.63,cyclohexanone,CO,
+6,c,dmso,73.85,TAME,C,
+6,c,dmso,27.39,ETBE,(CH3)3,
+6,c,dmso,208.72,methyl ethyl ketone,CO,
+6,c,dmso,72.04,MTBE,C,
+6,c,dmso,27.16,iso-butyl acetate,CH,
+6,c,dmso,208.02,MIBK,CO,
+6,c,dmso,71.88,ETBE,C,
+6,c,dmso,26.79,MTBE,CCH3,
+6,c,dmso,206.31,acetone,CO,
+6,c,dmso,69.61,iso-butyl acetate,CH2,
+6,c,dmso,26.46,cyclohexanone,"CH2 (3,5)",
+6,c,dmso,174.49,L-ethyl lactate,CO,
+6,c,dmso,67.83,iso-butanol,CH2,
+6,c,dmso,26.33,cyclohexane,CH2,
+6,c,dmso,171.93,acetic acid,CO,
+6,c,dmso,67.07,tetrahydrofuran,CH2O,
+6,c,dmso,25.91,methyl cyclohexane,CH2,
+6,c,dmso,170.73,methyl acetate,CO,
+6,c,dmso,66.89,iso-propyl acetate,CH,
+6,c,dmso,25.86,methyl cyclohexane,CH2,
+6,c,dmso,170.31,ethyl acetate,CO,
+6,c,dmso,66.88,tert-butanol,C,
+6,c,dmso,25.43,iso-propanol,CH3,
+6,c,dmso,170.28,iso-amyl acetate,CO,
+6,c,dmso,66.65,2-MeTHF,CH2O,
+6,c,dmso,25.32,2-MeTHF,*C*H2CH2O,
+6,c,dmso,170.28,iso-butyl acetate,CO,
+6,c,dmso,65.91,L-ethyl lactate,CH,
+6,c,dmso,25.19,tetrahydrofuran,CH2,
+6,c,dmso,170.27,n-butyl acetate,CO,
+6,c,dmso,64.92,iso-propanol,CH,
+6,c,dmso,24.47,iso-amyl acetate,CH,
+6,c,dmso,170.15,glycol diacetate,CO,
+6,c,dmso,63.40,n-butyl acetate,OCH2,
+6,c,dmso,24.32,cyclohexanone,CH2 (4),
+6,c,dmso,169.72,iso-propyl acetate,CO,
+6,c,dmso,62.82,benzyl alcohol,CH2,
+6,c,dmso,24.20,TAME,(CH3)2,
+6,c,dmso,166.89,acetic anhydride,CO,
+6,c,dmso,62.76,ethylene glycol,CH2,
+6,c,dmso,24.18,iso-amyl alcohol,CH,
+6,c,dmso,162.86,formic acid,CO,
+6,c,dmso,62.18,iso-amyl acetate,OCH2,
+6,c,dmso,23.89,p-cymene,(CH3)2,
+6,c,dmso,159.30,anisole,C (1),
+6,c,dmso,61.85,glycol diacetate,CH2,
+6,c,dmso,23.83,MIBK,CH,
+6,c,dmso,155.89,DMPU,CO,
+6,c,dmso,60.31,n-butanol,CH2OH,
+6,c,dmso,23.05,CPME,"CH2 (3,4)",
+6,c,dmso,155.76,dimethyl carbonate,CO,
+6,c,dmso,59.90,L-ethyl lactate,CH2,
+6,c,dmso,22.71,methyl cyclohexane,CH3,
+6,c,dmso,149.54,pyridine,"CH (2,6)",
+6,c,dmso,59.74,ethyl acetate,CH2,
+6,c,dmso,22.52,iso-amyl alcohol,CH3,
+6,c,dmso,145.22,p-cymene,C (4),
+6,c,dmso,58.91,iso-amyl alcohol,CH2OH,
+6,c,dmso,22.23,MIBK,(CH3)2,
+6,c,dmso,143.65,ethylbenzene,C (1),
+6,c,dmso,56.07,ethanol,CH2,
+6,c,dmso,22.20,iso-amyl acetate,(CH3)2,
+6,c,dmso,142.44,benzyl alcohol,C (1),
+6,c,dmso,56.03,ETBE,CH2,
+6,c,dmso,22.07,sulfolane,CH2,
+6,c,dmso,137.26,toluene,C (1),
+6,c,dmso,55.47,CPME,CH3,
+6,c,dmso,22.00,n-heptane,"CH2 (2,6)",
+6,c,dmso,137.07,m-xylene,"C (1,3)",
+6,c,dmso,54.87,anisole,CH3,
+6,c,dmso,21.90,acetic anhydride,CH3,
+6,c,dmso,136.01,pyridine,CH (4),
+6,c,dmso,54.84,dichloromethane,CH2,
+6,c,dmso,21.76,DMPU,CH2,
+6,c,dmso,135.91,o-xylene,C (1),
+6,c,dmso,54.63,dimethyl carbonate,CH3,
+6,c,dmso,21.53,iso-propyl acetate,(CH3)2,
+6,c,dmso,134.46,p-cymene,C (1),
+6,c,dmso,51.74,MIBK,CH2,
+6,c,dmso,21.00,iso-propyl acetate,*C*H3CO,
+6,c,dmso,134.03,p-xylene,"C (1,4)",
+6,c,dmso,51.17,methyl acetate,OCH3,
+6,c,dmso,20.95,acetic acid,CH3,
+6,c,dmso,133.00,chlorobenzene,C (1),
+6,c,dmso,50.51,sulfolane,CH2SO2,
+6,c,dmso,20.95,toluene,CH3,
+6,c,dmso,130.20,chlorobenzene,"CH (3,5)",
+6,c,dmso,48.70,MTBE,OCH3,
+6,c,dmso,20.83,m-xylene,CH3,
+6,c,dmso,129.51,m-xylene,CH (2),
+6,c,dmso,48.59,methanol,CH3,
+6,c,dmso,20.81,2-MeTHF,CH3,
+6,c,dmso,129.40,anisole,"CH (3,5)",
+6,c,dmso,48.29,TAME,OCH3,
+6,c,dmso,20.68,ethyl acetate,*C*H3CO,
+6,c,dmso,129.29,o-xylene,"CH (3,6)",
+6,c,dmso,47.31,DMPU,NCH2,
+6,c,dmso,20.64,iso-amyl acetate,*C*H3CO,
+6,c,dmso,128.81,toluene,"CH (2,6)",
+6,c,dmso,41.54,iso-amyl alcohol,*C*H2CH,
+6,c,dmso,20.60,n-butyl acetate,*C*H3CO,
+6,c,dmso,128.72,p-cymene,"CH (2,6)",
+6,c,dmso,41.32,cyclohexanone,"CH2 (2,6)",
+6,c,dmso,20.57,iso-butyl acetate,*C*H3CO,
+6,c,dmso,128.69,p-xylene,"CH (2,3,5,6)",
+6,c,dmso,40.45,dimethyl sulfoxide,CH3,
+6,c,dmso,20.51,glycol diacetate,CH3,
+6,c,dmso,128.30,chlorobenzene,"CH (2,6)",
+6,c,dmso,36.83,iso-amyl acetate,*C*H2CH,
+6,c,dmso,20.49,p-xylene,CH3,
+6,c,dmso,128.18,ethylbenzene,"CH (3,5)",
+6,c,dmso,35.83,methyl ethyl ketone,CH2,
+6,c,dmso,20.48,p-cymene,Ar-CH3,
+6,c,dmso,128.11,toluene,"CH (3,5)",
+6,c,dmso,35.11,DMPU,CH3,
+6,c,dmso,20.40,methyl acetate,*C*H3CO,
+6,c,dmso,127.98,m-xylene,CH (5),
+6,c,dmso,34.96,methyl cyclohexane,*C*H2CH,
+6,c,dmso,20.30,L-ethyl lactate,*C*H3CH,
+6,c,dmso,127.92,benzyl alcohol,"CH (3,5)",
+6,c,dmso,34.63,n-butanol,*C*H2CH2OH,
+6,c,dmso,19.24,o-xylene,CH3,
+6,c,dmso,127.63,ethylbenzene,"CH (2,6)",
+6,c,dmso,32.92,p-cymene,*C*H(CH3)2,
+6,c,dmso,19.09,iso-butanol,CH3,
+6,c,dmso,126.92,chlorobenzene,CH (4),
+6,c,dmso,32.62,2-MeTHF,*C*H2CH,
+6,c,dmso,18.79,iso-butyl acetate,(CH3)2,
+6,c,dmso,126.50,benzyl alcohol,CH (4),
+6,c,dmso,32.20,methyl cyclohexane,CH,
+6,c,dmso,18.56,n-butanol,*C*H2CH3,
+6,c,dmso,126.31,benzyl alcohol,"CH (2,6)",
+6,c,dmso,31.65,TAME,CH2,
+6,c,dmso,18.54,n-butyl acetate,*C*H2CH3,
+6,c,dmso,125.98,p-cymene,"CH (3,5)",
+6,c,dmso,31.35,CPME,"CH2 (2,5)",
+6,c,dmso,18.51,ethanol,CH3,
+6,c,dmso,125.83,m-xylene,"CH (4,6)",
+6,c,dmso,31.17,n-heptane,"CH2 (3,5)",
+6,c,dmso,16.17,ETBE,CH3,
+6,c,dmso,125.61,o-xylene,"CH (4,5)",
+6,c,dmso,30.56,acetone,CH3,
+6,c,dmso,15.55,ethylbenzene,CH3,
+6,c,dmso,125.50,ethylbenzene,CH (4),
+6,c,dmso,30.53,iso-butanol,CH,
+6,c,dmso,14.40,ethyl acetate,CH2*C*H3,
+6,c,dmso,125.22,toluene,CH(4),
+6,c,dmso,30.38,tert-butanol,CH3,
+6,c,dmso,14.04,L-ethyl lactate,*C*H3CH2,
+6,c,dmso,123.80,pyridine,"CH (3,5)",
+6,c,dmso,30.12,n-butyl acetate,OCH2*C*H2,
+6,c,dmso,13.84,n-heptane,CH3,
+6,c,dmso,120.41,anisole,CH (4),
+6,c,dmso,29.98,MIBK,*C*H3CO,
+6,c,dmso,13.75,n-butanol,CH3,
+6,c,dmso,117.91,acetonitrile,CN,
+6,c,dmso,29.26,methyl ethyl ketone,*C*H3CO,
+6,c,dmso,13.44,n-butyl acetate,CH2*C*H3,
+6,c,dmso,113.87,anisole,"CH (2,6)",
+6,c,dmso,28.27,n-heptane,CH2 (4),
+6,c,dmso,8.00,TAME,CH2*C*H3,
+6,c,dmso,81.92,CPME,CH,
+6,c,dmso,28.11,ethylbenzene,CH2,
+6,c,dmso,7.61,methyl ethyl ketone,CH2*C*H3,
+6,c,dmso,74.21,2-MeTHF,CH,
+6,c,dmso,1.03,acetonitrile,CH3,
+7,h,cd3cn,8.58-8.56,pyridine,"CH (2,6)",m
+7,h,cd3cn,2.27,cyclohexanone,"CH2 (2,6)","t, 7"
+7,h,cd3cn,8.03,formic acid,HCO,s
+7,h,cd3cn,2.27,p-xylene,CH3,s
+7,h,cd3cn,7.73,pyridine,CH (4),"tt, 7.6, 1.8"
+7,h,cd3cn,2.25,o-xylene,CH3,s
+7,h,cd3cn,7.41-7.29,chlorobenzene,CH,m
+7,h,cd3cn,2.18,acetic anhydride,CH3,s
+7,h,cd3cn,7.37-7.30,benzyl alcohol,CH,m
+7,h,cd3cn,2.17,methanol,OH,"q, 5.3"
+7,h,cd3cn,7.34-7.31,pyridine,"CH (3,5)",m
+7,h,cd3cn,2.16-2.12,sulfolane,CH2,m
+7,h,cd3cn,7.32-7.27,anisole,"CH (3,5)",m
+7,h,cd3cn,2.08,acetone,CH3,s
+7,h,cd3cn,7.30-7.25,ethyl benzene,"CH (3,5)",m
+7,h,cd3cn,2.08-2.02,MIBK,CH,m
+7,h,cd3cn,7.29-7.23,benzyl alcohol,CH,m
+7,h,cd3cn,2.06,methyl ethyl ketone,CH3CO,s
+7,h,cd3cn,7.27-7.23,toluene,"CH (3,5)",m
+7,h,cd3cn,2.05,MIBK,CH3CO,s
+7,h,cd3cn,7.23-7.21,ethyl benzene,"CH (2,6)",m
+7,h,cd3cn,2.01,glycol diacetate,CH3,s
+7,h,cd3cn,7.20-7.13,toluene,"CH (2,4,6)",m
+7,h,cd3cn,2.00-1.76,2-MeTHF,"Hc, HD, HE",m
+7,h,cd3cn,7.19-7.14,ethyl benzene,CH (4),m
+7,h,cd3cn,1.99,iso-butyl acetate,CH3CO,s
+7,h,cd3cn,7.15-7.05,o-xylene,CH,m
+7,h,cd3cn,1.99,methyl acetate,CH3CO,s
+7,h,cd3cn,7.14-7.09,p-cymene,ArH,m
+7,h,cd3cn,1.97,iso-amyl acetate,CH3CO,s
+7,h,cd3cn,7.13,m-xylene,CH (5),"t, 7.5"
+7,h,cd3cn,1.97,n-butyl acetate,CH3CO,s
+7,h,cd3cn,7.06,p-xylene,CH,s
+7,h,cd3cn,1.97,ethyl acetate,CH3CO,s
+7,h,cd3cn,7.01-6.96,m-xylene,"CH (2,4,6)",m
+7,h,cd3cn,1.96,acetic acid,CH3,s
+7,h,cd3cn,6.96-6.90,anisole,"CH (2,4,6)",m
+7,h,cd3cn,1.96,acetonitrile,CH3,s
+7,h,cd3cn,5.44,dichloromethane,CH2,s
+7,h,cd3cn,1.94-1.88,DMPU,CH2,m
+7,h,cd3cn,4.91,iso-propyl acetate,CH,"sept, 6.3"
+7,h,cd3cn,1.94,iso-propyl acetate,CH3CO,s
+7,h,cd3cn,4.57,benzyl alcohol,CH2,"d, 5.9"
+7,h,cd3cn,1.90,iso-butyl acetate,CH,"nonet, 6.7"
+7,h,cd3cn,4.21-4.11,L-ethyl lactate,CH,m
+7,h,cd3cn,1.82-1.79,tetrahydrofuran,CH2,m
+7,h,cd3cn,4.21-4.11,L-ethyl lactate,CH2,m
+7,h,cd3cn,1.79-1.84,cyclohexanone,"CH2 (3,5)",m
+7,h,cd3cn,4.21,glycol diacetate,CH2,s
+7,h,cd3cn,1.71-1.59,methyl cyclohexane,CH2,m
+7,h,cd3cn,4.06,ethyl acetate,C*H2*CH3,"q, 7"
+7,h,cd3cn,1.70-1.48,CPME,CH2,m
+7,h,cd3cn,4.05,iso-amyl acetate,OCH2,"t, 6.8"
+7,h,cd3cn,1.67,iso-amyl acetate,CH,"nonet, 6.7"
+7,h,cd3cn,4.02,n-butyl acetate,OCH2,"t, 6.7"
+7,h,cd3cn,1.67,iso-amyl alcohol,CH,"nonet, 6.7"
+7,h,cd3cn,3.86,iso-propanol,CH,"septd, 6.1, 4.3"
+7,h,cd3cn,1.67-1.72,cyclohexanone,CH2 (4),m
+7,h,cd3cn,3.85,2-MeTHF,CH,"dp, 7.9, 6.1"
+7,h,cd3cn,1.66,iso-butanol,CH,"nonet, 6.6"
+7,h,cd3cn,3.81,iso-butyl acetate,CH2,"d, 6.7"
+7,h,cd3cn,1.61-1.54,n-butyl acetate,OCH2C*H2*,m
+7,h,cd3cn,3.79,2-MeTHF,OC*HA*HB,"td, 7.7, 5.9"
+7,h,cd3cn,1.49,iso-amyl acetate,C*H2*CH,"q, 6.9"
+7,h,cd3cn,3.78-3.74,CPME,CH,m
+7,h,cd3cn,1.49-1.42,n-butanol,C*H2*CH2OH,m
+7,h,cd3cn,3.77,anisole,OCH3,s
+7,h,cd3cn,1.46,TAME,CH2,"q, 7.5"
+7,h,cd3cn,3.72,dimethyl carbonate,CH3,s
+7,h,cd3cn,1.44,cyclohexane,CH2,s
+7,h,cd3cn,3.66-3.63,tetrahydrofuran,CH2O,m
+7,h,cd3cn,1.41-1.32,n-butyl acetate,C*H*2CH3,m
+7,h,cd3cn,3.60,methyl acetate,OCH3,s
+7,h,cd3cn,1.40-1.08,methyl cyclohexane,"CH2, CH",m
+7,h,cd3cn,3.60,2-MeTHF,OCHA*HB*,"td, 8.0, 6.3"
+7,h,cd3cn,1.39-1.29,n-butanol,C*H2*CH3,m
+7,h,cd3cn,3.54,ethanol,CH2,"qd, 7.0, 5.2"
+7,h,cd3cn,1.37,iso-amyl alcohol,C*H2*CH,"q, 6.8"
+7,h,cd3cn,3.52-3.50,ethylene glycol,CH2,m
+7,h,cd3cn,1.35,2-MeTHF,HF,"ddt, 11.7, 8.8, 7.6"
+7,h,cd3cn,3.51,iso-amyl alcohol,C*H2*OH,"td, 6.8, 5.2"
+7,h,cd3cn,1.33-1.25,n-heptane,CH2,m
+7,h,cd3cn,3.48,n-butanol,C*H2*OH,"td, 6.5, 5.3"
+7,h,cd3cn,1.31,L-ethyl lactate,C*H*3CH,"d, 6.9"
+7,h,cd3cn,3.38,ETBE,CH2,"q, 7.0"
+7,h,cd3cn,1.23,L-ethyl lactate,C*H*3CH2,"t, 7.1"
+7,h,cd3cn,3.33,L-ethyl lactate,OH,"d, 5.5"
+7,h,cd3cn,1.21,ethyl benzene,CH3,"t, 7.6"
+7,h,cd3cn,3.28,methanol,CH3,"d, 5.3"
+7,h,cd3cn,1.20,p-cymene,(CH3)2,"d, 6.9"
+7,h,cd3cn,3.25,iso-butanol,CH2,"dd, 6.5, 5.5"
+7,h,cd3cn,1.20,ethyl acetate,CH2C*H3*,"t, 7"
+7,h,cd3cn,3.22-3.19,DMPU,NCH2,m
+7,h,cd3cn,1.19,iso-propyl acetate,(CH3)2,"d, 6.3"
+7,h,cd3cn,3.19,CPME,OCH3,s
+7,h,cd3cn,1.17,tert-butanol,CH3,s
+7,h,cd3cn,3.14,benzyl alcohol,OH,"t, 5.9"
+7,h,cd3cn,1.15,2-MeTHF,CH3,"d, 6.1"
+7,h,cd3cn,3.13,MTBE,OCH3,s
+7,h,cd3cn,1.14,ETBE,(CH3)3,s
+7,h,cd3cn,3.10,TAME,OCH3,s
+7,h,cd3cn,1.14,MTBE,CCH3,s
+7,h,cd3cn,2.96-2.92,sulfolane,CH2SO2,m
+7,h,cd3cn,1.11,ethanol,CH3,"t, 7.0"
+7,h,cd3cn,2.86,p-cymene,C*H*(CH3)2,"sept, 6.9"
+7,h,cd3cn,1.09,iso-propanol,CH3,"d, 6.1"
+7,h,cd3cn,2.81,DMPU,NCH3,s
+7,h,cd3cn,1.08,TAME,(CH3)2,s
+7,h,cd3cn,2.72-2.69,ethylene glycol,OH,m
+7,h,cd3cn,1.07,ETBE,CH3,"t, 7.0"
+7,h,cd3cn,2.63,ethyl benzene,CH2,"q, 7.6"
+7,h,cd3cn,0.96,methyl ethyl ketone,CH2C*H3*,"t, 7"
+7,h,cd3cn,2.51,iso-propanol,OH,"d, 4.3"
+7,h,cd3cn,0.94-0.84,methyl cyclohexane,CH2,m
+7,h,cd3cn,2.50,iso-butanol,OH,"t, 5.5"
+7,h,cd3cn,0.92,n-butyl acetate,CH2C*H3*,"t, 7.4"
+7,h,cd3cn,2.50,dimethyl sulfoxide,CH3,s
+7,h,cd3cn,0.91,iso-amyl acetate,(CH3)2,"d, 6.6"
+7,h,cd3cn,2.47,ethanol,OH,"t, 5.2"
+7,h,cd3cn,0.91,n-butanol,CH3,"t, 7.3"
+7,h,cd3cn,2.43,n-butanol,OH,"t, 5.3"
+7,h,cd3cn,0.91,iso-butyl acetate,(CH3)2,"d, 6.7"
+7,h,cd3cn,2.43,methyl ethyl ketone,CH2,"q, 7"
+7,h,cd3cn,0.89,iso-amyl alcohol,CH3,"d, 6.7"
+7,h,cd3cn,2.40,iso-amyl alcohol,OH,"t, 5.2"
+7,h,cd3cn,0.89,n-heptane,CH3,"t, 6.8"
+7,h,cd3cn,2.39,tert-butanol,OH,s
+7,h,cd3cn,0.88,MIBK,(CH3)2,"d, 6.7"
+7,h,cd3cn,2.33,toluene,CH3,s
+7,h,cd3cn,0.86,iso-butanol,CH3,"d, 6.7"
+7,h,cd3cn,2.29,MIBK,CH2,"d, 7.0"
+7,h,cd3cn,0.86,methyl cyclohexane,CH3,"d, 6.6"
+7,h,cd3cn,2.28,p-cymene,Ar-CH3,s
+7,h,cd3cn,0.83,TAME,CH2C*H3*,"t, 7.5"
+7,h,cd3cn,2.28,m-xylene,CH3,s
+8,c,cd3cn,211.99,cyclohexanone,CO,
+8,c,cd3cn,75.16,TAME,C,
+8,c,cd3cn,28.61,iso-butyl acetate,CH,
+8,c,cd3cn,209.88,methyl ethyl ketone,CO,
+8,c,cd3cn,73.17,MTBE,C,
+8,c,cd3cn,27.89,ETBE,(CH3)3,
+8,c,cd3cn,209.34,MIBK,CO,
+8,c,cd3cn,72.95,ETBE,C,
+8,c,cd3cn,27.80,cyclohexanone,"CH2 (3,5)",
+8,c,cd3cn,207.43,acetone,CO,
+8,c,cd3cn,71.02,iso-butyl acetate,CH2,
+8,c,cd3cn,27.63,cyclohexane,CH2,
+8,c,cd3cn,175.96,L-ethyl lactate,CO,
+8,c,cd3cn,69.53,iso-butanol,CH2,
+8,c,cd3cn,27.28,MTBE,CCH3,
+8,c,cd3cn,173.21,acetic acid,CO,
+8,c,cd3cn,68.74,tert-butanol,C,
+8,c,cd3cn,27.21,methyl cyclohexane,CH2,
+8,c,cd3cn,172.08,methyl acetate,CO,
+8,c,cd3cn,68.32,tetrahydrofuran,CH2O,
+8,c,cd3cn,27.09,methyl cyclohexane,CH2,
+8,c,cd3cn,171.91,iso-amyl acetate,CO,
+8,c,cd3cn,68.23,iso-propyl acetate,CH,
+8,c,cd3cn,26.59,2-MeTHF,*C*H2CH2O,
+8,c,cd3cn,171.73,n-butyl acetate,CO,
+8,c,cd3cn,68.10,2-MeTHF,CH2O,
+8,c,cd3cn,26.30,tetrahydrofuran,CH2,
+8,c,cd3cn,171.71,iso-butyl acetate,CO,
+8,c,cd3cn,67.57,L-ethyl lactate,CH,
+8,c,cd3cn,25.90,iso-amyl acetate,CH,
+8,c,cd3cn,171.68,ethyl acetate,CO,
+8,c,cd3cn,64.84,n-butyl acetate,OCH2,
+8,c,cd3cn,25.62,cyclohexanone,CH2 (4),
+8,c,cd3cn,171.52,glycol diacetate,CO,
+8,c,cd3cn,64.79,benzyl alcohol,CH2,
+8,c,cd3cn,25.56,iso-amyl alcohol,CH,
+8,c,cd3cn,171.16,iso-propyl acetate,CO,
+8,c,cd3cn,64.30,iso-propanol,CH,
+8,c,cd3cn,25.55,iso-propanol,CH3,
+8,c,cd3cn,168.02,acetic anhydride,CO,
+8,c,cd3cn,64.22,ethylene glycol,CH2,
+8,c,cd3cn,25.28,MIBK,CH,
+8,c,cd3cn,162.57,formic acid,CO,
+8,c,cd3cn,63.71,iso-amyl acetate,OCH2,
+8,c,cd3cn,24.83,TAME,(CH3)2,
+8,c,cd3cn,160.74,anisole,C (1),
+8,c,cd3cn,63.04,glycol diacetate,CH2,
+8,c,cd3cn,24.41,p-cymene,(CH3)2,
+8,c,cd3cn,157.54,DMPU,CO,
+8,c,cd3cn,62.35,n-butanol,CH2OH,
+8,c,cd3cn,24.28,CPME,"CH2 (3,4)",
+8,c,cd3cn,157.26,dimethyl carbonate,CO,
+8,c,cd3cn,61.74,L-ethyl lactate,CH2,
+8,c,cd3cn,23.45,n-heptane,"CH2 (2,6)",
+8,c,cd3cn,150.78,pyridine,"CH (2,6)",
+8,c,cd3cn,60.98,ethyl acetate,CH2,
+8,c,cd3cn,23.38,sulfolane,CH2,
+8,c,cd3cn,146.91,p-cymene,C (4),
+8,c,cd3cn,60.94,iso-amyl alcohol,CH2OH,
+8,c,cd3cn,23.22,methyl cyclohexane,CH3,
+8,c,cd3cn,145.42,ethylbenzene,C (1),
+8,c,cd3cn,57.96,ethanol,CH2,
+8,c,cd3cn,23.10,DMPU,CH2,
+8,c,cd3cn,143.17,benzyl alcohol,C (1),
+8,c,cd3cn,57.32,ETBE,CH2,
+8,c,cd3cn,22.96,iso-amyl alcohol,CH3,
+8,c,cd3cn,138.94,toluene,C (1),
+8,c,cd3cn,56.38,CPME,CH3,
+8,c,cd3cn,22.75,MIBK,(CH3)2,
+8,c,cd3cn,138.80,m-xylene,"C (1,3)",
+8,c,cd3cn,55.76,anisole,CH3,
+8,c,cd3cn,22.74,iso-amyl acetate,(CH3)2,
+8,c,cd3cn,137.51,o-xylene,C (1),
+8,c,cd3cn,55.39,dimethyl carbonate,CH3,
+8,c,cd3cn,22.45,acetic anhydride,CH3,
+8,c,cd3cn,136.91,pyridine,CH (4),
+8,c,cd3cn,55.32,dichloromethane,CH2,
+8,c,cd3cn,22.06,iso-propyl acetate,(CH3)2,
+8,c,cd3cn,136.16,p-cymene,C (1),
+8,c,cd3cn,53.04,MIBK,CH2,
+8,c,cd3cn,21.55,iso-propyl acetate,*C*H3CO,
+8,c,cd3cn,135.68,p-xylene,"C (1,4)",
+8,c,cd3cn,51.97,methyl acetate,OCH3,
+8,c,cd3cn,21.50,toluene,CH3,
+8,c,cd3cn,134.74,chlorobenzene,C (1),
+8,c,cd3cn,51.86,sulfolane,CH2SO2,
+8,c,cd3cn,21.40,m-xylene,CH3,
+8,c,cd3cn,131.10,chlorobenzene,"CH (3,5)",
+8,c,cd3cn,49.90,methanol,CH3,
+8,c,cd3cn,21.34,2-MeTHF,CH3,
+8,c,cd3cn,130.71,m-xylene,CH (2),
+8,c,cd3cn,49.52,MTBE,OCH3,
+8,c,cd3cn,21.17,iso-amyl acetate,*C*H3CO,
+8,c,cd3cn,130.48,anisole,"CH (3,5)",
+8,c,cd3cn,49.16,TAME,OCH3,
+8,c,cd3cn,21.16,ethyl acetate,*C*H3CO,
+8,c,cd3cn,130.46,o-xylene,"CH (3,6)",
+8,c,cd3cn,48.69,DMPU,NCH2,
+8,c,cd3cn,21.12,n-butyl acetate,*C*H3CO,
+8,c,cd3cn,129.95,toluene,"CH (2,6)",
+8,c,cd3cn,42.66,iso-amyl alcohol,*C*H2CH,
+8,c,cd3cn,21.05,iso-butyl acetate,*C*H3CO,
+8,c,cd3cn,129.91,p-cymene,"CH (2,6)",
+8,c,cd3cn,42.44,cyclohexanone,"CH2 (2,6)",
+8,c,cd3cn,21.00,p-cymene,Ar-CH3,
+8,c,cd3cn,129.85,p-xylene,"CH (2,3,5,6)",
+8,c,cd3cn,41.31,dimethyl sulfoxide,CH3,
+8,c,cd3cn,21.00,p-xylene,CH3,
+8,c,cd3cn,129.45,chlorobenzene,"CH (2,6)",
+8,c,cd3cn,38.16,iso-amyl acetate,*C*H2CH,
+8,c,cd3cn,20.98,glycol diacetate,CH3,
+8,c,cd3cn,129.34,ethylbenzene,"CH (3,5)",
+8,c,cd3cn,37.09,methyl ethyl ketone,CH2,
+8,c,cd3cn,20.81,methyl acetate,*C*H3CO,
+8,c,cd3cn,129.26,benzyl alcohol,"CH (3,5)",
+8,c,cd3cn,36.19,methyl cyclohexane,*C*H2CH,
+8,c,cd3cn,20.77,L-ethyl lactate,*C*H3CH,
+8,c,cd3cn,129.25,toluene,"CH (3,5)",
+8,c,cd3cn,35.81,DMPU,CH3,
+8,c,cd3cn,20.73,acetic acid,CH3,
+8,c,cd3cn,129.16,m-xylene,CH (5),
+8,c,cd3cn,35.80,n-butanol,*C*H2CH2OH,
+8,c,cd3cn,19.87,n-butyl acetate,*C*H2CH3,
+8,c,cd3cn,128.81,ethylbenzene,"CH (2,6)",
+8,c,cd3cn,34.48,p-cymene,*C*H(CH3)2,
+8,c,cd3cn,19.80,n-butanol,*C*H2CH3,
+8,c,cd3cn,127.97,benzyl alcohol,CH (4),
+8,c,cd3cn,33.85,2-MeTHF,*C*H2CH,
+8,c,cd3cn,19.79,o-xylene,CH3,
+8,c,cd3cn,127.83,chlorobenzene,CH (4),
+8,c,cd3cn,33.56,methyl cyclohexane,CH,
+8,c,cd3cn,19.32,iso-butanol,CH3,
+8,c,cd3cn,127.69,benzyl alcohol,"CH (2,6)",
+8,c,cd3cn,32.90,TAME,CH2,
+8,c,cd3cn,19.29,iso-butyl acetate,(CH3)2,
+8,c,cd3cn,127.23,p-cymene,"CH (3,5)",
+8,c,cd3cn,32.67,n-heptane,"CH2 (3,5)",
+8,c,cd3cn,18.80,ethanol,CH3,
+8,c,cd3cn,126.95,m-xylene,"CH (4,6)",
+8,c,cd3cn,32.63,CPME,"CH2 (2,5)",
+8,c,cd3cn,16.72,ETBE,CH3,
+8,c,cd3cn,126.78,o-xylene,"CH (4,5)",
+8,c,cd3cn,31.73,iso-butanol,CH,
+8,c,cd3cn,16.17,ethylbenzene,CH3,
+8,c,cd3cn,126.59,ethylbenzene,CH (4),
+8,c,cd3cn,31.52,n-butyl acetate,OCH2*C*H2,
+8,c,cd3cn,14.54,ethyl acetate,CH2*C*H3,
+8,c,cd3cn,126.29,toluene,CH(4),
+8,c,cd3cn,30.91,acetone,CH3,
+8,c,cd3cn,14.52,L-ethyl lactate,*C*H3CH2,
+8,c,cd3cn,124.77,pyridine,"CH (3,5)",
+8,c,cd3cn,30.68,tert-butanol,CH3,
+8,c,cd3cn,14.41,n-heptane,CH3,
+8,c,cd3cn,121.52,anisole,CH (4),
+8,c,cd3cn,30.43,MIBK,*C*H3CO,
+8,c,cd3cn,14.24,n-butanol,CH3,
+8,c,cd3cn,118.26,acetonitrile,CN,
+8,c,cd3cn,29.80,n-heptane,CH2 (4),
+8,c,cd3cn,14.02,n-butyl acetate,CH2*C*H3,
+8,c,cd3cn,114.85,anisole,"CH (2,6)",
+8,c,cd3cn,29.60,methyl ethyl ketone,*C*H3CO,
+8,c,cd3cn,8.53,TAME,CH2*C*H3,
+8,c,cd3cn,83.62,CPME,CH,
+8,c,cd3cn,29.50,ethylbenzene,CH2,
+8,c,cd3cn,7.14,methyl ethyl ketone,CH2*C*H3,
+8,c,cd3cn,75.78,2-MeTHF,CH,
+8,c,cd3cn,1.79,acetonitrile,CH3,
+9,h,cd3od,8.54-8.52,pyridine,"CH (2,6)",m
+9,h,cd3od,2.21-2.18,sulfolane,CH2,m
+9,h,cd3od,8.07,formic acid,HCO,s
+9,h,cd3od,2.15,acetone,CH3,s
+9,h,cd3od,7.85,pyridine,CH (4),"tt, 7.6, 1.8"
+9,h,cd3od,2.12,methyl ethyl ketone,CH3CO,s
+9,h,cd3od,7.45-7.42,pyridine,"CH (3,5)",m
+9,h,cd3od,2.11,MIBK,CH3CO,s
+9,h,cd3od,7.37-7.25,chlorobenzene,CH,m
+9,h,cd3od,2.09,MIBK,CH,"nonet, 6.8"
+9,h,cd3od,7.36-7.30,benzyl alcohol,CH,m
+9,h,cd3od,2.06-1.85,2-MeTHF,"Hc, HD, HE",m
+9,h,cd3od,7.28-7.22,anisole,"CH (3,5)",m
+9,h,cd3od,2.04,glycol diacetate,CH3,s
+9,h,cd3od,7.26-7.22,benzyl alcohol,CH,m
+9,h,cd3od,2.03,acetonitrile,CH3,s
+9,h,cd3od,7.26-7.22,ethyl benzene,"CH (3,5)",m
+9,h,cd3od,2.03,iso-butyl acetate,CH3CO,s
+9,h,cd3od,7.23-7.19,toluene,"CH (3,5)",m
+9,h,cd3od,2.02,methyl acetate,CH3CO,s
+9,h,cd3od,7.18-7.16,ethyl benzene,"CH (2,6)",m
+9,h,cd3od,2.01,iso-amyl acetate,CH3CO,s
+9,h,cd3od,7.16-7.09,toluene,"CH (2,4,6)",m
+9,h,cd3od,2.01,n-butyl acetate,CH3CO,s
+9,h,cd3od,7.14-7.10,ethyl benzene,CH (4),m
+9,h,cd3od,2.01,ethyl acetate,CH3CO,s
+9,h,cd3od,7.10-7.01,o-xylene,CH,m
+9,h,cd3od,2.00-1.94,DMPU,CH2,m
+9,h,cd3od,7.09-7.04,p-cymene,ArH,m
+9,h,cd3od,1.99,acetic acid,CH3,s
+9,h,cd3od,7.08,m-xylene,CH (5),"t, 7.5"
+9,h,cd3od,1.99,iso-propyl acetate,CH3CO,s
+9,h,cd3od,7.02,p-xylene,CH,s
+9,h,cd3od,1.92,iso-butyl acetate,CH,"nonet, 6.7"
+9,h,cd3od,6.97-6.92,m-xylene,"CH (2,4,6)",m
+9,h,cd3od,1.88-1.85,tetrahydrofuran,CH2,m
+9,h,cd3od,6.92-6.87,anisole,"CH (2,4,6)",m
+9,h,cd3od,1.85-1.87,cyclohexanone,"CH2 (3,5)",m
+9,h,cd3od,5.49,dichloromethane,CH2,s
+9,h,cd3od,1.77-1.50,CPME,CH2,m
+9,h,cd3od,4.95,iso-propyl acetate,CH,"sept, 6.3"
+9,h,cd3od,1.74-1.76,cyclohexanone,CH2 (4),m
+9,h,cd3od,4.59,benzyl alcohol,CH2,s
+9,h,cd3od,1.72-1.61,methyl cyclohexane,CH2,m
+9,h,cd3od,4.25,glycol diacetate,CH2,s
+9,h,cd3od,1.71,iso-amyl alcohol,CH,"nonet, 6.7"
+9,h,cd3od,4.22,L-ethyl lactate,CH,"q, 6.9"
+9,h,cd3od,1.70,iso-butanol,CH,"nonet, 6.6"
+9,h,cd3od,4.18,L-ethyl lactate,CH2,"q, 7.1"
+9,h,cd3od,1.69,iso-amyl acetate,CH,"nonet, 6.7"
+9,h,cd3od,4.09,iso-amyl acetate,OCH2,"t, 6.8"
+9,h,cd3od,1.64-1.57,n-butyl acetate,OCH2C*H2*,m
+9,h,cd3od,4.09,ethyl acetate,C*H2*CH3,"q, 7"
+9,h,cd3od,1.55-1.47,n-butanol,C*H2*CH2OH,m
+9,h,cd3od,4.05,n-butyl acetate,OCH2,"t, 6.7"
+9,h,cd3od,1.51,iso-amyl acetate,C*H2*CH,"q, 6.9"
+9,h,cd3od,3.95,2-MeTHF,CH,"dp, 7.9, 6.1"
+9,h,cd3od,1.51,TAME,CH2,"q, 7.5"
+9,h,cd3od,3.92,iso-propanol,CH,"sept, 6.1"
+9,h,cd3od,1.45,cyclohexane,CH2,s
+9,h,cd3od,3.86,2-MeTHF,OC*HA*HB,"td, 7.7, 5.9"
+9,h,cd3od,1.44-1.34,n-butyl acetate,C*H*2CH3,m
+9,h,cd3od,3.85-3.80,CPME,CH,m
+9,h,cd3od,1.43-1.33,n-butanol,C*H2*CH3,m
+9,h,cd3od,3.84,iso-butyl acetate,CH2,"d, 6.7"
+9,h,cd3od,1.42,iso-amyl alcohol,C*H2*CH,"q, 6.8"
+9,h,cd3od,3.77,anisole,OCH3,s
+9,h,cd3od,1.42,2-MeTHF,HF,"dq, 11.6, 8.0"
+9,h,cd3od,3.74,dimethyl carbonate,CH3,s
+9,h,cd3od,1.40-1.09,methyl cyclohexane,"CH2, CH",m
+9,h,cd3od,3.74-3.71,tetrahydrofuran,CH2O,m
+9,h,cd3od,1.36,L-ethyl lactate,C*H*3CH,"d, 6.9"
+9,h,cd3od,3.70,2-MeTHF,OCHA*HB*,"td, 8.0, 6.3"
+9,h,cd3od,1.34-1.24,n-heptane,CH2,m
+9,h,cd3od,3.64,methyl acetate,OCH3,s
+9,h,cd3od,1.27,L-ethyl lactate,C*H*3CH2,"t, 7.1"
+9,h,cd3od,3.60,ethanol,CH2,"q, 7.1"
+9,h,cd3od,1.24,ethyl acetate,CH2C*H3*,"t, 7"
+9,h,cd3od,3.59,ethylene glycol,CH2,s
+9,h,cd3od,1.22,tert-butanol,CH3,s
+9,h,cd3od,3.57,iso-amyl alcohol,C*H2*OH,"t, 6.9"
+9,h,cd3od,1.22,iso-propyl acetate,(CH3)2,"d, 6.3"
+9,h,cd3od,3.54,n-butanol,C*H2*OH,"t, 6.5"
+9,h,cd3od,1.21,p-cymene,(CH3)2,"d, 6.9"
+9,h,cd3od,3.45,ETBE,CH2,"q, 7.0"
+9,h,cd3od,1.21,ethyl benzene,CH3,"t, 7.6"
+9,h,cd3od,3.34,methanol,CH3,s
+9,h,cd3od,1.20,2-MeTHF,CH3,"d, 6.1"
+9,h,cd3od,3.31-3.29,iso-butanol,CH2,m
+9,h,cd3od,1.19,ETBE,(CH3)3,s
+9,h,cd3od,3.30-3.27,DMPU,NCH2,m
+9,h,cd3od,1.17,ethanol,CH3,"t, 7.0"
+9,h,cd3od,3.26,CPME,OCH3,s
+9,h,cd3od,1.15,iso-propanol,CH3,"d, 6.1"
+9,h,cd3od,3.20,MTBE,OCH3,s
+9,h,cd3od,1.15,MTBE,CCH3,s
+9,h,cd3od,3.17,TAME,OCH3,s
+9,h,cd3od,1.13,ETBE,CH3,"t, 7.0"
+9,h,cd3od,3.03-2.99,sulfolane,CH2SO2,m
+9,h,cd3od,1.13,TAME,(CH3)2,s
+9,h,cd3od,2.88,DMPU,NCH3,s
+9,h,cd3od,1.01,methyl ethyl ketone,CH2C*H3*,"t, 7"
+9,h,cd3od,2.83,p-cymene,C*H*(CH3)2,"sept, 6.9"
+9,h,cd3od,0.94,n-butyl acetate,CH2C*H3*,"t, 7.4"
+9,h,cd3od,2.65,dimethyl sulfoxide,CH3,s
+9,h,cd3od,0.94-0.84,methyl cyclohexane,CH2,m
+9,h,cd3od,2.62,ethyl benzene,CH2,"q, 7.6"
+9,h,cd3od,0.93,iso-amyl acetate,(CH3)2,"d, 6.6"
+9,h,cd3od,2.50,methyl ethyl ketone,CH2,"q, 7"
+9,h,cd3od,0.93,n-butanol,CH3,"t, 7.3"
+9,h,cd3od,2.35,MIBK,CH2,"d, 7.0"
+9,h,cd3od,0.93,iso-butyl acetate,(CH3)2,"d, 6.7"
+9,h,cd3od,2.34,cyclohexanone,"CH2 (2,6)","t, 7"
+9,h,cd3od,0.91,iso-amyl alcohol,CH3,"d, 6.7"
+9,h,cd3od,2.32,toluene,CH3,s
+9,h,cd3od,0.91,MIBK,(CH3)2,"d, 6.7"
+9,h,cd3od,2.27,p-cymene,Ar-CH3,s
+9,h,cd3od,0.90,iso-butanol,CH3,"d, 6.7"
+9,h,cd3od,2.27,m-xylene,CH3,s
+9,h,cd3od,0.90,n-heptane,CH3,"t, 6.8"
+9,h,cd3od,2.26,p-xylene,CH3,s
+9,h,cd3od,0.87,methyl cyclohexane,CH3,"d, 6.6"
+9,h,cd3od,2.24,o-xylene,CH3,s
+9,h,cd3od,0.86,TAME,CH2C*H3*,"t, 7.5"
+10,c,cd3od,214.69,cyclohexanone,CO,
+10,c,cd3od,76.46,TAME,C,
+10,c,cd3od,28.95,iso-butyl acetate,CH,
+10,c,cd3od,212.16,methyl ethyl ketone,CO,
+10,c,cd3od,74.32,MTBE,C,
+10,c,cd3od,28.16,cyclohexanone,"CH2 (3,5)",
+10,c,cd3od,211.70,MIBK,CO,
+10,c,cd3od,74.13,ETBE,C,
+10,c,cd3od,27.96,cyclohexane,CH2,
+10,c,cd3od,209.67,acetone,CO,
+10,c,cd3od,71.73,iso-butyl acetate,CH2,
+10,c,cd3od,27.86,ETBE,(CH3)3,
+10,c,cd3od,176.41,L-ethyl lactate,CO,
+10,c,cd3od,69.95,iso-butanol,CH2,
+10,c,cd3od,27.52,methyl cyclohexane,CH2,
+10,c,cd3od,175.11,acetic acid,CO,
+10,c,cd3od,69.40,tert-butanol,C,
+10,c,cd3od,27.40,methyl cyclohexane,CH2,
+10,c,cd3od,173.21,methyl acetate,CO,
+10,c,cd3od,69.08,iso-propyl acetate,CH,
+10,c,cd3od,27.22,MTBE,CCH3,
+10,c,cd3od,173.08,iso-amyl acetate,CO,
+10,c,cd3od,68.82,tetrahydrofuran,CH2O,
+10,c,cd3od,26.77,2-MeTHF,*C*H2CH2O,
+10,c,cd3od,173.04,n-butyl acetate,CO,
+10,c,cd3od,68.68,2-MeTHF,CH2O,
+10,c,cd3od,26.50,tetrahydrofuran,CH2,
+10,c,cd3od,173.00,iso-butyl acetate,CO,
+10,c,cd3od,67.90,L-ethyl lactate,CH,
+10,c,cd3od,26.27,iso-amyl acetate,CH,
+10,c,cd3od,172.89,ethyl acetate,CO,
+10,c,cd3od,65.44,n-butyl acetate,OCH2,
+10,c,cd3od,25.86,iso-amyl alcohol,CH,
+10,c,cd3od,172.55,glycol diacetate,CO,
+10,c,cd3od,65.28,benzyl alcohol,CH2,
+10,c,cd3od,25.86,cyclohexanone,CH2 (4),
+10,c,cd3od,172.52,iso-propyl acetate,CO,
+10,c,cd3od,64.71,iso-propanol,CH,
+10,c,cd3od,25.70,MIBK,CH,
+10,c,cd3od,164.41,formic acid,CO,
+10,c,cd3od,64.30,ethylene glycol,CH2,
+10,c,cd3od,25.27,iso-propanol,CH3,
+10,c,cd3od,161.15,anisole,C (1),
+10,c,cd3od,64.22,iso-amyl acetate,OCH2,
+10,c,cd3od,24.83,TAME,(CH3)2,
+10,c,cd3od,158.90,DMPU,CO,
+10,c,cd3od,63.48,glycol diacetate,CH2,
+10,c,cd3od,24.55,p-cymene,(CH3)2,
+10,c,cd3od,157.91,dimethyl carbonate,CO,
+10,c,cd3od,62.71,n-butanol,CH2OH,
+10,c,cd3od,24.45,CPME,"CH2 (3,4)",
+10,c,cd3od,150.12,pyridine,"CH (2,6)",
+10,c,cd3od,61.98,L-ethyl lactate,CH2,
+10,c,cd3od,23.75,n-heptane,"CH2 (2,6)",
+10,c,cd3od,146.99,p-cymene,C (4),
+10,c,cd3od,61.50,ethyl acetate,CH2,
+10,c,cd3od,23.68,sulfolane,CH2,
+10,c,cd3od,145.48,ethylbenzene,C (1),
+10,c,cd3od,61.28,iso-amyl alcohol,CH2OH,
+10,c,cd3od,23.30,methyl cyclohexane,CH3,
+10,c,cd3od,142.74,benzyl alcohol,C (1),
+10,c,cd3od,58.26,ethanol,CH2,
+10,c,cd3od,23.04,DMPU,CH2,
+10,c,cd3od,138.93,toluene,C (1),
+10,c,cd3od,57.95,ETBE,CH2,
+10,c,cd3od,23.02,iso-amyl alcohol,CH3,
+10,c,cd3od,138.79,m-xylene,"C (1,3)",
+10,c,cd3od,56.55,CPME,CH3,
+10,c,cd3od,22.82,iso-amyl acetate,(CH3)2,
+10,c,cd3od,138.38,pyridine,CH (4),
+10,c,cd3od,55.56,anisole,CH3,
+10,c,cd3od,22.82,MIBK,(CH3)2,
+10,c,cd3od,137.37,o-xylene,C (1),
+10,c,cd3od,55.25,dimethyl carbonate,CH3,
+10,c,cd3od,22.03,iso-propyl acetate,(CH3)2,
+10,c,cd3od,136.15,p-cymene,C (1),
+10,c,cd3od,54.78,dichloromethane,CH2,
+10,c,cd3od,21.51,toluene,CH3,
+10,c,cd3od,135.71,p-xylene,"C (1,4)",
+10,c,cd3od,53.41,MIBK,CH2,
+10,c,cd3od,21.42,m-xylene,CH3,
+10,c,cd3od,135.31,chlorobenzene,C (1),
+10,c,cd3od,52.04,methyl acetate,OCH3,
+10,c,cd3od,21.28,iso-propyl acetate,*C*H3CO,
+10,c,cd3od,131.00,chlorobenzene,"CH (3,5)",
+10,c,cd3od,52.04,sulfolane,CH2SO2,
+10,c,cd3od,21.14,2-MeTHF,CH3,
+10,c,cd3od,130.70,m-xylene,CH (2),
+10,c,cd3od,49.86,methanol,CH3,
+10,c,cd3od,21.03,p-cymene,Ar-CH3,
+10,c,cd3od,130.47,o-xylene,"CH (3,6)",
+10,c,cd3od,49.66,MTBE,OCH3,
+10,c,cd3od,21.02,p-xylene,CH3,
+10,c,cd3od,130.41,anisole,"CH (3,5)",
+10,c,cd3od,49.32,TAME,OCH3,
+10,c,cd3od,20.88,ethyl acetate,*C*H3CO,
+10,c,cd3od,129.94,toluene,"CH (2,6)",
+10,c,cd3od,48.92,DMPU,NCH2,
+10,c,cd3od,20.87,iso-amyl acetate,*C*H3CO,
+10,c,cd3od,129.90,p-cymene,"CH (2,6)",
+10,c,cd3od,42.70,iso-amyl alcohol,*C*H2CH,
+10,c,cd3od,20.83,n-butyl acetate,*C*H3CO,
+10,c,cd3od,129.84,p-xylene,"CH (2,3,5,6)",
+10,c,cd3od,42.61,cyclohexanone,"CH2 (2,6)",
+10,c,cd3od,20.76,iso-butyl acetate,*C*H3CO,
+10,c,cd3od,129.56,chlorobenzene,"CH (2,6)",
+10,c,cd3od,40.45,dimethyl sulfoxide,CH3,
+10,c,cd3od,20.65,glycol diacetate,CH3,
+10,c,cd3od,129.37,benzyl alcohol,"CH (3,5)",
+10,c,cd3od,38.53,iso-amyl acetate,*C*H2CH,
+10,c,cd3od,20.59,L-ethyl lactate,*C*H3CH,
+10,c,cd3od,129.33,ethylbenzene,"CH (3,5)",
+10,c,cd3od,37.34,methyl ethyl ketone,CH2,
+10,c,cd3od,20.56,acetic acid,CH3,
+10,c,cd3od,129.23,toluene,"CH (3,5)",
+10,c,cd3od,36.58,methyl cyclohexane,*C*H2CH,
+10,c,cd3od,20.50,methyl acetate,*C*H3CO,
+10,c,cd3od,129.13,m-xylene,CH (5),
+10,c,cd3od,35.96,DMPU,CH3,
+10,c,cd3od,20.18,n-butyl acetate,*C*H2CH3,
+10,c,cd3od,128.80,ethylbenzene,"CH (2,6)",
+10,c,cd3od,35.84,n-butanol,*C*H2CH2OH,
+10,c,cd3od,20.04,n-butanol,*C*H2CH3,
+10,c,cd3od,128.28,benzyl alcohol,CH (4),
+10,c,cd3od,34.98,p-cymene,*C*H(CH3)2,
+10,c,cd3od,19.77,o-xylene,CH3,
+10,c,cd3od,128.01,benzyl alcohol,"CH (2,6)",
+10,c,cd3od,34.05,2-MeTHF,*C*H2CH,
+10,c,cd3od,19.38,iso-butanol,CH3,
+10,c,cd3od,127.73,chlorobenzene,CH (4),
+10,c,cd3od,33.99,methyl cyclohexane,CH,
+10,c,cd3od,19.36,iso-butyl acetate,(CH3)2,
+10,c,cd3od,127.19,p-cymene,"CH (3,5)",
+10,c,cd3od,33.06,n-heptane,"CH2 (3,5)",
+10,c,cd3od,18.40,ethanol,CH3,
+10,c,cd3od,126.99,m-xylene,"CH (4,6)",
+10,c,cd3od,32.99,TAME,CH2,
+10,c,cd3od,16.47,ETBE,CH3,
+10,c,cd3od,126.81,o-xylene,"CH (4,5)",
+10,c,cd3od,32.85,CPME,"CH2 (2,5)",
+10,c,cd3od,16.25,ethylbenzene,CH3,
+10,c,cd3od,126.62,ethylbenzene,CH (4),
+10,c,cd3od,31.93,iso-butanol,CH,
+10,c,cd3od,14.52,L-ethyl lactate,*C*H3CH2,
+10,c,cd3od,126.32,toluene,CH(4),
+10,c,cd3od,31.84,n-butyl acetate,OCH2*C*H2,
+10,c,cd3od,14.49,ethyl acetate,CH2*C*H3,
+10,c,cd3od,125.56,pyridine,"CH (3,5)",
+10,c,cd3od,30.91,tert-butanol,CH3,
+10,c,cd3od,14.44,n-heptane,CH3,
+10,c,cd3od,121.59,anisole,CH (4),
+10,c,cd3od,30.67,acetone,CH3,
+10,c,cd3od,14.24,n-butanol,CH3,
+10,c,cd3od,118.06,acetonitrile,CN,
+10,c,cd3od,30.27,MIBK,*C*H3CO,
+10,c,cd3od,14.03,n-butyl acetate,CH2*C*H3,
+10,c,cd3od,114.91,anisole,"CH (2,6)",
+10,c,cd3od,30.17,n-heptane,CH2 (4),
+10,c,cd3od,8.47,TAME,CH2*C*H3,
+10,c,cd3od,84.47,CPME,CH,
+10,c,cd3od,29.89,ethylbenzene,CH2,
+10,c,cd3od,8.09,methyl ethyl ketone,CH2*C*H3,
+10,c,cd3od,76.75,2-MeTHF,CH,
+10,c,cd3od,29.39,methyl ethyl ketone,*C*H3CO,
+10,c,cd3od,0.85,acetonitrile,CH3,
+11,h,d2o,8.54-8.52,pyridine,"CH (2,6)",m
+11,h,d2o,2.22,acetone,CH3,s
+11,h,d2o,8.26,formic acid,HCO,s
+11,h,d2o,2.21,MIBK,CH3CO,s
+11,h,d2o,7.91-7.86,pyridine,CH (4),m
+11,h,d2o,2.19,methyl ethyl ketone,CH3CO,s
+11,h,d2o,7.48-7.45,pyridine,"CH (3,5)",m
+11,h,d2o,2.12,glycol diacetate,CH3,s
+11,h,d2o,7.47-7.37,benzyl alcohol,CH,m
+11,h,d2o,2.11,iso-butyl acetate,CH3CO,s
+11,h,d2o,7.47-7.37,benzyl alcohol,CH,m
+11,h,d2o,2.11-1.86,2-MeTHF,"Hc, HD, HE",m
+11,h,d2o,7.46-7.33,chlorobenzene,CH,m
+11,h,d2o,2.09,n-butyl acetate,CH3CO,s
+11,h,d2o,7.40,anisole,"CH (3,5)","t, 8.0"
+11,h,d2o,2.09,methyl acetate,CH3CO,s
+11,h,d2o,7.36-7.33,toluene,"CH (3,5)",m
+11,h,d2o,2.08,acetic acid,CH3,s
+11,h,d2o,7.29-7.22,toluene,"CH (2,4,6)",m
+11,h,d2o,2.08,MIBK,CH,"nonet, 6.8"
+11,h,d2o,7.24,m-xylene,CH (5),"t, 7.5"
+11,h,d2o,2.07,iso-amyl acetate,CH3CO,s
+11,h,d2o,7.18,p-xylene,CH,s
+11,h,d2o,2.07,ethyl acetate,CH3CO,s
+11,h,d2o,7.14-7.07,m-xylene,"CH (2,4,6)",m
+11,h,d2o,2.07,iso-propyl acetate,CH3CO,s
+11,h,d2o,7.09-7.03,anisole,"CH (2,4,6)",m
+11,h,d2o,2.06,acetonitrile,CH3,s
+11,h,d2o,4.98,iso-propyl acetate,CH,"sept, 6.3"
+11,h,d2o,1.98-1.92,DMPU,CH2,m
+11,h,d2o,4.65,benzyl alcohol,CH2,s
+11,h,d2o,1.94,iso-butyl acetate,CH,"nonet, 6.7"
+11,h,d2o,4.40,L-ethyl lactate,CH,"q, 6.9"
+11,h,d2o,1.91-1.88,tetrahydrofuran,CH2,m
+11,h,d2o,4.34,glycol diacetate,CH2,s
+11,h,d2o,1.86-1.51,CPME,CH2,m
+11,h,d2o,4.23,L-ethyl lactate,CH2,"q, 7.1"
+11,h,d2o,1.85-1.90,cyclohexanone,"CH2 (3,5)",m
+11,h,d2o,4.14,iso-amyl acetate,OCH2,"t, 6.8"
+11,h,d2o,1.75,iso-butanol,CH,"nonet, 6.6"
+11,h,d2o,4.14,ethyl acetate,C*H2*CH3,"q, 7"
+11,h,d2o,1.70-1.75,cyclohexanone,CH2 (4),m
+11,h,d2o,4.12,n-butyl acetate,OCH2,"t, 6.7"
+11,h,d2o,1.67,iso-amyl acetate,CH,"nonet, 6.7"
+11,h,d2o,4.03,2-MeTHF,CH,"dp, 7.9, 6.1"
+11,h,d2o,1.67,iso-amyl alcohol,CH,"nonet, 6.7"
+11,h,d2o,4.02,iso-propanol,CH,"sept, 6.2"
+11,h,d2o,1.67-1.60,n-butyl acetate,OCH2C*H2*,m
+11,h,d2o,3.99-3.94,CPME,CH,m
+11,h,d2o,1.57-1.50,n-butanol,C*H2*CH2OH,m
+11,h,d2o,3.91,iso-butyl acetate,CH2,"d, 6.7"
+11,h,d2o,1.55,TAME,CH2,"q, 7.5"
+11,h,d2o,3.88,2-MeTHF,OC*HA*HB,"td, 7.7, 5.9"
+11,h,d2o,1.53,iso-amyl acetate,C*H2*CH,"q, 6.9"
+11,h,d2o,3.85,anisole,OCH3,s
+11,h,d2o,1.47,2-MeTHF,HF,"dq, 12.0, 8.2"
+11,h,d2o,3.78-3.74,tetrahydrofuran,CH2O,m
+11,h,d2o,1.44,iso-amyl alcohol,C*H2*CH,"q, 6.8"
+11,h,d2o,3.74,2-MeTHF,OCHA*HB*,"td, 8.0, 6.3"
+11,h,d2o,1.42-1.33,n-butyl acetate,C*H*2CH3,m
+11,h,d2o,3.69,dimethyl carbonate,CH3,s
+11,h,d2o,1.41,L-ethyl lactate,C*H*3CH,"d, 6.9"
+11,h,d2o,3.69,methyl acetate,OCH3,s
+11,h,d2o,1.40-1.30,n-butanol,C*H2*CH3,m
+11,h,d2o,3.67,ethylene glycol,CH2,s
+11,h,d2o,1.33-1.23,n-heptane,CH2,m
+11,h,d2o,3.66,ethanol,CH2,"q, 7.1"
+11,h,d2o,1.28,L-ethyl lactate,C*H*3CH2,"t, 7.1"
+11,h,d2o,3.64,iso-amyl alcohol,C*H2*OH,"t, 6.8"
+11,h,d2o,1.26,methyl ethyl ketone,CH2C*H3*,"t, 7"
+11,h,d2o,3.61,n-butanol,C*H2*OH,"t, 6.6"
+11,h,d2o,1.25,iso-propyl acetate,(CH3)2,"d, 6.3"
+11,h,d2o,3.54,ETBE,CH2,"q, 7.0"
+11,h,d2o,1.25,tert-butanol,CH3,s
+11,h,d2o,3.38,iso-butanol,CH2,"d, 6.6"
+11,h,d2o,1.24,ethyl acetate,CH2C*H3*,"t, 7"
+11,h,d2o,3.36,methanol,CH3,s
+11,h,d2o,1.23,ETBE,(CH3)3,s
+11,h,d2o,3.30,CPME,OCH3,s
+11,h,d2o,1.23,2-MeTHF,CH3,"d, 6.1"
+11,h,d2o,3.30-3.27,DMPU,NCH2,m
+11,h,d2o,1.21,MTBE,CCH3,s
+11,h,d2o,3.22,MTBE,OCH3,s
+11,h,d2o,1.19,ethanol,CH3,"t, 7.1"
+11,h,d2o,3.20,TAME,OCH3,s
+11,h,d2o,1.18,iso-propanol,CH3,"d, 6.2"
+11,h,d2o,3.19-3.15,sulfolane,CH2SO2,m
+11,h,d2o,1.17,TAME,(CH3)2,s
+11,h,d2o,3.18,methyl ethyl ketone,CH2,"q, 7"
+11,h,d2o,1.15,ETBE,CH3,"t, 7.0"
+11,h,d2o,2.86,DMPU,NCH3,s
+11,h,d2o,0.93,iso-butyl acetate,(CH3)2,"d, 6.7"
+11,h,d2o,2.71,dimethyl sulfoxide,CH3,s
+11,h,d2o,0.91,n-butanol,CH3,"t, 7.3"
+11,h,d2o,2.43,MIBK,CH2,"d, 7.0"
+11,h,d2o,0.91,n-butyl acetate,CH2C*H3*,"t, 7.4"
+11,h,d2o,2.40,cyclohexanone,"CH2 (2,6)","t, 7"
+11,h,d2o,0.90,iso-amyl alcohol,CH3,"d, 6.7"
+11,h,d2o,2.35,toluene,CH3,s
+11,h,d2o,0.90,MIBK,(CH3)2,"d, 6.7"
+11,h,d2o,2.31,m-xylene,CH3,s
+11,h,d2o,0.89,iso-amyl acetate,(CH3)2,"d, 6.6"
+11,h,d2o,2.30,p-xylene,CH3,s
+11,h,d2o,0.89,iso-butanol,CH3,"d, 6.7"
+11,h,d2o,2.26-2.22,sulfolane,CH2,m
+11,h,d2o,0.87,n-heptane,CH3,"t, 6.8"
+11,h,d2o,0.85,TAME,CH2C*H3*,"t, 7.5"
+12,c,d2o,221.22,cyclohexanone,CO,
+12,c,d2o,48.24,DMPU,NCH2,
+12,c,d2o,218.43,methyl ethyl ketone,CO,
+12,c,d2o,42.02,cyclohexanone,"CH2 (2,6)",
+12,c,d2o,218.1,MIBK,CO,
+12,c,d2o,40.96,iso-amyl alcohol,*C*H2CH,
+12,c,d2o,215.94,acetone,CO,
+12,c,d2o,39.39,dimethyl sulfoxide,CH3,
+12,c,d2o,177.21,acetic acid,CO,
+12,c,d2o,37.27,methyl ethyl ketone,CH2,
+12,c,d2o,177.14,L-ethyl lactate,CO,
+12,c,d2o,35.91,DMPU,CH3,
+12,c,d2o,175.64,methyl acetate,CO,
+12,c,d2o,34.06,n-butanol,*C*H2CH2OH,
+12,c,d2o,175.52,iso-butyl acetate,CO,
+12,c,d2o,32.93,2-MeTHF,*C*H2CH,
+12,c,d2o,175.46,n-butyl acetate,CO,
+12,c,d2o,31.87,CPME,"CH2 (2,5)",
+12,c,d2o,175.26,ethyl acetate,CO,
+12,c,d2o,31.69,TAME,CH2,
+12,c,d2o,174.77,iso-propyl acetate,CO,
+12,c,d2o,30.89,acetone,CH3,
+12,c,d2o,174.71,glycol diacetate,CO,
+12,c,d2o,30.46,n-butyl acetate,OCH2*C*H2,
+12,c,d2o,166.31,formic acid,CO,
+12,c,d2o,30.37,iso-butanol,CH,
+12,c,d2o,163.96,dimethyl carbonate,CO,
+12,c,d2o,30.29,tert-butanol,CH3,
+12,c,d2o,158.99,DMPU,CO,
+12,c,d2o,30.24,MIBK,*C*H3CO,
+12,c,d2o,149.16,pyridine,"CH (2,6)",
+12,c,d2o,29.49,methyl ethyl ketone,*C*H3CO,
+12,c,d2o,140.84,benzyl alcohol,C (1),
+12,c,d2o,27.7,iso-butyl acetate,CH,
+12,c,d2o,138.21,pyridine,CH (4),
+12,c,d2o,27.5,cyclohexanone,"CH2 (3,5)",
+12,c,d2o,129.34,benzyl alcohol,"CH (3,5)",
+12,c,d2o,27.16,ETBE,(CH3)3,
+12,c,d2o,128.43,benzyl alcohol,CH (4),
+12,c,d2o,26.6,MTBE,CCH3,
+12,c,d2o,128.06,benzyl alcohol,"CH (2,6)",
+12,c,d2o,25.77,2-MeTHF,*C*H2CH2O,
+12,c,d2o,125.04,pyridine,"CH (3,5)",
+12,c,d2o,25.63,tetrahydrofuran,CH2,
+12,c,d2o,119.68,acetonitrile,CN,
+12,c,d2o,25.13,MIBK,CH,
+12,c,d2o,84.4,CPME,CH,
+12,c,d2o,24.77,cyclohexanone,CH2 (4),
+12,c,d2o,77.73,TAME,C,
+12,c,d2o,24.65,iso-amyl alcohol,CH,
+12,c,d2o,76.81,2-MeTHF,CH,
+12,c,d2o,24.38,iso-propanol,CH3,
+12,c,d2o,75.62,MTBE,C,
+12,c,d2o,24.24,TAME,(CH3)2,
+12,c,d2o,75.28,ETBE,C,
+12,c,d2o,23.61,CPME,"CH2 (3,4)",
+12,c,d2o,72.22,iso-butyl acetate,CH2,
+12,c,d2o,22.84,sulfolane,CH2,
+12,c,d2o,70.36,tert-butanol,C,
+12,c,d2o,22.39,iso-amyl alcohol,CH3,
+12,c,d2o,70.28,iso-propyl acetate,CH,
+12,c,d2o,22.26,MIBK,(CH3)2,
+12,c,d2o,69.27,iso-butanol,CH2,
+12,c,d2o,21.8,DMPU,CH2,
+12,c,d2o,68.45,tetrahydrofuran,CH2O,
+12,c,d2o,21.53,iso-propyl acetate,*C*H3CO,
+12,c,d2o,68.13,2-MeTHF,CH2O,
+12,c,d2o,21.44,iso-propyl acetate,(CH3)2,
+12,c,d2o,67.37,L-ethyl lactate,CH,
+12,c,d2o,21.15,ethyl acetate,*C*H3CO,
+12,c,d2o,66.12,n-butyl acetate,OCH2,
+12,c,d2o,21.06,n-butyl acetate,*C*H3CO,
+12,c,d2o,64.88,iso-propanol,CH,
+12,c,d2o,21.03,acetic acid,CH3,
+12,c,d2o,64.51,benzyl alcohol,CH2,
+12,c,d2o,20.99,iso-butyl acetate,*C*H3CO,
+12,c,d2o,63.42,glycol diacetate,CH2,
+12,c,d2o,20.84,glycol diacetate,CH3,
+12,c,d2o,63.17,ethylene glycol,CH2,
+12,c,d2o,20.73,methyl acetate,*C*H3CO,
+12,c,d2o,62.84,L-ethyl lactate,CH2,
+12,c,d2o,20.34,2-MeTHF,CH3,
+12,c,d2o,62.32,ethyl acetate,CH2,
+12,c,d2o,19.8,L-ethyl lactate,*C*H3CH,
+12,c,d2o,62.17,n-butanol,CH2OH,
+12,c,d2o,19.07,n-butyl acetate,*C*H2CH3,
+12,c,d2o,60.82,iso-amyl alcohol,CH2OH,
+12,c,d2o,18.97,n-butanol,*C*H2CH3,
+12,c,d2o,58.05,ethanol,CH2,
+12,c,d2o,18.83,iso-butanol,CH3,
+12,c,d2o,57.88,ETBE,CH2,
+12,c,d2o,18.77,iso-butyl acetate,(CH3)2,
+12,c,d2o,56.04,CPME,CH3,
+12,c,d2o,17.47,ethanol,CH3,
+12,c,d2o,55.81,dimethyl carbonate,CH3,
+12,c,d2o,15.66,ETBE,CH3,
+12,c,d2o,52.96,MIBK,CH2,
+12,c,d2o,13.92,ethyl acetate,CH2*C*H3,
+12,c,d2o,52.77,methyl acetate,OCH3,
+12,c,d2o,13.91,L-ethyl lactate,*C*H3CH2,
+12,c,d2o,51.58,sulfolane,CH2SO2,
+12,c,d2o,13.66,n-butanol,CH3,
+12,c,d2o,49.5,methanol,CH3,
+12,c,d2o,13.51,n-butyl acetate,CH2*C*H3,
+12,c,d2o,49.37,MTBE,OCH3,
+12,c,d2o,8.14,TAME,CH2*C*H3,
+12,c,d2o,48.92,TAME,OCH3,
+12,c,d2o,7.87,methyl ethyl ketone,CH2*C*H3,
+12,c,d2o,1.47,acetonitrile,CH3,

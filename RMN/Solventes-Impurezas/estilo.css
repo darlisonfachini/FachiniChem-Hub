@@ -1,0 +1,111 @@
+/* As cores e a letra vêm de visual/tema.css. */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { --combina: #ff9b71; --possivel: #7cc4f5; --solvente: #a3a09b; --nada: #ffd08a; --certo: #8fd694; }
+
+body { margin: 0; line-height: 1.45; }
+header, main, footer { max-width: 1200px; margin: 0 auto; padding: 20px; }
+header { padding-bottom: 12px; }
+header p { margin: 0; color: var(--texto-suave); }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 0; }
+main > * { min-width: 0; }
+.inteiro { grid-column: 1 / -1; }
+@media (max-width: 799px) { main { grid-template-columns: minmax(0, 1fr); } }
+
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+h3 { margin: 0; font-size: 1.05rem; }
+a { color: var(--destaque); }
+.painel { padding: 20px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+.dica { margin: 12px 0 0; color: var(--texto-suave); font-size: .9rem; }
+.erro { margin: 0; color: var(--erro); font-weight: 600; }
+:is(.erro, .dica):empty { display: none; }
+
+button, input, select, textarea {
+  padding: 8px 12px; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo);
+  background: var(--campo); color: var(--texto); font: inherit;
+}
+button, select { cursor: pointer; }
+button:hover { background: var(--realce); }
+:is(button, input, select, textarea, a, summary):focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--erro); }
+.principal, .principal:hover, .abas [aria-pressed="true"], .alternar [aria-pressed="true"] { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+.como-link, .como-link:hover { padding: 0; border: 0; background: none; color: var(--destaque); text-align: left; text-decoration: underline; }
+
+.abas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.alternar { display: inline-flex; gap: 4px; }
+
+/* Campos do alto: em uma linha na tela larga. */
+.campos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.campos :is(label, .campo) { display: grid; gap: 6px; color: var(--texto-suave); font-size: .9rem; }
+.campos :is(input, select, textarea, button) { font-size: 1rem; }
+.campos .largo { flex: 1 1 320px; min-width: 0; }
+.campos .largo > * { width: 100%; }
+.campos > p { flex-basis: 100%; margin: 0; }
+.campos .como-link { font-size: inherit; }
+textarea { display: block; resize: vertical; field-sizing: content; min-height: 41px; max-height: 12em; }
+
+.aviso { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--nada); border-radius: var(--canto); }
+.aviso span { flex: 1 1 280px; }
+
+/* Gráfico */
+#grafico svg { display: block; width: 100%; }
+#grafico text { fill: var(--texto-suave); font: 12px var(--letra); text-anchor: middle; }
+#grafico .eixo { fill: none; stroke: var(--borda-campo); }
+#grafico .nome { fill: var(--cor); font-weight: 700; }
+#grafico .linha { stroke: var(--cor); stroke-width: 2.5; }
+#grafico .guia { stroke: var(--cor); stroke-width: 1; opacity: .35; }
+.combina { --cor: var(--combina); }
+.possivel { --cor: var(--possivel); }
+.solvente { --cor: var(--solvente); }
+.nada { --cor: var(--nada); }
+#grafico .com-destaque g:not(.aceso):not(.escala) { opacity: .22; }
+#grafico .aceso .linha { stroke-width: 4; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; font-size: .9rem; }
+.cor::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 7px; vertical-align: middle; background: var(--cor); }
+
+/* Compostos */
+.origem { display: block; width: 100%; padding: 12px 8px; border: 0; border-top: 1px solid var(--borda); border-radius: 0; background: none; text-align: left; }
+.origem[aria-pressed="true"], .origem:hover { background: var(--realce); }
+.origem > span { display: block; }
+.cabeca { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.cabeca b { font-size: 1.05rem; }
+.situacao { color: var(--texto-suave); font-size: .9rem; }
+.situacao.combina { color: var(--certo); }
+.situacao.possivel { color: var(--nada); }
+.origem small { display: block; margin-top: 2px; color: var(--texto-suave); font-size: .875rem; }
+#poucos { padding: 12px 8px 0; border-top: 1px solid var(--borda); }
+summary { color: var(--texto-suave); cursor: pointer; }
+#poucos ul { margin: 8px 0 0; padding: 0; list-style: none; color: var(--texto-suave); font-size: .9rem; }
+#poucos li { padding: 3px 0; }
+#poucos b { color: var(--texto); font-weight: 500; }
+
+/* Tabelas */
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { padding: 4px 12px 8px 6px; color: var(--texto-suave); font-size: .9rem; font-weight: 500; text-align: left; vertical-align: bottom; }
+td, tbody th { padding: 8px 12px 8px 6px; border-top: 1px solid var(--borda); vertical-align: top; }
+tbody th { color: var(--texto); font-size: 1rem; white-space: nowrap; }
+.num { white-space: nowrap; }
+tr.aceso { background: var(--realce); }
+.falta { color: var(--nada); }
+.suave { color: var(--texto-suave); }
+td ul { margin: 4px 0 0; padding: 0; list-style: none; color: var(--texto-suave); font-size: .9rem; }
+
+#achados { display: grid; gap: 16px; }
+#achados > * { min-width: 0; }
+.sub { margin: -8px 0 12px; color: var(--texto-suave); font-size: .9rem; overflow-wrap: anywhere; }
+.sinal { display: inline-block; margin-right: 18px; white-space: nowrap; }
+
+footer { margin-top: 12px; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: .875rem; }
+footer p { margin: 0 0 8px; max-width: 85ch; }
+footer ul { margin: 0; padding-left: 18px; overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  header, main, footer { padding-inline: 12px; }
+  .painel { padding: 14px; }
+  td, tbody th { padding-right: 8px; }
+  .campos .principal { flex: 1; }
+  .sinal { display: block; margin: 0 0 4px; white-space: normal; }
+}
+button:disabled { opacity: .45; cursor: default; }

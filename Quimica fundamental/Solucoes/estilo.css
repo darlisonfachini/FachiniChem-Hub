@@ -1,0 +1,71 @@
+
+/* As cores e a letra vêm de visual/tema.css. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; line-height: 1.45; }
+header, main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 0; }
+h2 { margin: 0 0 12px; font-size: 1.1rem; }
+header p { margin: 0; color: var(--texto-suave); }
+a { color: var(--destaque); }
+
+.painel { min-width: 0; padding: 20px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; }
+.campos label { display: grid; gap: 4px; color: var(--texto-suave); font-size: 0.9rem; }
+.dica { margin: 10px 0 0; color: var(--texto-suave); font-size: 0.9rem; }
+.erro { min-height: 1.45em; margin: 10px 0; color: var(--erro); font-weight: 600; }
+.resultado { min-height: 1.45em; margin: 0; color: var(--destaque); font-size: 1.5rem; font-weight: 600; overflow-wrap: anywhere; }
+.rolagem { overflow-x: auto; }
+
+button, input, select, textarea {
+  min-width: 0;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto-campo);
+  background: var(--campo);
+  color: var(--texto);
+  font: inherit;
+}
+input, select, textarea { padding: 8px 10px; }
+.campos input, .campos select, .campos textarea { width: 100%; font-size: 1rem; }
+button { padding: 8px 12px; cursor: pointer; }
+button:hover:enabled { background: var(--realce); }
+button:disabled { opacity: 0.45; cursor: default; }
+button[type="submit"] { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+button[type="submit"]:hover:enabled { background: #ffb899; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+
+[role=tablist],.menu {display:flex;gap:6px;flex-wrap:wrap}
+[role=tablist] {border-bottom:1px solid var(--borda);gap:0}
+[role=tab] {background:none;border:0;border-radius:0;border-bottom:3px solid transparent;font-weight:600}
+[aria-selected=true] {border-color:var(--destaque)}
+[aria-pressed=true] {background:var(--realce);border-color:var(--texto)}
+.menu {margin-bottom:20px}
+#painel {display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.bloco,.bloco + .campos {margin:14px 0}
+.resultado + .resultado {margin-top:4px}
+h3 {font-size:1rem;margin:8px 0}
+.erro:empty {display:none}
+label {min-width:0;align-content:start}
+summary {cursor:pointer}
+td,th {padding:8px;text-align:left;border-bottom:1px solid var(--borda)}
+table {width:100%;margin-bottom:12px}
+#saida p:last-child {margin-bottom:0}
+@media(max-width:520px){
+ header,main {padding:12px}
+ .painel {padding:14px}
+ [role=tab] {flex:1;padding:10px 3px;font-size:.9rem}
+ .campos {grid-template-columns:1fr}
+}
+.curva {display:block;width:100%;max-width:850px;margin:auto;fill:currentColor;font-size:16px}
+input[type=range] {display:block;width:100%;accent-color:var(--destaque)}
+.componente {padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--borda)}
+#saida .campos p {margin:0}
+#saida .campos {align-items:center}
+
+.pesquisa {display:flex;gap:6px}
+.campos .pesquisa input {flex:1}
+.achado {margin:0;overflow-wrap:anywhere}
+.achado:empty {display:none}
+.achado.falha {color:var(--erro)}

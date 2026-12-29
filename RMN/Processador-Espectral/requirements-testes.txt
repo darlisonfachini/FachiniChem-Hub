@@ -1,0 +1,4 @@
+nmrglue==0.12
+numpy
+scipy
+pytest
