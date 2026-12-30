@@ -1,5 +1,6 @@
-// Fundo da árvore: uma folha de grafeno em perspectiva, que ondula bem devagar. Com as animações desligadas, fica parada.
-// js/arvore.js chama GRAFENO.liga() ao abrir; o desenho para sozinho quando a árvore fecha.
+// Fundo das páginas: uma folha de grafeno em perspectiva, que ondula bem devagar. Com as animações desligadas, fica parada.
+// Fica na página inicial, atrás das árvores e na Tabela Periódica. Precisa de js/movimento.js e de um <canvas class="grafeno">.
+// js/arvore.js chama GRAFENO.liga() ao abrir e ao fechar, para redesenhar também com as animações desligadas.
 const GRAFENO = (() => {
   const LENTO = .08;      // velocidade da onda, em rad/s: uma ondulação completa leva pouco mais de um minuto
   const FAIXAS = 22;      // arestas agrupadas por profundidade, para desenhar tudo em poucos traços
@@ -29,18 +30,22 @@ const GRAFENO = (() => {
     }
   }
 
-  const palco = document.getElementById('arvore'), tela = palco.querySelector('.grafeno'), g = tela.getContext('2d');
+  // Cada <canvas class="grafeno"> só é desenhado enquanto aparece: o da árvore, com ela aberta; o da página, enquanto a árvore não a cobre.
+  const palco = document.getElementById('arvore'), casa = document.getElementById('casa');
+  const telas = [...document.querySelectorAll('.grafeno')].map(tela => ({ tela, g: tela.getContext('2d'), aparece: () => palco?.contains(tela) ? !palco.hidden : casa?.style.opacity !== '0' }));
   let quadro = 0, t = 0, antes = 0;
   function passo(agora) {
-    quadro = 0; if (palco.hidden) return; const quieto = MOVIMENTO.reduzido;
-    if (!quieto) quadro = requestAnimationFrame(passo);
+    const quieto = MOVIMENTO.reduzido; quadro = quieto ? 0 : requestAnimationFrame(passo);
     if (!quieto && agora - antes < 30) return; // o movimento é lento: uns 30 quadros por segundo bastam
-    const L = palco.clientWidth, A = innerHeight, d = Math.min(devicePixelRatio || 1, 1.5), l = Math.round(L * d), a = Math.round(A * d);
     if (!quieto) t += Math.min(.1, (agora - antes) / 1000); antes = agora;
-    if (tela.width !== l || tela.height !== a) { tela.width = l; tela.height = a; }
-    g.setTransform(d, 0, 0, d, 0, 0); desenha(g, L, A, t);
+    for (const { tela, g, aparece } of telas) {
+      if (!aparece()) continue;
+      const L = tela.clientWidth, A = tela.clientHeight, d = Math.min(devicePixelRatio || 1, 1.5), l = Math.round(L * d), a = Math.round(A * d);
+      if (tela.width !== l || tela.height !== a) { tela.width = l; tela.height = a; }
+      g.setTransform(d, 0, 0, d, 0, 0); desenha(g, L, A, t);
+    }
   }
   const liga = () => { quadro ||= requestAnimationFrame(passo); };
-  addEventListener('resize', liga); addEventListener('movimento', liga);
+  addEventListener('resize', liga); addEventListener('movimento', liga); liga();
   return { liga };
 })();

@@ -43,6 +43,10 @@
 .campo { position: relative; min-height: 100%; overflow: hidden; }
 .tela { position: absolute; left: 0; top: 0; width: 100%; }
 .grafeno { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; } /* js/grafeno.js */
+/* Na página inicial, o mesmo fundo bem apagado. O texto solto sobre ele ganha um contorno escuro. */
+.grafeno.leve { z-index: -1; opacity: .55; }
+html:has(> .com-fundo) { background: #0f0e0d; }
+.com-fundo :is(.apresenta, .legenda, #achados, #vazio, footer) { text-shadow: 0 0 3px #0f0e0d, 0 0 6px #0f0e0d, 0 0 10px #0f0e0d; }
 .cortina { position: fixed; inset: 0; z-index: 9; background: var(--color-base-200); opacity: 0; pointer-events: none; }
 .voltar { position: fixed; left: 24px; top: 11px; z-index: 4; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-borda); border-radius: 6px; background: #0a0a09; color: var(--color-base-content); font-size: 16px; font-weight: 500; cursor: pointer; }
 .voltar:hover { border-color: var(--color-primary); }

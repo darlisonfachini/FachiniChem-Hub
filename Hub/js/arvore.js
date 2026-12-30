@@ -153,7 +153,7 @@ const ARVORE = (() => {
   }
   let aoFim = null;
   function termina() {
-    cancelAnimationFrame(quadro); quadro = 0; campo.querySelectorAll('.centro, .bloco').forEach(e => e.remove()); palco.hidden = true; palco.style.backgroundColor = casa.style.opacity = cortina.style.opacity = ''; delete palco.dataset.estado; a = null; const f = aoFim; aoFim = null; f?.();
+    cancelAnimationFrame(quadro); quadro = 0; campo.querySelectorAll('.centro, .bloco').forEach(e => e.remove()); palco.hidden = true; palco.style.backgroundColor = casa.style.opacity = cortina.style.opacity = ''; delete palco.dataset.estado; a = null; GRAFENO.liga(); const f = aoFim; aoFim = null; f?.();
   }
   function fecha({ origem, movimento, fim }) { aoFim = fim; if (!movimento || parado.matches) return termina(); a.origem = origem; a.saida = 0; palco.dataset.estado = 'fechando'; pede(); }
   return { abre, fecha, termina, get fechando() { return !!a && a.saida !== null; } };

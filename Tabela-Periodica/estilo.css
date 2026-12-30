@@ -1,6 +1,11 @@
 * { box-sizing:border-box }
 [hidden] { display:none!important }
 body { margin:0; line-height:1.4 }
+/* Fundo de grafeno (../Hub/js/grafeno.js), bem apagado. O texto solto sobre ele ganha um contorno escuro. */
+html { background:var(--fundo) }
+body { background:none }
+.grafeno { position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; opacity:.55 }
+.topo,.modos,#legenda,.area > p,#grade > button:not(.casa) { text-shadow:0 0 3px var(--fundo),0 0 6px var(--fundo),0 0 10px var(--fundo) }
 main,header,.volta a { max-width:1880px; margin:auto; padding:0 clamp(12px,2vw,36px) }
 main { padding-bottom:42px }
 p,small,label { color:var(--texto-suave) }
@@ -44,9 +49,9 @@ i { display:inline-block; width:10px; height:10px; margin-right:6px; border-radi
 .casa .cabeca { display:flex; justify-content:space-between; padding:0 3px }
 .cabeca em { font-style:normal; font-weight:bold; background:var(--painel); color:var(--cor); border-radius:3px; min-width:13px }
 #grade .ausente { background:repeating-linear-gradient(135deg,var(--campo) 0 4px,var(--painel) 4px 8px) }
-#grade button:is(:hover,:focus-visible,[aria-pressed=true]) { outline:2px solid var(--destaque); outline-offset:0; opacity:1 }
-#grade .apagado { opacity:.32 }
-#grade .intervalo { display:grid; place-items:center; font-size:.75rem; color:var(--texto-suave); border:1px dashed var(--borda-campo); border-radius:5px }
+#grade button:is(:hover,:focus-visible,[aria-pressed=true]) { outline:2px solid var(--destaque); outline-offset:0; filter:none }
+#grade .apagado { filter:brightness(.4) } /* escurece, sem deixar o fundo aparecer */
+#grade .intervalo { background:var(--fundo); display:grid; place-items:center; font-size:.75rem; color:var(--texto-suave); border:1px dashed var(--borda-campo); border-radius:5px }
 aside { max-height:890px; overflow:auto; overflow-wrap:anywhere; scrollbar-width:thin }
 aside h2 { text-transform:capitalize; font-size:1.35rem }
 .dado { display:flex; gap:6px; justify-content:space-between; align-items:baseline; font-size:.84rem; padding:9px 0; border-top:1px solid var(--borda) }
@@ -98,7 +103,7 @@ tr:nth-child(2) td { background:var(--realce) }
 #grade .casa:hover { outline-color:var(--texto) }
 .casa .longo { font-size:9px; letter-spacing:-.035em }
 .casa strong { text-wrap:balance }
-#grade .casa[aria-pressed=true].apagado:not(:hover,:focus-visible) { opacity:.32 }
+#grade .casa[aria-pressed=true].apagado:not(:hover,:focus-visible) { filter:brightness(.4) }
 #grade .casa:focus-visible { outline-offset:1px }
 #grade .casa strong { line-height:1.25 }
 #grade .casa strong:not(:empty) { min-height:12px }
