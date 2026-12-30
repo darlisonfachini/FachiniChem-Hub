@@ -3,6 +3,7 @@
 //
 // Por que é assim: em file://, o Chrome recusa Worker de módulo vindo de "blob:", e o Pyodide 314 recusa Worker comum.
 // O que funciona nos dois navegadores é um Worker de módulo em endereço "data:", com os arquivos embutidos em base64.
+// Em um site (HTTPS) é o contrário: o Chrome e o Edge bloqueiam o que o Worker "data:" importa, e o "blob:" funciona.
 const Motor = (() => {
   const LIMITE_MS = 30000;
   let trabalhador = null;
@@ -19,7 +20,9 @@ const Motor = (() => {
     if (pronto) return pronto;
     avisar("carregando");
     pronto = new Promise((resolver, recusar) => {
-      const endereco = "data:text/javascript;charset=utf-8," + encodeURIComponent(PYTHON_DADOS.trabalhador);
+      const endereco = location.protocol === "file:"
+        ? "data:text/javascript;charset=utf-8," + encodeURIComponent(PYTHON_DADOS.trabalhador)
+        : URL.createObjectURL(new Blob([PYTHON_DADOS.trabalhador], { type: "text/javascript" }));
       trabalhador = new Worker(endereco, { type: "module" });
       trabalhador.onerror = (erro) => recusar(new Error(erro.message || "O navegador não abriu o motor de cálculo."));
       trabalhador.onmessage = ({ data }) => {
