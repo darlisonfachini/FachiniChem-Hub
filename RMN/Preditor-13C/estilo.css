@@ -14,6 +14,8 @@ main .painel { min-width: 0; }
 .entrada { display: flex; margin-top: 18px; }
 #form-busca { display: flex; flex: 1; gap: 12px; }
 #busca { flex: 1; min-width: 0; }
+#form-busca { min-width: 0; max-width: 100%; }
+@media (max-width: 400px) { #form-busca { flex-wrap: wrap; } #busca { flex-basis: 100%; } }
 #achado { margin-top: 8px; overflow-wrap: anywhere; }
 #achado:empty { display: none; }
 .principal, .principal:hover:enabled { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }

@@ -16,7 +16,7 @@ Busque por nome com ou sem acento, símbolo ou número atômico. Passe o mouse o
 
 ## Testar e conferir
 
-Abra `testes/testes.html` e confira o resumo. A implementação usa HTML, CSS e JavaScript locais. A fonte Geist acompanha o tema do Hub e sua licença está em [visual/LICENCA-Geist.txt](visual/LICENCA-Geist.txt). Veja também [a revisão](docs/revisao.md) e [a documentação original dos dados](docs/fontes.md).
+Abra `testes/testes.html` e confira o resumo. A implementação usa HTML, CSS e JavaScript locais. A fonte IBM Plex Sans acompanha o tema do Hub e sua licença está em [visual/LICENCA-IBM-Plex.txt](visual/LICENCA-IBM-Plex.txt). Veja também [a revisão](docs/revisao.md) e [a documentação original dos dados](docs/fontes.md).
 
 # Fontes dos dados
 

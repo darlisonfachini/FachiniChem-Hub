@@ -46,4 +46,4 @@ Para usar, abra `index.html` com dois cliques. O cálculo roda no navegador, sem
 - Os arquivos de `dados/` derivam do nmrshiftdb2 e seguem a licença dele: veja `dados/LICENCA.txt`.
 - OpenChemLib (BSD), em `js/bibliotecas`.
 - inchi-js (licença em `busca/inchi-LICENSE.txt`).
-- Fonte Geist (OFL), em `visual`.
+- Fonte IBM Plex Sans (OFL), em `visual`.

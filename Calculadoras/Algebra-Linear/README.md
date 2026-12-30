@@ -33,4 +33,4 @@ O roteiro opcional ferramentas/conferir.py requer Playwright com Chrome for Test
 
 Ficha e valores de referência fornecidos pelo projeto em 28/12/2026. A referência de disposição e exemplos é [matrixcalc.org](https://matrixcalc.org/pt/). O sistema 3×3 foi conferido por substituição. Os cálculos usam os módulos locais do projeto e os métodos indicados em cada cartão.
 
-[Licenças das bibliotecas](js/bibliotecas/LICENCAS.txt) · Pyodide 314.0.8 (MPL-2.0, adaptação local descrita no arquivo), SymPy 1.14.0 e mpmath 1.4.1 (BSD), MathLive 0.111.4 (MIT) e fontes KaTeX (SIL OFL 1.1). Tema fornecido pelo FachiniChem Hub e [licença da Geist](visual/LICENCA-Geist.txt). A licença de distribuição do código próprio fica a cargo do projeto.
+[Licenças das bibliotecas](js/bibliotecas/LICENCAS.txt) · Pyodide 314.0.8 (MPL-2.0, adaptação local descrita no arquivo), SymPy 1.14.0 e mpmath 1.4.1 (BSD), MathLive 0.111.4 (MIT) e fontes KaTeX (SIL OFL 1.1). Tema fornecido pelo FachiniChem Hub e [licença da IBM Plex Sans](visual/LICENCA-IBM-Plex.txt). A licença de distribuição do código próprio fica a cargo do projeto.

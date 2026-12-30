@@ -14,6 +14,6 @@ Em lote, use um cálculo por linha com os mesmos seletores e parâmetros. O CSV 
 - [NIST SP 811, apêndice B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) como referência para unidades fora do SI. Caloria termoquímica, ano juliano de 365,25 dias, hp mecânico, cv métrico, acre internacional, galão líquido americano ou imperial. Torr = atm/760. mmHg convencional usa 13 595,1 kg/m³ e 9,80665 m/s².
 - [CODATA 2022, NIST](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) para a energia de Hartree (Eh). Fóton no vácuo, gás ideal e temperatura absoluta. Use densidade e massa molar pertinentes à amostra. O modelo não propaga incerteza.
 - Só há conversão entre símbolos de um mesmo grupo cadastrado. rad pode representar ângulo ou dose conforme o grupo. Concentrações e RMN têm ferramentas próprias.
-- Tema do Hub e fonte Geist, licença em visual/LICENCA-Geist.txt. Sem bibliotecas externas de execução. Licença do código próprio a definir pelo autor.
+- Tema do Hub e fonte IBM Plex Sans, licença em visual/LICENCA-IBM-Plex.txt. Sem bibliotecas externas de execução. Licença do código próprio a definir pelo autor.
 
-Abra testes/testes.html para verificar os cálculos.
+Abra testes/testes.html para verificar os cálculos. Consulte docs/revisao.md antes da integração.

@@ -1,7 +1,7 @@
 // Quadros e ferramentas do Hub.
 //
 // AREAS: os quadros da página inicial. figura: desenho em SVG, 320 por 150. Um quadro com emBreve
-// aparece tracejado e não abre. Um quadro com endereco é uma ferramenta só: abre direto, sem árvore.
+// aparece tracejado e não abre. Um quadro com endereco é uma ferramenta só: abre direto, sem árvore; quantas é o texto pequeno sob o nome.
 const AREAS = [
   {
     id: 'quimica-fundamental',
@@ -20,6 +20,7 @@ const AREAS = [
     nome: 'Tabela Periódica',
     frase: 'Propriedades, elétrons, isótopos e núcleos de RMN.',
     endereco: '../Tabela-Periodica/index.html',
+    quantas: '118 elementos',
     figura: `<svg viewBox="0 0 320 150" aria-hidden="true"><path d="M26 20h12v12h-12zM281 20h12v12h-12zM26 35h12v12h-12zM41 35h12v12h-12zM206 35h12v12h-12zM236 35h12v12h-12zM251 35h12v12h-12zM266 35h12v12h-12zM281 35h12v12h-12zM26 50h12v12h-12zM41 50h12v12h-12zM206 50h12v12h-12zM221 50h12v12h-12zM236 50h12v12h-12zM251 50h12v12h-12zM266 50h12v12h-12zM281 50h12v12h-12zM26 65h12v12h-12zM41 65h12v12h-12zM206 65h12v12h-12zM221 65h12v12h-12zM236 65h12v12h-12zM251 65h12v12h-12zM266 65h12v12h-12zM281 65h12v12h-12zM26 80h12v12h-12zM41 80h12v12h-12zM206 80h12v12h-12zM221 80h12v12h-12zM236 80h12v12h-12zM251 80h12v12h-12zM266 80h12v12h-12zM281 80h12v12h-12zM26 95h12v12h-12zM41 95h12v12h-12zM206 95h12v12h-12zM221 95h12v12h-12zM236 95h12v12h-12zM251 95h12v12h-12zM266 95h12v12h-12zM281 95h12v12h-12zM26 110h12v12h-12zM41 110h12v12h-12zM206 110h12v12h-12zM221 110h12v12h-12zM236 110h12v12h-12zM251 110h12v12h-12zM266 110h12v12h-12zM281 110h12v12h-12z" fill="none" stroke="#F1F0EE" stroke-width="1.5" stroke-linejoin="round"/><path d="M56 65h12v12h-12zM71 65h12v12h-12zM86 65h12v12h-12zM101 65h12v12h-12zM116 65h12v12h-12zM131 65h12v12h-12zM146 65h12v12h-12zM161 65h12v12h-12zM176 65h12v12h-12zM191 65h12v12h-12zM56 80h12v12h-12zM71 80h12v12h-12zM86 80h12v12h-12zM101 80h12v12h-12zM116 80h12v12h-12zM131 80h12v12h-12zM146 80h12v12h-12zM161 80h12v12h-12zM176 80h12v12h-12zM191 80h12v12h-12zM56 95h12v12h-12zM71 95h12v12h-12zM86 95h12v12h-12zM101 95h12v12h-12zM116 95h12v12h-12zM131 95h12v12h-12zM146 95h12v12h-12zM161 95h12v12h-12zM176 95h12v12h-12zM191 95h12v12h-12zM56 110h12v12h-12zM71 110h12v12h-12zM86 110h12v12h-12zM101 110h12v12h-12zM116 110h12v12h-12zM131 110h12v12h-12zM146 110h12v12h-12zM161 110h12v12h-12zM176 110h12v12h-12zM191 110h12v12h-12z" fill="none" stroke="#A3A09B" stroke-width="1.5" stroke-linejoin="round"/><path d="M221 35h12v12h-12z" fill="#FF9B71" stroke="#FF9B71" stroke-width="1.5" stroke-linejoin="round"/><path d="M164 41H201" fill="none" stroke="#FF9B71" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/><rect x="114" y="14" width="44" height="46" rx="6" fill="#FF9B71"/><text x="120" y="26" font-size="10" font-weight="600" fill="#1D1C1B">6</text><text x="136" y="49" text-anchor="middle" font-size="25" font-weight="600" fill="#1D1C1B">C</text></svg>`
   },
   {
@@ -31,7 +32,7 @@ const AREAS = [
 ];
 
 // FERRAMENTAS: os blocos que saem de cada quadro, na ordem em que aparecem.
-// area: o id do quadro. resumo: até umas 45 letras.
+// area: o id do quadro. resumo: até umas 45 letras. tambem: outras palavras que a busca aceita.
 // figura: desenho em SVG com traços grossos, porque aparece pequeno. 160 por 75 ou a mesma proporção.
 // destaque: borda laranja em volta do bloco.
 // endereco: caminho a partir da pasta Hub. Sem ele, o bloco aparece como "Em breve".
@@ -42,6 +43,7 @@ const AREAS = [
 const FERRAMENTAS = [
   {
     nome: 'Perfil Molecular',
+    tambem: 'fórmula massa molar SMILES InChI CAS logP estrutura isótopos nome IUPAC grau de oxidação',
     area: 'quimica-fundamental',
     resumo: 'Nome, propriedades, estrutura em 3D e sinais',
     endereco: '../Quimica fundamental/Perfil-Molecular/index.html',
@@ -50,6 +52,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Soluções, pH e tampão',
+    tambem: 'molaridade concentração mol/L titulação ácido base pKa Henderson-Hasselbalch',
     area: 'quimica-fundamental',
     resumo: 'Massa a pesar, diluição e receita do tampão',
     endereco: '../Quimica fundamental/Solucoes/index.html',
@@ -58,6 +61,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Reações Químicas',
+    tambem: 'balancear equação estequiometria redox excesso semirreação',
     area: 'quimica-fundamental',
     resumo: 'Balanceamento, limitante e rendimento',
     endereco: '../Quimica fundamental/Reacoes-Quimicas/index.html',
@@ -66,6 +70,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Calculadora de ³J',
+    tambem: 'acoplamento constante J diedro conformação',
     area: 'rmn',
     resumo: 'Confôrmeros, curva de Karplus e multipleto',
     endereco: '../RMN/Calculadora-3J/index.html',
@@ -74,6 +79,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Processador Espectral',
+    tambem: 'FID Fourier Bruker JCAMP integração picos processar espectro',
     area: 'rmn',
     resumo: 'Tabela e listagem de sinais de ¹H e ¹³C',
     endereco: '../RMN/Processador-Espectral/index.html',
@@ -81,6 +87,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Simulador de ¹H',
+    tambem: 'simular próton hidrogênio multiplicidade dubleto tripleto',
     area: 'rmn',
     resumo: 'Espectro a partir da molécula ou de δ e J',
     endereco: '../RMN/Simulador-1H/index.html',
@@ -89,6 +96,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Preditor de ¹³C',
+    tambem: 'prever carbono deslocamento químico DEPT',
     area: 'rmn',
     resumo: 'Deslocamentos a partir da estrutura',
     endereco: '../RMN/Preditor-13C/index.html',
@@ -97,6 +105,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Verificador de Estrutura',
+    tambem: 'conferir elucidação atribuição',
     area: 'rmn',
     resumo: 'A estrutura combina com o espectro?',
     endereco: '../RMN/Verificador-Estrutura/index.html',
@@ -106,6 +115,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Busca de Espectros',
+    tambem: 'banco de dados identificar composto NMRexp nmrshiftdb',
     area: 'rmn',
     resumo: 'Encontra espectros parecidos',
     endereco: '../RMN/Busca-Espectros/index.html',
@@ -114,6 +124,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Visualizador de RMN 2D',
+    tambem: 'bidimensional NOESY TOCSY correlação mapa de contorno',
     area: 'rmn',
     resumo: 'COSY, HSQC e HMBC',
     endereco: '../RMN/Visualizador-2D/index.html',
@@ -121,6 +132,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Solventes e impurezas',
+    tambem: 'CDCl3 DMSO clorofórmio contaminante água residual',
     area: 'rmn',
     resumo: 'De onde vem um sinal a mais no espectro',
     endereco: '../RMN/Solventes-Impurezas/index.html',
@@ -130,6 +142,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Conversor de RMN',
+    tambem: 'MHz tesla frequência',
     area: 'rmn',
     resumo: 'ppm, Hz e campo',
     endereco: '../RMN/Conversor-RMN/index.html',
@@ -138,6 +151,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Calculadora Científica',
+    tambem: 'Avogadro seno logaritmo raiz função plotar',
     area: 'calculadora-cientifica',
     resumo: 'Constantes físicas e gráfico de funções',
     endereco: '../Calculadoras/Calculadora-Cientifica/index.html',
@@ -146,6 +160,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Calculadora de Cálculo Diferencial e Integral',
+    tambem: 'derivar integrar limite primitiva',
     area: 'calculadora-cientifica',
     resumo: 'Derivadas e integrais passo a passo',
     endereco: '../Calculadoras/Calculo-Diferencial-Integral/index.html',
@@ -153,6 +168,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Calculadora de Álgebra Linear',
+    tambem: 'determinante autovalor inversa vetor sistema linear',
     area: 'calculadora-cientifica',
     resumo: 'Matrizes e sistemas passo a passo',
     endereco: '../Calculadoras/Algebra-Linear/index.html',
@@ -160,6 +176,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Calculadora de Conversões',
+    tambem: 'converter pressão energia temperatura comprimento de onda eV joule',
     area: 'calculadora-cientifica',
     resumo: 'Unidades, massa e mol, fótons e gases',
     endereco: '../Calculadoras/Conversoes/index.html',
@@ -167,6 +184,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Calculadora de Equações Diferenciais',
+    tambem: 'cinética condição inicial Laplace EDO',
     area: 'calculadora-cientifica',
     resumo: 'EDOs e sistemas passo a passo',
     endereco: '../Calculadoras/EDO/index.html',

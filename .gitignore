@@ -1,2 +1,7 @@
 # Cópias de segurança e pacotes de entrega, só no computador
 /_Arquivo/
+
+# Skills de design do Claude Code, só no computador
+/.claude/skills/
+/.claude/agents/
+/skills-lock.json

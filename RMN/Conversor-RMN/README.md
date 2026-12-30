@@ -22,4 +22,4 @@ Faixa de 1 a 2000 MHz de ¹H. Os extremos em T são exibidos arredondados. Posi�
 - Ξ e referências em 0 ppm de Harris et al., IUPAC, 2001, [DOI 10.1351/pac200173111795](https://doi.org/10.1351/pac200173111795). Ver [fontes e ressalvas](docs/fontes.md), inclusive ¹⁴N e ²⁰⁹Bi.
 - Spin e abundância de NUBASE2020, Kondev et al., 2021, via mendeleev 1.4.0 de Lukasz Mentel (MIT). Os dados fornecidos estão em js/dados-nucleos.js.
 - Constante do próton livre de [CODATA 2022](https://physics.nist.gov/cuu/pdf/wall_2022.pdf).
-- Tema e figura do FachiniChem Hub. Fonte Geist sob [SIL Open Font License 1.1](visual/LICENCA-Geist.txt). A página não inclui bibliotecas externas. Não foi definida licença de distribuição do código próprio.
+- Tema e figura do FachiniChem Hub. Fonte IBM Plex Sans sob [SIL Open Font License 1.1](visual/LICENCA-IBM-Plex.txt). A página não inclui bibliotecas externas. Não foi definida licença de distribuição do código próprio.

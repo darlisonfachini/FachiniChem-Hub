@@ -41,4 +41,4 @@ Para usar, abra `index.html` com dois cliques. O cálculo roda no navegador, sem
 - OpenChemLib (BSD), em `js/bibliotecas`.
 - inchi-js (licença em `busca/inchi-LICENSE.txt`).
 - `dados/deslocamentos.js` deriva do nmrshiftdb2 e tem licença própria: veja `dados/LICENCA.txt`.
-- Fonte Geist (OFL), em `visual`.
+- Fonte IBM Plex Sans (OFL), em `visual`.

@@ -57,4 +57,4 @@ A conferência, as correções e os erros achados nos artigos estão em `dados/F
 ## Licenças
 
 - O código é livre, sob a licença MIT (`LICENSE`). Ela não cobre os valores de `dados/`, que seguem as fontes acima. O uso não comercial vale para a ferramenta enquanto ela tiver os valores de Babij.
-- Fonte Geist (OFL), em `visual`.
+- Fonte IBM Plex Sans (OFL), em `visual`.

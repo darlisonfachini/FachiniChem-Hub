@@ -18,4 +18,4 @@ Abre espectros 2D (COSY, HSQC, HMBC, NOESY e outros), mostra o mapa de contornos
 
 ## Licença
 
-O programa tem licença MIT (`LICENSE`). O exemplo de ibuprofeno vem do pacote bruker-data-test (cheminfo, MIT; `dados/LICENCA.txt`) e as fontes têm licença própria (`visual/LICENCA-Geist.txt`).
+O programa tem licença MIT (`LICENSE`). O exemplo de ibuprofeno vem do pacote bruker-data-test (cheminfo, MIT; `dados/LICENCA.txt`) e as fontes têm licença própria (`visual/LICENCA-IBM-Plex.txt`).

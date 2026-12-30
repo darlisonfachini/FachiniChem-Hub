@@ -1,7 +1,7 @@
 // Desenha os painéis e os mantém sincronizados.
 // Toda mudança segue o mesmo caminho: altera `estado` e chama atualizar().
 
-const FUNDO_3D = "#252423"; // igual a --campo em visual/tema.css
+const FUNDO_3D = "#1d1c1b"; // igual a --campo em visual/tema.css
 
 // As moléculas prontas e, depois delas, as que o usuário calcular nesta visita.
 const moleculas = [...window.MOLECULAS];

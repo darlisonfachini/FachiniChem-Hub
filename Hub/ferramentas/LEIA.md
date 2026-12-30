@@ -7,6 +7,8 @@ A pasta `visual` é a mesma em todas as ferramentas. Para dar o visual do Hub a 
 3. No `estilo.css`, apague o bloco `:root` e as cores escritas à mão, e use as variáveis do tema (`--fundo`, `--painel`, `--campo`, `--realce`, `--borda`, `--texto`, `--texto-suave`, `--destaque`, `--erro`).
 4. Copie do Perfil Molecular a barra de volta (`nav.volta`), que leva ao quadro da ferramenta (`../../Hub/index.html#` e o `id` dele em `AREAS`) e tem o nome dele, e o topo (`header.topo`), com a figura da caixa da ferramenta.
 
+5. Para a cena viva no topo, carregue no fim do `index.html`, depois dos scripts da ferramenta, `../../Hub/js/dados-cafeina.js`, `../../Hub/js/cenas.js` e `../../Hub/js/topo.js`, este com `data-cena="Nome da ferramenta"`. Ela só se mexe com o mouse em cima. Sem a pasta `Hub`, fica a figura parada.
+
 Se mudar o tema, mude aqui e copie a pasta de novo para cada ferramenta.
 
 # Botão "Abrir com"

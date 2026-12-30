@@ -4,7 +4,7 @@ const Mapa = (() => {
   const ARRASTO_MINIMO = 5; // px; menos que isso é um clique
   const ALCANCE = 9; // px em volta do clique
   const TEMAS = {
-    escuro: { fundo: "#141312", grade: "#2b2928", borda: "#76716b", rotulo: "#c9c5c0", traco: "#f1f0ee", diagonal: "#76716b", escolhida: "#ff9b71" },
+    escuro: { fundo: "#0a0a09", grade: "#2b2928", borda: "#76716b", rotulo: "#c9c5c0", traco: "#f1f0ee", diagonal: "#76716b", escolhida: "#ff9b71" },
     claro: { fundo: "#ffffff", grade: "#e8e6e3", borda: "#5c5751", rotulo: "#2b2928", traco: "#1d1c1b", diagonal: "#a3a09b", escolhida: "#c2410c" },
   };
 
@@ -27,7 +27,7 @@ const Mapa = (() => {
     const Y = (ppm) => q.y + (ppm - vista.y0) / (vista.y1 - vista.y0) * (q.b - q.y);
     ctx.fillStyle = tema.fundo;
     ctx.fillRect(0, 0, largura, altura);
-    ctx.font = `${estreito ? 12 : 13}px "Geist Variable", "Segoe UI", system-ui, sans-serif`;
+    ctx.font = `${estreito ? 12 : 13}px "IBM Plex Sans", "Segoe UI", system-ui, sans-serif`;
     ctx.lineWidth = 1;
     ctx.strokeStyle = tema.grade;
     ctx.fillStyle = tema.rotulo;
@@ -101,7 +101,7 @@ const Mapa = (() => {
 
   // As cruzes e os números das correlações. Números que não cabem voltam com o zoom.
   function marcar(ctx, q, marcas, tema) {
-    ctx.font = '600 12px "Geist Variable", "Segoe UI", sans-serif';
+    ctx.font = '600 12px "IBM Plex Sans", "Segoe UI", sans-serif';
     ctx.textAlign = "left";
     const caixas = []; // números já escritos
     for (const m of marcas) {

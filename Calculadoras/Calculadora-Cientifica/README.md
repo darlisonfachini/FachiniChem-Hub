@@ -44,4 +44,4 @@ py ferramentas\juntar_motor.py
 
 As 36 constantes vêm da tabela local `js/dados-constantes.js`, gerada com [CODATA 2022, NIST](https://physics.nist.gov/constants). Exemplos e valores de referência seguem a ficha do projeto. Os demais testes usam contas elementares e identidades matemáticas.
 
-As licenças e versões estão em [LICENCAS.txt](js/bibliotecas/LICENCAS.txt). Pyodide 314.0.8 (MPL-2.0, adaptações locais descritas no arquivo), SymPy 1.14.0 e mpmath 1.4.1 (BSD), MathLive 0.111.4, Compute Engine 0.238.0 e JSXGraph 1.14.4 (MIT), fontes KaTeX e [Geist](visual/LICENCA-Geist.txt) (SIL OFL 1.1). O projeto não define aqui uma licença nova para o código próprio.
+As licenças e versões estão em [LICENCAS.txt](js/bibliotecas/LICENCAS.txt). Pyodide 314.0.8 (MPL-2.0, adaptações locais descritas no arquivo), SymPy 1.14.0 e mpmath 1.4.1 (BSD), MathLive 0.111.4, Compute Engine 0.238.0 e JSXGraph 1.14.4 (MIT), fontes KaTeX e [IBM Plex Sans](visual/LICENCA-IBM-Plex.txt) (SIL OFL 1.1). O projeto não define aqui uma licença nova para o código próprio.
