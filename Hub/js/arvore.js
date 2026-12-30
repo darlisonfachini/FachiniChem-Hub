@@ -3,7 +3,7 @@
 // js/pagina.js decide quando abrir e fechar, e cuida do endereço e do histórico.
 const ARVORE = (() => {
   const { PRETO, SINAL, TEXTO, APOIO, limita, mistura, suave, chega, rgb, tinta, entre } = DESENHO;
-  const palco = document.getElementById('arvore'), campo = palco.querySelector('.campo'), tela = palco.querySelector('.tela'), cortina = palco.querySelector('.cortina'), voltar = palco.querySelector('.voltar'), casa = document.getElementById('casa'), g = tela.getContext('2d');
+  const palco = document.getElementById('arvore'), campo = palco.querySelector('.campo'), tela = palco.querySelector('.tela'), cortina = palco.querySelector('.cortina'), fundo = palco.querySelector('.grafeno'), voltar = palco.querySelector('.voltar'), casa = document.getElementById('casa'), g = tela.getContext('2d');
   const parado = { get matches() { return MOVIMENTO.reduzido; } }, semMouse = matchMedia('(hover: none)');
   const novo = (tag, classe, texto) => { const e = document.createElement(tag); e.className = classe; if (texto) e.textContent = texto; return e; };
   const ZOOM = 1.3; // quanto a janela cresce sob o mouse, em largura e em altura
@@ -49,6 +49,16 @@ const ARVORE = (() => {
     return r;
   }
 
+  // A linha da árvore: um vão escuro a separa do grafeno; por cima, o brilho que respira, a linha vibrante e um pulso de luz que vai do meio até a ferramenta.
+  const VIVA = '#ff7a3c';
+  function corda(v, i, quieto, vao) {
+    const forca = g.globalAlpha, larg = 4 + v * 1.4, respira = quieto ? .5 : .5 + .5 * Math.sin(a.t * 2.1); g.lineCap = 'round';
+    if (vao) { g.strokeStyle = tinta(PRETO); g.lineWidth = larg + 14; g.stroke(); return; }
+    g.strokeStyle = VIVA; g.globalAlpha = forca * (.1 + .16 * respira); g.lineWidth = larg + 9; g.stroke(); g.globalAlpha = forca * (.16 + .2 * respira); g.lineWidth = larg + 4; g.stroke();
+    g.globalAlpha = forca; g.lineWidth = larg; g.stroke();
+    if (!quieto) { g.strokeStyle = '#ffe3d3'; g.setLineDash([46, 4000]); g.lineDashOffset = 46 - (a.t * 190 + i * 260) % 900; g.lineWidth = larg - .6; g.stroke(); g.setLineDash([]); }
+  }
+
   // ---- Um quadro da animação
   const poe = (e, r) => { e.style.left = r.x + 'px'; e.style.top = r.y + 'px'; e.style.width = r.w + 'px'; e.style.height = r.h + 'px'; };
   function mede() {
@@ -77,16 +87,17 @@ const ARVORE = (() => {
     const ida = quieto ? 1 : chega(T / .62), vem = suave((S - .15) / .85), o = a.origem(), m = {}; for (const l of LADOS) m[l] = mistura(o ? mistura(o[l], a.meio[l], ida) : a.meio[l], o ? o[l] : a.meio[l], vem);
     if (o && S > 0) m.y += palco.scrollTop * vem;
     poe(a.centro, m); a.centro.style.opacity = resto; a.capa.style.opacity = quieto ? 0 : Math.max(1 - suave((T - .06) / .26), suave((S - .55) / .45)); a.rotulo.style.opacity = (quieto ? 1 : suave((T - .3) / .26)) * (1 - suave(S / .4));
-    const cobre = (quieto ? 1 : suave(T / .32)) * (1 - suave((S - .35) / .65)); casa.style.opacity = 1 - cobre; palco.style.backgroundColor = `rgb(10 10 9 / ${cobre})`; voltar.style.opacity = cobre * resto; cortina.style.opacity = suave((fora - .45) / .55);
+    const cobre = (quieto ? 1 : suave(T / .32)) * (1 - suave((S - .35) / .65)); casa.style.opacity = 1 - cobre; palco.style.backgroundColor = `rgb(10 10 9 / ${cobre})`; voltar.style.opacity = fundo.style.opacity = cobre * resto; cortina.style.opacity = suave((fora - .45) / .55);
 
     const mx = m.x + m.w / 2, my = m.y + m.h / 2, R = a.blocos.map((b, i) => { const q = nasce(i), e = mistura(.3, 1, q), cx = mistura(mx, b.c.x + b.c.w / 2, q), cy = mistura(my, b.c.y + b.c.h / 2, q); return { x: cx - b.c.w * e / 2, y: cy - b.c.h * e / 2, w: b.c.w * e, h: b.c.h * e, e }; });
     // As linhas saem do meio e passam por trás de tudo.
-    R.forEach((r, i) => {
-      const cx = r.x + r.w / 2, cy = r.y + r.h / 2, v = a.blocos[i].v; g.globalAlpha = limita(nasce(i) * 2) * resto * (1 - .55 * (forte - v)); g.strokeStyle = SINAL; g.lineWidth = 1.8 + v * .8 + (a.blocos[i].f.destaque ? 1.2 : 0); g.beginPath();
-      if (base.coluna) { const x = m.x + 14; g.moveTo(x, my); g.lineTo(x, cy - 14); g.quadraticCurveTo(x, cy, x + 14, cy); g.lineTo(cx, cy); g.stroke(); return; }
+    // Primeiro todos os vãos escuros, depois todas as linhas, para um vão não cortar a linha vizinha.
+    for (const vao of [true, false]) R.forEach((r, i) => {
+      const cx = r.x + r.w / 2, cy = r.y + r.h / 2, v = a.blocos[i].v; g.globalAlpha = limita(nasce(i) * 2) * resto * (1 - .55 * (forte - v)); g.beginPath();
+      if (base.coluna) { const x = m.x + 14; g.moveTo(x, my); g.lineTo(x, cy - 14); g.quadraticCurveTo(x, cy, x + 14, cy); g.lineTo(cx, cy); corda(v, i, quieto, vao); return; }
       const lado = Math.abs(cy - my) < r.h / 2 && base.comLado, corredor = cy < my ? r.y + r.h + 13 : r.y - 13, p1 = lado ? [mistura(mx, cx, .5), my] : base.comLado ? [mx, corredor] : [mistura(mx, cx, 2 / 3), my], p2 = lado ? [mistura(mx, cx, .5), cy] : base.comLado ? [cx, corredor] : [cx, mistura(cy, my, 2 / 3)];
-      g.moveTo(mx, my); g.bezierCurveTo(...p1, ...p2, cx, cy); g.stroke();
-      if (v > .05 && !quieto) for (const f of [0, .5]) { const q = (a.t * .55 + f) % 1, s = 1 - q, em = (c0, c1, c2, c3) => s ** 3 * c0 + 3 * s * s * q * c1 + 3 * s * q * q * c2 + q ** 3 * c3; g.globalAlpha = v * resto; g.fillStyle = TEXTO; g.beginPath(); g.arc(em(mx, p1[0], p2[0], cx), em(my, p1[1], p2[1], cy), 3.4, 0, 7); g.fill(); }
+      g.moveTo(mx, my); g.bezierCurveTo(...p1, ...p2, cx, cy); corda(v, i, quieto, vao);
+      if (!vao && v > .05 && !quieto) for (const f of [0, .5]) { const q = (a.t * .55 + f) % 1, s = 1 - q, em = (c0, c1, c2, c3) => s ** 3 * c0 + 3 * s * s * q * c1 + 3 * s * q * q * c2 + q ** 3 * c3; g.globalAlpha = v * resto; g.fillStyle = TEXTO; g.beginPath(); g.arc(em(mx, p1[0], p2[0], cx), em(my, p1[1], p2[1], cy), 3.4, 0, 7); g.fill(); }
     });
 
     // As janelas; a acesa por último, para ficar por cima.
@@ -138,7 +149,7 @@ const ARVORE = (() => {
       e.addEventListener('focus', () => { if (a && e.matches(':focus-visible')) { a.foco = i; muda(); } }); e.addEventListener('blur', () => { if (a?.foco === i) a.foco = null; muda(); });
       return b;
     });
-    palco.hidden = false; palco.scrollTop = 0; campo.append(centro, ...a.blocos.map(b => b.e)); palco.dataset.estado = 'abrindo'; passo(performance.now()); muda();
+    palco.hidden = false; palco.scrollTop = 0; GRAFENO.liga(); campo.append(centro, ...a.blocos.map(b => b.e)); palco.dataset.estado = 'abrindo'; passo(performance.now()); muda();
   }
   let aoFim = null;
   function termina() {
