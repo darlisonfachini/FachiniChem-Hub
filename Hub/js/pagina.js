@@ -11,7 +11,7 @@
   // As janelas da árvore: as ferramentas da área e, se ela se divide, as áreas de dentro.
   const dentroDe = area => AREAS.filter(a => a.pai === area.id), raiz = area => AREAS.find(a => a.id === (area.pai || area.id));
   const ferramentasDe = area => [
-    ...dentroDe(area).map(a => ({ nome: a.nome, resumo: `${conta(FERRAMENTAS.filter(f => f.area === a.id).length)}. ${a.frase}`, endereco: '#' + a.id, arvore: true })),
+    ...dentroDe(area).map(a => a.emBreve ? { nome: a.nome, resumo: a.frase } : ({ nome: a.nome, resumo: `${conta(FERRAMENTAS.filter(f => f.area === a.id).length)}. ${a.frase}`, endereco: '#' + a.id, arvore: true })),
     ...FERRAMENTAS.filter(f => f.area === area.id)
   ];
   const conta = n => n === 1 ? '1 ferramenta' : `${n} ferramentas`;

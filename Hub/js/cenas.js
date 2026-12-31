@@ -353,7 +353,41 @@ const CENAS = (() => {
     while (P.length < 1500) { const p = [ac(), ac(), ac()].map(v => (v - .5) * 36), r = hypot(...p), a = 3 * p[1] ** 2 - r * r; if (r < 18 && ac() * 5200 < a * a * exp(-2 * r / 3)) P.push([p, a > 0]); }
     return ({ v, t, dt, X, Y, manda }) => { volta = manda ? segue(volta, X / 60, dt, false) : volta + dt * .4; incl = segue(incl, manda ? limita(Y / 90, -1.5, 1.5) : -.35, dt, false); const r = gira(volta, incl), k = 8.6; for (const [p, z, s] of P.map(([p, s]) => { const q = r(p); return [q, q[2], s]; }).sort((a, b) => a[1] - b[1])) ponto(p[0] * k, -p[1] * k, 1.8 + z * .035, tinta(entre(PRETO, rgb(s ? SINAL : TEXTO), limita(.62 + z * .04, .25, 1)))); return ['Orbital 3d z²', 'n = 3 e l = 2']; }; })();
 
+  // ==== As quatro áreas de Química analítica ====
+  // Eletrodo de vidro a 25 °C: 59,16 mV por unidade de pH, com 0 mV em pH 7. O mouse escolhe o pH na reta.
+  const eletrodo = (() => { let p = 7; const X = u => -145 + u * 290 / 14, Y = u => -105 + u * 15;
+    return ({ t, dt, X: mx, manda }) => { p = segue(p, manda ? limita((mx + 145) / 290 * 14, 0, 14) : 7 + 5 * sin(t * .5), dt, manda); const E = (7 - p) * 59.16;
+      risco([[-145, -118], [-145, 118], [150, 118]], CINZA, 1.6); letra('mV', -136, -110, APOIO, 12, 'left'); letra('pH', 148, 134, APOIO, 12, 'right');
+      g.fillStyle = 'rgb(255 155 113 / .13)'; g.fillRect(-123, 52, 84, 50); for (let i = 0; i < 24; i++) com(1.2 * (1 - p / 14) * 24 - i, () => ponto(-81 + 36 * sin(i * 2.7 + t * .5), 79 + 18 * sin(i * 1.9 + t * .7), 2.6, SINAL));
+      risco([[-124, 32], [-124, 103], [-38, 103], [-38, 32]], TEXTO, 2.4); risco([[-87, 74], [-87, 8], [-75, 8], [-75, 74]], TEXTO, 2); ponto(-81, 80, 9, SINAL); risco([[-81, 74], [-81, 20]], APOIO, 2);
+      risco([[X(0), Y(0)], [X(14), Y(14)]], TEXTO, 3.2); risco([[X(p), Y(p)], [X(p), 118]], CINZA, 1.3, [4, 5]); ponto(X(p), Y(p), 8, SINAL);
+      g.strokeStyle = APOIO; g.lineWidth = 2; g.beginPath(); g.roundRect(30, -112, 112, 44, 7); g.stroke(); letra(`${num(E, 0)} mV`, 86, -83, TEXTO, 19);
+      return [`E = ${num(E)} mV`, `pH ${num(p)}, eletrodo de vidro a 25 °C`]; }; })();
+  // Tempo de voo: 1 m, 20 kV, carga +1. Todos saem juntos, e o mais leve chega antes. O mouse escolhe o m/z.
+  const voo = (() => { let m = 500; const X = u => -145 + (u - 100) * 290 / 900, tempo = u => .509 * sqrt(u), IONS = [195.09, 524.27, 922.01];
+    return ({ t, dt, X: mx, manda }) => { m = segue(m, manda ? limita((mx + 145) / 290 * 900 + 100, 100, 1000) : 550 + 330 * sin(t * .45), dt, manda); const r = (t * 5) % 21, lugar = u => -122 + 250 * min(1, r / tempo(u));
+      risco([[-136, -118], [140, -118]], CINZA, 1.6); risco([[-136, -26], [140, -26]], CINZA, 1.6); risco([[-128, -106], [-128, -38]], APOIO, 5); risco([[136, -106], [136, -38]], TEXTO, 6);
+      for (const [i, u] of [...IONS, m].entries()) { const x = lugar(u), y = -98 + i * 17.5, meu = i === 3, cor = meu ? SINAL : APOIO; com(r > tempo(u) + 1.5 ? 0 : 1, () => { risco([[max(-122, x - 26), y], [x, y]], cor, 1.4); ponto(x, y, 3.5 + sqrt(u) * .16, cor); }); }
+      risco([[-148, 104], [148, 104]], CINZA, 1.6); for (const u of IONS) { risco([[X(u), 104], [X(u), 34]], r > tempo(u) ? TEXTO : CINZA, 3); letra(num(u, 0), X(u), 26, APOIO, 12); } letra('m/z', 146, 122, APOIO, 12, 'right');
+      risco([[X(m), 104], [X(m), 36]], SINAL, 2.6); ponto(X(m), 104, 6, SINAL); return [`m/z ${num(m, 0)}`, `chega em ${num(tempo(m))} µs (1 m, 20 kV)`]; }; })();
+  // Infravermelho da água (vapor): 3657, 1595 e 3756 cm⁻¹. O mouse escolhe o número de onda, e a molécula vibra na banda mais perto.
+  const infravermelho = (() => { let n = 1595; const X = u => 145 - (u - 1000) * 290 / 3000, BANDAS = [[1595, 1, 'deformação angular'], [3657, .1, 'estiramento simétrico'], [3756, .75, 'estiramento assimétrico']], PICOS = BANDAS.map(([u, h]) => [X(u), h * 74]);
+    return ({ t, dt, X: mx, manda }) => { n = segue(n, manda ? limita(1000 + (145 - mx) / 290 * 3000, 1000, 4000) : 2600 + 1300 * sin(t * .35), dt, manda); const k = perto(BANDAS.map(b => b[0]), n), longe = abs(BANDAS[k][0] - n), a = exp(-((longe / 140) ** 2)), q = a * sin(t * (k ? 17 : 10)), Y = x => 30 + lorentz(x, PICOS, 3.2);
+      const H = s => { const f = .912 + (k === 0 ? .2 * q : 0), l = 66 + (k === 1 ? 12 * q : k === 2 ? 12 * q * s : 0); return [s * l * sin(f), -96 + l * cos(f)]; }; for (const s of [-1, 1]) { risco([[0, -96], H(s)], APOIO, 6); bola('H', ...H(s), 17); } bola('O', 0, -96, 27);
+      risco([[-148, 118], [148, 118]], CINZA, 1.6); risco(curva(-148, 148, Y, .5), TEXTO, 2.6); letra('4000', -145, 134, APOIO, 11, 'left'); letra('cm⁻¹', 0, 134, APOIO, 11); letra('1000', 145, 134, APOIO, 11, 'right');
+      risco([[X(n), 118], [X(n), 18]], SINAL, 1.8); ponto(X(n), Y(X(n)), 6.5, SINAL); return [`${num(n, 0)} cm⁻¹`, longe < 140 ? `água: ${BANDAS[k][2]}` : 'água: sem banda aqui']; }; })();
+  // Gravimetria: o cloreto pesado como AgCl, contra um peso de 0,500 g. O mouse puxa o prato da amostra.
+  const balanca = (() => { let s = 0; const B = 104, fio = 82;
+    return ({ t, dt, Y, manda }) => { s = segue(s, manda ? limita((Y + 12) / B, -.32, .32) : .2 * sin(t * .8), dt, manda); const m = .5 + .9 * s, c = sqrt(1 - s * s), lados = [[-B * c, -94 + B * s], [B * c, -94 - B * s]];
+      risco([[0, -94], [0, 112]], APOIO, 5); risco([[-58, 114], [58, 114]], TEXTO, 6); risco([[-26, 40], [26, 40]], CINZA, 1.6); risco([[0, -94], [-s * 128, -94 + c * 128]], SINAL, 2.2); risco(lados, TEXTO, 5); ponto(0, -94, 7, SINAL);
+      for (const [i, [x, y]] of lados.entries()) { const b = y + fio; risco([[x - 38, b], [x, y], [x + 38, b]], CINZA, 1.6);
+        if (i) { g.fillStyle = APOIO; g.fillRect(x - 15, b - 25, 30, 25); g.fillRect(x - 6, b - 33, 12, 9); letra('0,500 g', x, b + 26, APOIO, 13); }
+        else { const h = 14 + 34 * (m - .2); g.fillStyle = TEXTO; g.beginPath(); g.moveTo(x - 30, b); g.quadraticCurveTo(x - 8, b - h * 1.1, x, b - h); g.quadraticCurveTo(x + 8, b - h * 1.1, x + 30, b); g.fill(); letra('AgCl', x, b + 26, APOIO, 13); }
+        risco([[x - 42, b], [x + 42, b]], TEXTO, 4); }
+      return [`Cl⁻: ${num(m * .24737, 3)} g`, `em ${num(m, 3)} g de AgCl`]; }; })();
+
   const LISTA = {
+    'Métodos eletroanalíticos': eletrodo, 'Espectrometria de massas': voo, 'Outros métodos espectroscópicos': infravermelho, 'Análises clássicas': balanca,
     'Eletroquímica': pilha, 'Termoquímica': calor, 'Termodinâmica e equilíbrio': embolo, 'Cinética': meiaVida, 'Estrutura e química quântica': orbital,
     'Perfil Molecular': perfil, 'Soluções, pH e tampão': solucao, 'Reações Químicas': reacao,
     'Calculadora de ³J': karplus, 'Processador Espectral': processador, 'Simulador de ¹H': simulador, 'Preditor de ¹³C': preditor, 'Verificador de Estrutura': verificador, 'Busca de Espectros': busca, 'Visualizador de RMN 2D': cosy, 'Solventes e impurezas': solventes, 'Conversor de RMN': conversor,

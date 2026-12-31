@@ -2,7 +2,7 @@
 //
 // AREAS: os quadros da página inicial. figura: desenho em SVG, 320 por 150. Um quadro com emBreve
 // aparece apagado e não abre. Sem figura, o quadro precisa de um desenho em js/inicio.js. Um quadro com endereco é uma ferramenta só: abre direto, sem árvore; quantas é o texto pequeno sob o nome.
-// Uma área com pai não tem quadro: ela é uma janela na árvore do pai e abre a árvore das ferramentas dela.
+// Uma área com pai não tem quadro: ela é uma janela na árvore do pai e abre a árvore das ferramentas dela. Com emBreve, a janela não abre.
 const AREAS = [
   {
     id: 'quimica-fundamental',
@@ -34,6 +34,11 @@ const AREAS = [
     id: 'fisico-quimica',
     nome: 'Físico-química',
     frase: 'Termoquímica, pilhas, gases, equilíbrio e cinética.'
+  },
+  {
+    id: 'quimica-analitica',
+    nome: 'Química analítica',
+    frase: 'Titulações, eletroanálise, espectrometria e cromatografia.'
   },
   {
     id: 'fisica',
@@ -70,6 +75,32 @@ const AREAS = [
     pai: 'fisico-quimica',
     nome: 'Estrutura e química quântica',
     frase: 'Moléculas, orbitais e cristais.'
+  },
+  {
+    id: 'metodos-eletroanaliticos',
+    pai: 'quimica-analitica',
+    nome: 'Métodos eletroanalíticos',
+    frase: 'Corrente, potencial e condutividade.'
+  },
+  {
+    id: 'espectrometria-de-massas',
+    pai: 'quimica-analitica',
+    nome: 'Espectrometria de massas',
+    frase: 'Massa e carga dos íons.',
+    emBreve: true
+  },
+  {
+    id: 'outros-metodos-espectroscopicos',
+    pai: 'quimica-analitica',
+    nome: 'Outros métodos espectroscópicos',
+    frase: 'Luz absorvida e emitida.',
+    emBreve: true
+  },
+  {
+    id: 'analises-classicas',
+    pai: 'quimica-analitica',
+    nome: 'Análises clássicas',
+    frase: 'Soluções, titulações e tratamento de dados.'
   }
 ];
 
@@ -95,7 +126,7 @@ const FERRAMENTAS = [
   {
     nome: 'Soluções, pH e tampão',
     tambem: 'molaridade concentração mol/L titulação ácido base pKa Henderson-Hasselbalch',
-    area: 'quimica-fundamental',
+    area: 'analises-classicas',
     resumo: 'Massa a pesar, diluição e receita do tampão',
     endereco: '../Quimica fundamental/Solucoes/index.html',
     comMolecula: 'Massa a pesar e diluição',
@@ -234,31 +265,31 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Precipitação e Kps',
-    area: 'quimica-fundamental',
+    area: 'analises-classicas',
     resumo: 'Solubilidade e precipitação seletiva',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Kps = [Ag⁺][Cl⁻]</text></svg>`
   },
   {
     nome: 'Curva de calibração e Lambert-Beer',
-    area: 'quimica-fundamental',
+    area: 'analises-classicas',
     resumo: 'Concentração da amostra, com incerteza',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">A = εbc</text></svg>`
   },
   {
     nome: 'Complexos e titulação com EDTA',
-    area: 'quimica-fundamental',
+    area: 'analises-classicas',
     resumo: 'Constante condicional e curva',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">M + Y ⇌ MY</text></svg>`
   },
   {
     nome: 'Cromatografia',
-    area: 'quimica-fundamental',
+    area: 'analises-classicas',
     resumo: 'Resolução, pratos e van Deemter',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">H = A + B/u + Cu</text></svg>`
   },
   {
     nome: 'Propagação de incertezas',
-    area: 'quimica-fundamental',
+    area: 'analises-classicas',
     resumo: 'O resultado com ± e a parte de cada medida',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">x ± u</text></svg>`
   },
@@ -344,7 +375,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Simulador de voltametria cíclica',
-    area: 'eletroquimica',
+    area: 'metodos-eletroanaliticos',
     resumo: 'Voltamograma reversível e irreversível',
     tambem: 'voltamograma eletroquímica Randles Sevcik Nicholson reversível irreversível pico varredura k0 corrente potencial LaTeX',
     endereco: '../Fisico-quimica/Voltametria-Ciclica/index.html',
@@ -358,7 +389,7 @@ const FERRAMENTAS = [
   },
   {
     nome: 'Condutividade de soluções',
-    area: 'eletroquimica',
+    area: 'metodos-eletroanaliticos',
     resumo: 'Kohlrausch e Ka de ácido fraco',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Λ = Λ° − K√c</text></svg>`
   },

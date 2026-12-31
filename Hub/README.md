@@ -12,7 +12,7 @@ Em `js/ferramentas.js`, copie um bloco de `FERRAMENTAS` e troque o nome, a área
 
 Os quadros ficam em `AREAS`, no mesmo arquivo. Um quadro com `endereco`, como a Tabela Periódica, abre a ferramenta direto, sem árvore. O desenho que segue o mouse em cada quadro fica em `js/inicio.js`; um quadro novo, sem desenho lá, mostra a `figura` dele. Com `emBreve: true`, o quadro aparece com "Em breve" e não abre.
 
-Uma área com muitas ferramentas pode se dividir, como a Físico-química. Cada parte é um item de `AREAS` com `pai: 'fisico-quimica'`: ela não ganha quadro, aparece como janela na árvore do pai e abre a árvore das ferramentas que têm o `id` dela em `area`. A animação da janela também fica em `js/cenas.js`, com o nome da área. O link de volta de uma ferramenta usa o `id` da parte, como `#eletroquimica`.
+Uma área com muitas ferramentas pode se dividir, como a Físico-química e a Química analítica. Cada parte é um item de `AREAS` com `pai: 'fisico-quimica'`: ela não ganha quadro, aparece como janela na árvore do pai e abre a árvore das ferramentas que têm o `id` dela em `area`. A animação da janela também fica em `js/cenas.js`, com o nome da área. O link de volta de uma ferramenta usa o `id` da parte, como `#eletroquimica`. Uma parte com `emBreve: true` aparece como "Em breve" e não abre. A pasta da ferramenta não precisa ficar junto das outras da área: Soluções está em `Quimica fundamental` e aparece em Análises clássicas.
 
 Os quadros ficam em uma fileira que gira (`js/carrossel.js`): cada clique em uma seta anda um quadro. Aparecem quatro na tela larga, três ou dois nas menores; no celular, todos ficam empilhados, sem setas. Essa quantidade é `--cabem`, em `estilo/entrada.css`. O giro precisa de pelo menos um quadro a mais do que os que aparecem.
 

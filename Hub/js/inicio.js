@@ -57,6 +57,14 @@ const INICIO = (() => {
     return [`<path d="M4 158H296" stroke="${APOIO}"/><path d="${curva(300)}" fill="none" stroke="${APOIO}" stroke-width="1.4" stroke-dasharray="4 4"/><path d="${d}L292 158Z" fill="${SINAL}" fill-opacity=".14"/><path d="${d}" fill="none" stroke="${BRANCO}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${X(p)} 158V${topo}" stroke="${SINAL}" stroke-width="1.8"/><circle cx="${X(p)}" cy="${topo}" r="5" fill="${SINAL}" stroke="${PAINEL}" stroke-width="2"/>`, `N₂ a ${T} K\nvelocidade mais provável: ${Math.round(p)} m/s`];
   }
 
+  // 25 mL de ácido acético 0,100 mol/L com NaOH 0,100 mol/L, a 25 °C. O mouse escolhe o volume de base.
+  const titulacao = (() => {
+    const pH = v => { const T = 25 + v, a = 2.5 / T, na = .1 * v / T; let de = 0, ate = 14; for (let i = 0; i < 40; i++) { const p = (de + ate) / 2, h = 10 ** -p; if (h + na > 1e-14 / h + a * 1.75e-5 / (1.75e-5 + h)) de = p; else ate = p; } return (de + ate) / 2; };
+    const X = v => 10 + v * 5.6, Y = p => 160 - p * 11.2; let d = ''; for (let v = 0; v <= 50; v += .25) d += `${d ? 'L' : 'M'}${X(v).toFixed(1)} ${Y(pH(v)).toFixed(1)}`;
+    return x => { const v = limita((x * 300 - 10) / 280) * 50, p = pH(v), cx = X(v).toFixed(1), cy = Y(p).toFixed(1);
+      return [`<path d="M10 6V160H294" fill="none" stroke="${APOIO}"/><path d="M${X(25)} 160V${Y(pH(25))}" stroke="${APOIO}" stroke-width="1.4" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="${BRANCO}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${cx} 160V${cy}" stroke="${SINAL}" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="5" fill="${SINAL}" stroke="${PAINEL}" stroke-width="2"/>`, `ácido acético + ${num(v)} mL de NaOH\npH ${num(p)}`]; };
+  })();
+
   // Linhas de campo entre +1 µC, parada, e −1 µC, que segue o mouse. Dez unidades do desenho valem 1 cm.
   function cargas(x, y) {
     const [ax, ay] = [95, 85], R = 11; let bx = limita(x * 300, 16, 284), by = limita(y * 170, 16, 154), D = Math.hypot(bx - ax, by - ay);
@@ -77,7 +85,7 @@ const INICIO = (() => {
   }
 
   // Um desenho por quadro: [desenho, posição de repouso]. Quadro sem desenho aqui usa a figura de AREAS.
-  const VIVOS = { 'quimica-fundamental': [cafeina, .5, .5], rmn: [quarteto, .425, .5], 'tabela-periodica': [tabela, .79, .2], 'calculadora-cientifica': [tangente, .8, .5], 'fisico-quimica': [velocidades, .33, .5], fisica: [cargas, .65, .5] };
+  const VIVOS = { 'quimica-fundamental': [cafeina, .5, .5], rmn: [quarteto, .425, .5], 'tabela-periodica': [tabela, .79, .2], 'calculadora-cientifica': [tangente, .8, .5], 'fisico-quimica': [velocidades, .33, .5], 'quimica-analitica': [titulacao, .5, .5], fisica: [cargas, .65, .5] };
   const comToque = [];
   function daVida(cartao, area) {
     if (!VIVOS[area.id]) { const f = novo('div', 'figura'); f.innerHTML = area.figura; cartao.append(f); return; }
