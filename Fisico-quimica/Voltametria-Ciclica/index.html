@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voltametria cíclica · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#eletroquimica" title="Voltar para Eletroquímica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Eletroquímica</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M50 75H280"/><path stroke="#FF9B71" d="M60 78C130 78 135 75 155 35C170 8 185 40 270 48C190 60 180 72 160 112C145 140 130 100 60 82"/></svg></div>
+    <h1>Voltametria cíclica</h1>
+    <p>Que voltamograma este sistema daria?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <form id="dados" class="painel" novalidate>
+      <h2>Dados</h2>
+      <div class="campos">
+        <div>
+          <label for="formal">E°′ (V)</label>
+          <input id="formal" autocomplete="off" value="0" aria-describedby="aviso-formal">
+          <p id="aviso-formal" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="inicial">Potencial inicial (V)</label>
+          <input id="inicial" autocomplete="off" value="0,35" aria-describedby="aviso-inicial">
+          <p id="aviso-inicial" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="inversao">Potencial de inversão (V)</label>
+          <input id="inversao" autocomplete="off" value="−0,35" aria-describedby="aviso-inversao">
+          <p id="aviso-inversao" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="velocidade">Velocidade de varredura, ν (V/s)</label>
+          <input id="velocidade" autocomplete="off" value="0,1" aria-describedby="aviso-velocidade">
+          <p id="aviso-velocidade" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="k0">Constante de velocidade, k⁰ (cm/s)</label>
+          <input id="k0" autocomplete="off" value="1" aria-describedby="aviso-k0">
+          <p id="aviso-k0" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="alfa">Coeficiente de transferência, α</label>
+          <input id="alfa" autocomplete="off" value="0,5" aria-describedby="aviso-alfa">
+          <p id="aviso-alfa" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="difusao">Coeficiente de difusão, D (cm²/s)</label>
+          <input id="difusao" autocomplete="off" value="1 × 10⁻⁵" aria-describedby="aviso-difusao">
+          <p id="aviso-difusao" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="concentracao">Concentração (mmol/L)</label>
+          <input id="concentracao" autocomplete="off" value="1" aria-describedby="aviso-concentracao">
+          <p id="aviso-concentracao" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="area">Área do eletrodo (cm²)</label>
+          <input id="area" autocomplete="off" value="0,0707" aria-describedby="aviso-area">
+          <p id="aviso-area" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="temperatura">Temperatura (°C)</label>
+          <input id="temperatura" autocomplete="off" value="25" aria-describedby="aviso-temperatura">
+          <p id="aviso-temperatura" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="convencao">Convenção</label>
+          <select id="convencao"><option value="iupac">IUPAC: oxidação positiva</option><option value="americana">Americana: redução positiva</option></select>
+        </div>
+      </div>
+      <p class="dica">O sistema é O + e⁻ ⇌ R, com um elétron e só O na solução no início. E°′ é o potencial formal. Os campos aceitam LaTeX, como <span class="codigo">1 \times 10^{-5}</span>, <span class="codigo">10^{-5}</span> ou <span class="codigo">\frac{1}{2}</span>; ao sair do campo, o número aparece como 1 × 10⁻⁵.</p>
+    </form>
+
+    <section class="painel" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Voltamograma</h2>
+      <div role="status">
+        <p id="resultado" class="resultado"></p>
+        <p id="criterio" class="detalhe"></p>
+        <ul id="avisos" class="avisos"></ul>
+      </div>
+      <div id="saida">
+        <div class="quadro"><svg id="voltamograma" role="img" aria-labelledby="titulo-resultado"></svg></div>
+        <p class="dica legenda">A linha cheia é a ida, até o potencial de inversão; a tracejada, a volta. As setas mostram o sentido.</p>
+        <p class="nota">Curva ideal: sem corrente capacitiva nem queda ôhmica. Supõe eletrodo plano, difusão semi-infinita e o mesmo D para O e R.</p>
+        <dl id="numeros"></dl>
+        <p id="nota-razao" class="dica legenda"></p>
+        <form id="leitura" novalidate>
+          <h3>Ler um ponto da curva</h3>
+          <div class="campos">
+        <div>
+          <label for="potencial">Potencial (V)</label>
+          <input id="potencial" autocomplete="off" value="0" aria-describedby="aviso-potencial">
+          <p id="aviso-potencial" class="aviso" role="alert"></p>
+        </div>
+            <div>
+              <label for="sentido">Trecho</label>
+              <select id="sentido"><option value="ida">Ida</option><option value="volta">Volta</option></select>
+            </div>
+          </div>
+          <p id="corrente" class="nota" role="status"></p>
+        </form>
+        <button type="button" id="baixar-svg">Baixar voltamograma (SVG)</button>
+        <button type="button" id="baixar-csv">Baixar curva (CSV)</button>
+      </div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-comparacao">
+      <h2 id="titulo-comparacao">Comparar curvas</h2>
+      <form id="comparacao" novalidate>
+        <div class="campos">
+          <div>
+            <label for="variavel">O que muda</label>
+            <select id="variavel"><option value="velocidade">Velocidade de varredura, ν (V/s)</option><option value="k0">Constante de velocidade, k⁰ (cm/s)</option></select>
+          </div>
+          <div>
+            <label for="valores">Valores, separados por ponto e vírgula (até 5)</label>
+            <input id="valores" autocomplete="off" aria-describedby="aviso-valores">
+            <p id="aviso-valores" class="aviso" role="alert"></p>
+          </div>
+        </div>
+        <p class="dica">Os outros dados são os do quadro acima.</p>
+      </form>
+      <div id="saida-comparacao">
+        <div class="graficos">
+          <figure><h3 id="titulo-curvas">Voltamogramas</h3><div class="quadro"><svg id="curvas" role="img" aria-labelledby="titulo-curvas"></svg></div><button type="button" id="baixar-curvas">Baixar curvas (SVG)</button></figure>
+          <figure id="figura-raiz"><h3 id="titulo-raiz">Corrente de pico contra √ν</h3><div class="quadro"><svg id="raiz" role="img" aria-labelledby="titulo-raiz"></svg></div><p class="dica legenda">A reta é a de Randles-Ševčík, válida para o sistema reversível. Pontos abaixo dela mostram a perda de reversibilidade.</p><button type="button" id="baixar-raiz">Baixar gráfico (SVG)</button></figure>
+        </div>
+        <div class="rolagem" role="region" aria-labelledby="titulo-comparacao" tabindex="0">
+          <table>
+            <thead><tr id="cabecalho"></tr></thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/numeros.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Simulador de voltametria cíclica"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

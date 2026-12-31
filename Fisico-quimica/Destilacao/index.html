@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misturas líquido-vapor e destilação · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#termodinamica-e-equilibrio" title="Voltar para Termodinâmica e equilíbrio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termodinâmica e equilíbrio</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M90 15V135H250"/><path stroke="#F1F0EE" d="M90 135L230 15"/><path stroke="#FF9B71" d="M90 135C100 60 160 25 230 15"/><path stroke="#A3A09B" stroke-width="3" d="M214 28H165V71H118V111H98"/></svg></div>
+    <h1>Misturas líquido-vapor e destilação</h1>
+    <p>A que temperatura a mistura ferve, e de quantos pratos preciso?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <form id="dados" class="painel largo" novalidate>
+      <h2>Dados</h2>
+      <div class="campos">
+        <div><label for="liquido-1">Líquido 1</label><select id="liquido-1"></select></div>
+        <div><label for="liquido-2">Líquido 2</label><select id="liquido-2"></select></div>
+        <div>
+          <label for="modelo">Dados do par</label>
+          <select id="modelo"><option value="lista">Da lista</option><option value="azeotropo">Informar um azeótropo</option><option value="nrtl">Informar parâmetros NRTL</option><option value="ideal">Modelo ideal (Raoult)</option></select>
+        </div>
+        <div>
+          <label for="pressao">Pressão (kPa)</label>
+          <input id="pressao" inputmode="decimal" autocomplete="off" value="101,325" aria-describedby="aviso-pressao">
+          <p id="aviso-pressao" class="aviso" role="alert"></p>
+        </div>
+      </div>
+      <button type="button" id="inverter">Inverter líquidos 1 e 2</button>
+      <p class="dica">Digite o começo do nome para achar um líquido na lista. x é a fração molar do líquido 1 no líquido, e y, no vapor. 1 atm = 101,325 kPa.</p>
+      <fieldset id="meu-1" class="meu" hidden>
+        <legend>Dados do líquido 1</legend>
+        <div class="campos">
+          <div><label for="nome-1">Nome</label><input id="nome-1" autocomplete="off" maxlength="24" placeholder="Líquido 1"></div>
+          <div>
+            <label for="massaMolar-1">Massa molar (g/mol)</label>
+            <input id="massaMolar-1" autocomplete="off" aria-describedby="aviso-massaMolar-1">
+            <p id="aviso-massaMolar-1" class="aviso" role="alert"></p>
+          </div>
+          <div><label for="forma-1">Pressão de vapor por</label><select id="forma-1"><option value="antoine">Constantes de Antoine</option><option value="entalpia">Ebulição e entalpia de vaporização</option></select></div>
+          <div data-forma-1="antoine">
+            <label for="A-1">A</label>
+            <input id="A-1" autocomplete="off" aria-describedby="aviso-A-1">
+            <p id="aviso-A-1" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-1="antoine">
+            <label for="B-1">B</label>
+            <input id="B-1" autocomplete="off" aria-describedby="aviso-B-1">
+            <p id="aviso-B-1" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-1="antoine">
+            <label for="C-1">C</label>
+            <input id="C-1" autocomplete="off" aria-describedby="aviso-C-1">
+            <p id="aviso-C-1" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-1="antoine"><label for="logaritmo-1">Logaritmo</label><select id="logaritmo-1"><option value="log">log₁₀</option><option value="ln">ln</option></select></div>
+          <div data-forma-1="antoine"><label for="unidade-p-1">Pressão em</label><select id="unidade-p-1"><option value="bar">bar</option><option value="mmHg">mmHg</option><option value="kPa">kPa</option><option value="atm">atm</option></select></div>
+          <div data-forma-1="antoine"><label for="unidade-t-1">Temperatura em</label><select id="unidade-t-1"><option value="K">K</option><option value="C">°C</option></select></div>
+          <div data-forma-1="antoine">
+            <label for="minima-1">Vale de (temperatura mínima)</label>
+            <input id="minima-1" autocomplete="off" aria-describedby="aviso-minima-1">
+            <p id="aviso-minima-1" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-1="antoine">
+            <label for="maxima-1">Até (temperatura máxima)</label>
+            <input id="maxima-1" autocomplete="off" aria-describedby="aviso-maxima-1">
+            <p id="aviso-maxima-1" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-1="entalpia" hidden>
+            <label for="fervura-1">Ebulição a 1 atm (°C)</label>
+            <input id="fervura-1" autocomplete="off" aria-describedby="aviso-fervura-1">
+            <p id="aviso-fervura-1" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-1="entalpia" hidden>
+            <label for="entalpia-1">Entalpia de vaporização (kJ/mol)</label>
+            <input id="entalpia-1" autocomplete="off" aria-describedby="aviso-entalpia-1">
+            <p id="aviso-entalpia-1" class="aviso" role="alert"></p>
+          </div>
+        </div>
+        <p class="dica" data-forma-1="antoine">A equação é log P = A − B/(T + C). O NIST WebBook dá as constantes em log₁₀, bar e K, com a faixa de temperatura ao lado.</p>
+        <p class="dica" data-forma-1="entalpia" hidden>Use a entalpia medida na temperatura de ebulição. É uma aproximação, e vale até 40 °C acima ou abaixo da ebulição.</p>
+        <p id="resumo-1" class="nota" role="status"></p>
+      </fieldset>
+      <fieldset id="meu-2" class="meu" hidden>
+        <legend>Dados do líquido 2</legend>
+        <div class="campos">
+          <div><label for="nome-2">Nome</label><input id="nome-2" autocomplete="off" maxlength="24" placeholder="Líquido 2"></div>
+          <div>
+            <label for="massaMolar-2">Massa molar (g/mol)</label>
+            <input id="massaMolar-2" autocomplete="off" aria-describedby="aviso-massaMolar-2">
+            <p id="aviso-massaMolar-2" class="aviso" role="alert"></p>
+          </div>
+          <div><label for="forma-2">Pressão de vapor por</label><select id="forma-2"><option value="antoine">Constantes de Antoine</option><option value="entalpia">Ebulição e entalpia de vaporização</option></select></div>
+          <div data-forma-2="antoine">
+            <label for="A-2">A</label>
+            <input id="A-2" autocomplete="off" aria-describedby="aviso-A-2">
+            <p id="aviso-A-2" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-2="antoine">
+            <label for="B-2">B</label>
+            <input id="B-2" autocomplete="off" aria-describedby="aviso-B-2">
+            <p id="aviso-B-2" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-2="antoine">
+            <label for="C-2">C</label>
+            <input id="C-2" autocomplete="off" aria-describedby="aviso-C-2">
+            <p id="aviso-C-2" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-2="antoine"><label for="logaritmo-2">Logaritmo</label><select id="logaritmo-2"><option value="log">log₁₀</option><option value="ln">ln</option></select></div>
+          <div data-forma-2="antoine"><label for="unidade-p-2">Pressão em</label><select id="unidade-p-2"><option value="bar">bar</option><option value="mmHg">mmHg</option><option value="kPa">kPa</option><option value="atm">atm</option></select></div>
+          <div data-forma-2="antoine"><label for="unidade-t-2">Temperatura em</label><select id="unidade-t-2"><option value="K">K</option><option value="C">°C</option></select></div>
+          <div data-forma-2="antoine">
+            <label for="minima-2">Vale de (temperatura mínima)</label>
+            <input id="minima-2" autocomplete="off" aria-describedby="aviso-minima-2">
+            <p id="aviso-minima-2" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-2="antoine">
+            <label for="maxima-2">Até (temperatura máxima)</label>
+            <input id="maxima-2" autocomplete="off" aria-describedby="aviso-maxima-2">
+            <p id="aviso-maxima-2" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-2="entalpia" hidden>
+            <label for="fervura-2">Ebulição a 1 atm (°C)</label>
+            <input id="fervura-2" autocomplete="off" aria-describedby="aviso-fervura-2">
+            <p id="aviso-fervura-2" class="aviso" role="alert"></p>
+          </div>
+          <div data-forma-2="entalpia" hidden>
+            <label for="entalpia-2">Entalpia de vaporização (kJ/mol)</label>
+            <input id="entalpia-2" autocomplete="off" aria-describedby="aviso-entalpia-2">
+            <p id="aviso-entalpia-2" class="aviso" role="alert"></p>
+          </div>
+        </div>
+        <p class="dica" data-forma-2="antoine">A equação é log P = A − B/(T + C). O NIST WebBook dá as constantes em log₁₀, bar e K, com a faixa de temperatura ao lado.</p>
+        <p class="dica" data-forma-2="entalpia" hidden>Use a entalpia medida na temperatura de ebulição. É uma aproximação, e vale até 40 °C acima ou abaixo da ebulição.</p>
+        <p id="resumo-2" class="nota" role="status"></p>
+      </fieldset>
+      <p id="falta-par" class="nota moldura" hidden>Este par não está na lista. Se você tem o azeótropo medido ou os parâmetros NRTL, informe abaixo. Sem eles, escolha o modelo ideal em “Dados do par”: ele aproxima bem líquidos parecidos, como benzeno e tolueno, mas não enxerga azeótropo.</p>
+      <fieldset id="meu-azeotropo" class="meu" hidden>
+        <legend>Azeótropo medido</legend>
+        <div class="campos">
+          <div>
+            <label for="az-t">Temperatura (°C)</label>
+            <input id="az-t" autocomplete="off" aria-describedby="aviso-az-t">
+            <p id="aviso-az-t" class="aviso" role="alert"></p>
+          </div>
+          <div>
+            <label for="az-composicao">Quanto há do líquido 1 (%)</label>
+            <input id="az-composicao" autocomplete="off" aria-describedby="aviso-az-composicao">
+            <p id="aviso-az-composicao" class="aviso" role="alert"></p>
+          </div>
+          <div><label for="az-unidade">Porcentagem em</label><select id="az-unidade"><option value="massa">massa</option><option value="mol">mol</option></select></div>
+          <div>
+            <label for="az-pressao">Pressão da medida (kPa)</label>
+            <input id="az-pressao" autocomplete="off" value="101,325" aria-describedby="aviso-az-pressao">
+            <p id="aviso-az-pressao" class="aviso" role="alert"></p>
+          </div>
+        </div>
+        <p class="dica">Tabelas de azeótropos, como a do CRC Handbook, trazem estes valores, quase sempre a 1 atm e em massa.</p>
+        <p id="aviso-azeotropo" class="aviso ruim" role="alert"></p>
+      </fieldset>
+      <fieldset id="meu-nrtl" class="meu" hidden>
+        <legend>Parâmetros NRTL</legend>
+        <div class="campos">
+          <div>
+            <label for="b12">g₁₂ − g₂₂, ou b₁₂</label>
+            <input id="b12" autocomplete="off" aria-describedby="aviso-b12">
+            <p id="aviso-b12" class="aviso" role="alert"></p>
+          </div>
+          <div>
+            <label for="b21">g₂₁ − g₁₁, ou b₂₁</label>
+            <input id="b21" autocomplete="off" aria-describedby="aviso-b21">
+            <p id="aviso-b21" class="aviso" role="alert"></p>
+          </div>
+          <div><label for="b-unidade">Unidade dos dois</label><select id="b-unidade"><option value="K">K</option><option value="J/mol">J/mol</option><option value="cal/mol">cal/mol</option></select></div>
+          <div>
+            <label for="alfa">α</label>
+            <input id="alfa" autocomplete="off" value="0,3" aria-describedby="aviso-alfa">
+            <p id="aviso-alfa" class="aviso" role="alert"></p>
+          </div>
+        </div>
+        <p class="dica">τ₁₂ = (g₁₂ − g₂₂)/RT = b₁₂/T. A ordem importa: 1 e 2 são os líquidos escolhidos acima. A coleção DECHEMA e artigos de equilíbrio líquido-vapor trazem estes valores.</p>
+      </fieldset>
+      <p id="erro-dados" class="erro" role="alert"></p>
+      <p id="aviso-modelo" class="nota" hidden></p>
+      <p id="aviso-local" class="dica" hidden>O que você digita fica só nesta página e some quando ela é fechada.</p>
+    </form>
+
+    <section class="painel largo" aria-labelledby="titulo-equilibrio">
+      <h2 id="titulo-equilibrio">Equilíbrio líquido-vapor</h2>
+      <div role="status">
+        <p id="azeotropo" class="resultado"></p>
+        <p id="azeotropo-detalhe" class="detalhe"></p>
+        <p id="aviso-fases" class="nota moldura" hidden></p>
+      </div>
+      <div id="equilibrio">
+        <form id="ponto" novalidate>
+          <h3>Um ponto</h3>
+          <div class="campos">
+            <div>
+              <label for="modo">Escolher por</label>
+              <select id="modo"><option value="x">Composição do líquido</option><option value="t">Temperatura e composição global</option></select>
+            </div>
+        <div>
+          <label for="x">x no líquido</label>
+          <input id="x" inputmode="decimal" autocomplete="off" value="0,5" aria-describedby="aviso-x">
+          <p id="aviso-x" class="aviso" role="alert"></p>
+        </div>
+        <div data-modo="t" hidden>
+          <label for="z">z, composição global</label>
+          <input id="z" inputmode="decimal" autocomplete="off" value="0,3" aria-describedby="aviso-z">
+          <p id="aviso-z" class="aviso" role="alert"></p>
+        </div>
+        <div data-modo="t" hidden>
+          <label for="t">Temperatura (°C)</label>
+          <input id="t" inputmode="decimal" autocomplete="off" value="83" aria-describedby="aviso-t">
+          <p id="aviso-t" class="aviso" role="alert"></p>
+        </div>
+          </div>
+          <p id="resposta-ponto" class="nota" role="status"></p>
+          <p class="dica">Também dá para clicar nos diagramas.</p>
+        </form>
+        <div class="graficos">
+          <figure><h3 id="titulo-txy">Temperatura e composição</h3><div class="quadro"><svg id="txy" role="img" aria-labelledby="titulo-txy"></svg></div><button type="button" id="baixar-txy">Baixar T-x-y (SVG)</button></figure>
+          <figure><h3 id="titulo-yx">Vapor contra líquido</h3><div class="quadro"><svg id="yx" role="img" aria-labelledby="titulo-yx"></svg></div><button type="button" id="baixar-yx">Baixar y-x (SVG)</button> <button type="button" id="baixar-csv">Baixar curva (CSV)</button></figure>
+        </div>
+      </div>
+      <p class="dica">No primeiro diagrama, a linha cheia é a de bolha (líquido) e a tracejada, a de orvalho (vapor). O círculo vazio marca o azeótropo.</p>
+      <p class="dica">Vapor tratado como gás ideal e uma só fase líquida. Azeótropos tabelados: compilações Lange e CRC, pela página “Azeotrope tables” da Wikipédia.</p>
+    </section>
+
+    <form id="dados-coluna" class="painel" novalidate>
+      <h2>Coluna de destilação (McCabe-Thiele)</h2>
+      <div class="campos">
+        <div>
+          <label for="zF">Alimentação, zF</label>
+          <input id="zF" inputmode="decimal" autocomplete="off" value="0,2" aria-describedby="aviso-zF">
+          <p id="aviso-zF" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="xD">Destilado, xD</label>
+          <input id="xD" inputmode="decimal" autocomplete="off" value="0,8" aria-describedby="aviso-xD">
+          <p id="aviso-xD" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="xB">Fundo, xB</label>
+          <input id="xB" inputmode="decimal" autocomplete="off" value="0,02" aria-describedby="aviso-xB">
+          <p id="aviso-xB" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="q">Condição térmica, q</label>
+          <input id="q" inputmode="decimal" autocomplete="off" value="1" aria-describedby="aviso-q">
+          <p id="aviso-q" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="tipo-refluxo">Refluxo dado como</label>
+          <select id="tipo-refluxo"><option value="multiplo">Múltiplo do mínimo</option><option value="R">Razão de refluxo, R</option></select>
+        </div>
+        <div>
+          <label for="refluxo">Valor do refluxo</label>
+          <input id="refluxo" inputmode="decimal" autocomplete="off" value="1,5" aria-describedby="aviso-refluxo">
+          <p id="aviso-refluxo" class="aviso" role="alert"></p>
+        </div>
+      </div>
+      <p class="dica">Composições em fração molar do líquido 1, que sai no destilado. q = 1 é líquido saturado; q = 0, vapor saturado. R é quanto líquido volta à coluna por mol de destilado.</p>
+      <p class="nota">O refervedor conta como um estágio; o condensador é total. Os estágios são teóricos: pratos reais são menos eficientes, e a coluna precisa de mais deles. A conta supõe vazões molares constantes.</p>
+    </form>
+    <section class="painel" aria-labelledby="titulo-coluna">
+      <h2 id="titulo-coluna">Estágios</h2>
+      <div role="status">
+        <p id="estagios" class="resultado"></p>
+        <p id="erro-coluna" class="erro"></p>
+      </div>
+      <div id="coluna">
+        <dl id="numeros-coluna"></dl>
+        <div class="quadro"><svg id="mccabe" role="img" aria-labelledby="descricao-mccabe"></svg></div>
+        <p id="descricao-mccabe" class="dica legenda">Degraus entre a curva de equilíbrio e as retas de operação. A reta tracejada curta é a da alimentação (reta q).</p>
+        <button type="button" id="baixar-mccabe">Baixar diagrama (SVG)</button>
+        <details><summary>Composição em cada estágio</summary>
+          <table><thead><tr><th scope="col">Estágio</th><th scope="col">x, líquido que desce</th><th scope="col">y, vapor que sobe</th></tr></thead><tbody id="lista-estagios"></tbody></table>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script src="js/numeros.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Misturas líquido-vapor e destilação"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

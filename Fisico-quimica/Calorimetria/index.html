@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorimetria · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termoquimica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termoquímica</a>
+<a class="casa" href="../../Hub/index.html"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4">
+<path stroke="#A3A09B" d="M20 10V136H304"/>
+<path stroke="#F1F0EE" d="M36 123L75 97H118L181 51H248L287 15"/>
+<path stroke="#FF9B71" d="M75 97H118M181 51H248" stroke-width="7"/></svg></div>
+<h1>Calorimetria e curva de aquecimento</h1>
+<p>Calcule a temperatura de equilíbrio e acompanhe as trocas de calor.</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<div class="modos" role="group" aria-label="Cálculo"><button id="modoMistura" aria-pressed="true">Misturas</button><button id="modoCurva" aria-pressed="false">Aquecimento e resfriamento</button></div>
+<form novalidate autocomplete="off">
+<p class="nota">Aceita vírgula, ponto, 2 × 10^3 e LaTeX, como 4{,}18 \times 10^{3}.</p>
+<div id="mistura">
+<h2>Mistura de amostras</h2>
+<p class="nota">O exemplo inicial mistura água fria e água quente. Troque a substância na lista ou digite os seus valores.</p>
+<div id="amostras"></div>
+<div class="acoes"><button type="button" id="mais">+ Adicionar amostra</button><button type="button" id="menos">Remover última</button></div>
+<label class="opcao"><input type="checkbox" id="usar"> Incluir calorímetro</label>
+<div id="calorimetro" hidden></div>
+</div>
+<div id="inicialmente" hidden><h2>Curva de temperatura</h2>
+<label>Substância<select id="substancia"></select></label>
+<p id="fonteCurva" class="nota"></p></div>
+<button type="submit">Calcular</button>
+<p id="erro" role="alert"></p>
+</form>
+<section><h2 id="titulo">Equilíbrio térmico</h2>
+<div id="resultado" role="status"></div>
+<p id="limites"></p>
+<figure id="figura" hidden>
+<h3 id="sentido"></h3>
+<svg id="grafico" viewBox="0 0 444 288" role="img" aria-labelledby="sentido legenda"></svg>
+<figcaption id="legenda">○ Início · ● Final · Trechos tracejados indicam mudança de fase. Valores detalhados abaixo.</figcaption>
+</figure>
+</section>
+<section id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/substancias.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="../../Hub/js/cenas-termoquimica.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Calorimetria e curva de aquecimento"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>

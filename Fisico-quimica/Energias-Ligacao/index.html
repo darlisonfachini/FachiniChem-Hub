@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ΔH por energias de ligação · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termoquimica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termoquímica</a>
+<a class="casa" href="../../Hub/index.html"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4">
+<g stroke="#A3A09B"><path d="M64 43H115M207 43H259" stroke-dasharray="7 6"/><path d="M149 43h22m-11-11v22"/></g>
+<g stroke="#F1F0EE"><circle cx="51" cy="43" r="13"/><circle cx="128" cy="43" r="13"/><circle cx="187" cy="43" r="20"/><circle cx="279" cy="43" r="20"/>
+<circle cx="51" cy="111" r="13"/><circle cx="128" cy="111" r="20"/><circle cx="191" cy="111" r="13"/><circle cx="279" cy="111" r="20"/></g>
+<path stroke="#FF9B71" d="M64 111H108M204 111H259"/></svg></div>
+<h1>ΔH por energias de ligação</h1><p>Compare a energia necessária para quebrar ligações com a liberada ao formá-las.</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<form novalidate autocomplete="off">
+<div class="modos"><button type="button" id="auto" aria-pressed="true">Exemplos automáticos</button><button type="button" id="manual" aria-pressed="false">Dados próprios</button></div>
+<div id="escolha">
+<label>Reação em fase gasosa<select id="reacao"></select></label>
+<p id="equacao"></p></div>
+<p id="ajuda" hidden>Confira a estrutura, o balanceamento e o número de ligações. Use frações como 1/2 e LaTeX, como \frac{1}{2}, 4{,}13 \times 10^{2} ou C \equiv N. As médias de uma molécula são aproximações quando aplicadas a outra.</p>
+<button type="button" id="inverter">⇄ Inverter reação</button>
+<div class="lados">
+<section><h2>Quebradas</h2><div id="lado0"></div><button type="button" id="mais0" hidden>+ Adicionar ligação</button></section>
+<section><h2>Formadas</h2><div id="lado1"></div><button type="button" id="mais1" hidden>+ Adicionar ligação</button></section>
+</div>
+<button type="submit">Calcular</button>
+<p id="erro" role="alert"></p>
+</form>
+<section><h2>Entalpia da reação</h2><div id="resultado" role="status"></div>
+<p>Estimativa para gases a 298,15 K e 1 bar, por mol de reação como escrita. Cada ligação dupla ou tripla conta como uma unidade. O cálculo não descreve o mecanismo nem a energia de ativação.</p></section>
+<section id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/mais-dados.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="../../Hub/js/cenas-termoquimica.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="ΔH por energias de ligação"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>

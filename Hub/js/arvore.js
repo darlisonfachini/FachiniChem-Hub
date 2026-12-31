@@ -86,8 +86,8 @@ const ARVORE = (() => {
     // O quadro da página inicial vira o quadro do meio, e volta a ser ele na saída.
     const ida = quieto ? 1 : chega(T / .62), vem = suave((S - .15) / .85), o = a.origem(), m = {}; for (const l of LADOS) m[l] = mistura(o ? mistura(o[l], a.meio[l], ida) : a.meio[l], o ? o[l] : a.meio[l], vem);
     if (o && S > 0) m.y += palco.scrollTop * vem;
-    poe(a.centro, m); a.centro.style.opacity = resto; a.capa.style.opacity = quieto ? 0 : Math.max(1 - suave((T - .06) / .26), suave((S - .55) / .45)); a.rotulo.style.opacity = (quieto ? 1 : suave((T - .3) / .26)) * (1 - suave(S / .4));
-    const cobre = (quieto ? 1 : suave(T / .32)) * (1 - suave((S - .35) / .65)); casa.style.opacity = 1 - cobre; palco.style.backgroundColor = `rgb(10 10 9 / ${cobre})`; voltar.style.opacity = fundo.style.opacity = cobre * resto; cortina.style.opacity = suave((fora - .45) / .55);
+    poe(a.centro, m); a.centro.style.opacity = resto; a.capa.style.opacity = quieto ? 0 : Math.max(a.dentro ? 0 : 1 - suave((T - .06) / .26), suave((S - .55) / .45)); a.rotulo.style.opacity = (quieto ? 1 : suave((T - .3) / .26)) * (1 - suave(S / .4));
+    const cobre = (quieto || a.dentro ? 1 : suave(T / .32)) * (1 - suave((S - .35) / .65)); casa.style.opacity = 1 - cobre; palco.style.backgroundColor = `rgb(10 10 9 / ${cobre})`; voltar.style.opacity = fundo.style.opacity = cobre * resto; cortina.style.opacity = suave((fora - .45) / .55);
 
     const mx = m.x + m.w / 2, my = m.y + m.h / 2, R = a.blocos.map((b, i) => { const q = nasce(i), e = mistura(.3, 1, q), cx = mistura(mx, b.c.x + b.c.w / 2, q), cy = mistura(my, b.c.y + b.c.h / 2, q); return { x: cx - b.c.w * e / 2, y: cy - b.c.h * e / 2, w: b.c.w * e, h: b.c.h * e, e }; });
     // As linhas saem do meio e passam por trás de tudo.
@@ -126,20 +126,21 @@ const ARVORE = (() => {
 
   // ---- Entrar em uma ferramenta: a janela toma a tela
   function entra(e, i) {
+    if (a.blocos[i].f.arvore) { if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) a.clicou = i; return; } // js/pagina.js abre a outra árvore
     if (parado.matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (a.entra !== null || a.saida !== null) return;
     a.entra = i; a.quando = performance.now(); const vai = a.blocos[i].e.href; setTimeout(() => { location.href = vai; }, 460);
   }
   // Ao voltar pela memória do navegador, a janela estaria ainda tomando a tela.
-  addEventListener('pageshow', e => { if (e.persisted && a) { a.entra = a.sobre = a.foco = null; a.blocos.forEach(b => { b.c = null; b.v = 0; }); muda(); } });
+  addEventListener('pageshow', e => { if (e.persisted && a) { a.entra = a.sobre = a.foco = a.clicou = null; a.blocos.forEach(b => { b.c = null; b.v = 0; }); muda(); } });
   addEventListener('resize', muda); addEventListener('movimento', muda); palco.addEventListener('scroll', muda, { passive: true }); document.fonts.ready.then(muda);
 
   // Sem cena, ou se a cena falhar, a janela mostra a figura parada e as outras seguem.
   const poeFigura = b => { const d = novo('div', 'figura'); d.innerHTML = b.f.figura; b.e.prepend(d); b.cena = false; };
 
-  // origem: função que diz onde está o quadro na tela, ou null para já nascer aberta.
-  function abre({ area, ferramentas, capa, origem, movimento }) {
+  // origem: função que diz onde está o quadro na tela, ou null para já nascer aberta. dentro: veio de outra árvore, sem passar pela página inicial.
+  function abre({ area, ferramentas, capa, origem, movimento, dentro = false }) {
     const centro = novo('div', 'centro'), rotulo = novo('div', 'rotulo'), titulo = novo('h2', '', area.nome); titulo.id = 'titulo-arvore'; capa.setAttribute('aria-hidden', 'true'); rotulo.append(titulo, novo('p', '', area.frase)); centro.append(capa, rotulo);
-    a = { centro, capa, rotulo, origem: movimento ? origem : () => null, T: movimento ? 0 : 99, t: 4, antes: performance.now(), relogio: performance.now(), saida: null, entra: null, sobre: null, foco: null, acesa: null, meio: null, mudou: true };
+    a = { dentro, clicou: null, centro, capa, rotulo, origem: movimento ? origem : () => null, T: movimento ? 0 : 99, t: 4, antes: performance.now(), relogio: performance.now(), saida: null, entra: null, sobre: null, foco: null, acesa: null, meio: null, mudou: true };
     a.blocos = ferramentas.map((f, i) => {
       const e = novo(f.endereco ? 'a' : 'div', 'bloco' + (f.endereco ? '' : ' em-breve') + (f.destaque ? ' destaque' : '')), texto = novo('div', 'texto'), cena = CENAS.tem(f.nome), b = { f, e, texto, cena, v: 0, t: 4 + i * .6, larg: 90, dedo: { x: 0, y: 0 }, manda: false };
       texto.append(novo('h3', '', f.nome), novo('p', '', f.resumo)); e.append(texto); if (!cena) poeFigura(b); if (!f.endereco) e.append(novo('span', 'selo', 'Em breve'));
@@ -151,10 +152,20 @@ const ARVORE = (() => {
     });
     palco.hidden = false; palco.scrollTop = 0; GRAFENO.liga(); campo.append(centro, ...a.blocos.map(b => b.e)); palco.dataset.estado = 'abrindo'; passo(performance.now()); muda();
   }
+  // De uma árvore para outra: a antiga some em cima, e a nova nasce da janela clicada (ou do meio, na volta).
+  function troca(opcoes) {
+    const c = a.clicou === null ? a.meio : a.blocos[a.clicou].c, de = { x: c.x, y: c.y - palco.scrollTop, w: c.w, h: c.h }, movimento = !parado.matches;
+    if (movimento) {
+      const foto = campo.cloneNode(true), copia = foto.querySelector('.tela'); copia.width = tela.width; copia.height = tela.height; copia.getContext('2d').drawImage(tela, 0, 0);
+      foto.inert = true; foto.style.cssText = `position:fixed;left:0;right:0;top:${-palco.scrollTop}px;height:${campo.style.height};z-index:3;pointer-events:none`; palco.append(foto);
+      foto.animate({ opacity: [1, 0] }, { duration: 320, easing: 'ease-out' }).onfinish = () => foto.remove();
+    }
+    cancelAnimationFrame(quadro); quadro = 0; campo.querySelectorAll('.centro, .bloco').forEach(e => e.remove()); abre({ ...opcoes, origem: () => de, movimento, dentro: true });
+  }
   let aoFim = null;
   function termina() {
     cancelAnimationFrame(quadro); quadro = 0; campo.querySelectorAll('.centro, .bloco').forEach(e => e.remove()); palco.hidden = true; palco.style.backgroundColor = casa.style.opacity = cortina.style.opacity = ''; delete palco.dataset.estado; a = null; GRAFENO.liga(); const f = aoFim; aoFim = null; f?.();
   }
   function fecha({ origem, movimento, fim }) { aoFim = fim; if (!movimento || parado.matches) return termina(); a.origem = origem; a.saida = 0; palco.dataset.estado = 'fechando'; pede(); }
-  return { abre, fecha, termina, get fechando() { return !!a && a.saida !== null; } };
+  return { abre, troca, fecha, termina, get fechando() { return !!a && a.saida !== null; } };
 })();

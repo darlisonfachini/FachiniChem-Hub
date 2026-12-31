@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combustão e combustíveis · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termoquimica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termoquímica</a>
+<a class="casa" href="../../Hub/index.html"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4">
+<g stroke="#A3A09B"><circle cx="36" cy="75" r="18"/><path d="M65 75h22m-11-11v22M118 69h26m-26 12h26"/></g>
+<g stroke="#F1F0EE"><circle cx="107" cy="75" r="12"/><circle cx="155" cy="75" r="12"/><circle cx="224" cy="75" r="12"/><circle cx="260" cy="75" r="18"/><circle cx="296" cy="75" r="12"/><path d="M236 70h7m-7 10h7m34-10h7m-7 10h7"/></g>
+<path stroke="#FF9B71" d="M175 75h28m-11-11 11 11-11 11"/></svg></div>
+<h1>Combustão e combustíveis</h1><p>Quanto calor a amostra libera e quanto CO₂ ela produz?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<form novalidate autocomplete="off">
+<h2>Amostra</h2>
+<label>Combustível puro e seco<select id="combustivel"></select></label>
+<div id="proprio" hidden>
+<div class="entrada">
+<label>Fórmula<input id="formula" placeholder="C3H8 ou C_3H_8" aria-describedby="erro"></label>
+<label>Fase<select id="fase"><option value="g">gás</option><option value="l">líquido</option><option value="s">sólido</option></select></label>
+</div>
+<div class="entrada">
+<label>ΔfH° (kJ/mol)<input id="entalpia" placeholder="com o sinal" aria-describedby="erro"></label>
+<label>Nome, se quiser<input id="nome" maxlength="40"></label>
+</div>
+<p class="nota">Use C, H, O e N. ΔfH° a 25 °C, na mesma fase. A massa molar sai da fórmula. Aceita LaTeX.</p>
+</div>
+<p id="fonte" class="nota"></p>
+<div class="entrada">
+<label>Massa<input id="massa" value="1,00" aria-describedby="erro" inputmode="decimal"></label>
+<label>Unidade<select id="unidade"><option>kg</option><option>g</option></select></label>
+</div>
+<button type="submit">Calcular</button>
+<p id="erro" role="alert"></p>
+<p>Combustão completa com O₂ suficiente. Reagentes e produtos a 25 °C e 1 bar. Não inclui umidade, misturas comerciais ou perdas do equipamento.</p>
+</form>
+<section><h2>Energia liberada e emissões</h2>
+<div id="resultado" role="status">Calcule para ver os resultados da amostra.</div>
+<p><b>PCS</b> · O poder calorífico superior inclui o calor recuperado ao condensar a água.</p>
+<p><b>PCI</b> · O poder calorífico inferior considera a água como vapor.</p>
+</section>
+<section id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+<section id="comparacao" hidden><h2>CO₂ direto por energia liberada</h2>
+<p>Gramas de CO₂ por MJ de PCI. A comparação considera apenas a combustão, sem emissões de produção e transporte.</p>
+<div id="grafico"></div></section>
+</main>
+<script src="js/numeros.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/mais-dados.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="../../Hub/js/cenas-termoquimica.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Combustão e combustíveis"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>

@@ -1,6 +1,6 @@
 # FachiniChem Hub
 
-Ferramentas de química fundamental, RMN e cálculo que rodam no navegador. Para usar, abra `Hub/index.html` com dois cliques. Mantenha as pastas como estão, porque as páginas se acham pelo caminho.
+Ferramentas de química fundamental, físico-química, RMN e cálculo que rodam no navegador. Para usar, abra `Hub/index.html` com dois cliques. Mantenha as pastas como estão, porque as páginas se acham pelo caminho.
 
 | Pasta | Ferramenta |
 |---|---|
@@ -9,6 +9,16 @@ Ferramentas de química fundamental, RMN e cálculo que rodam no navegador. Para
 | [Perfil-Molecular](Quimica%20fundamental/Perfil-Molecular) | Perfil Molecular |
 | [Solucoes](Quimica%20fundamental/Solucoes) | Soluções, pH e tampão |
 | [Reacoes-Quimicas](Quimica%20fundamental/Reacoes-Quimicas) | Reações Químicas |
+| **Fisico-quimica** | |
+| [Termoquimica-Reacoes](Fisico-quimica/Termoquimica-Reacoes) | Termoquímica de reações |
+| [Lei-Hess](Fisico-quimica/Lei-Hess) | Lei de Hess |
+| [Calorimetria](Fisico-quimica/Calorimetria) | Calorimetria e curva de aquecimento |
+| [Combustao](Fisico-quimica/Combustao) | Combustão e combustíveis |
+| [Ciclo-Born-Haber](Fisico-quimica/Ciclo-Born-Haber) | Ciclo de Born-Haber |
+| [Energias-Ligacao](Fisico-quimica/Energias-Ligacao) | ΔH por energias de ligação |
+| [Diagrama-Pourbaix](Fisico-quimica/Diagrama-Pourbaix) | Diagrama de Pourbaix |
+| [Voltametria-Ciclica](Fisico-quimica/Voltametria-Ciclica) | Simulador de voltametria cíclica |
+| [Destilacao](Fisico-quimica/Destilacao) | Misturas líquido-vapor e destilação |
 | **RMN** | |
 | [Calculadora-3J](RMN/Calculadora-3J) | Calculadora de ³J |
 | [Processador-Espectral](RMN/Processador-Espectral) | Processador Espectral |

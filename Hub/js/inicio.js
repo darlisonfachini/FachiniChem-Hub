@@ -6,7 +6,7 @@ const INICIO = (() => {
   const parado = { get matches() { return MOVIMENTO.reduzido; } }, limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const BRANCO = '#f1f0ee', APOIO = '#8f8a84', SINAL = '#ff9b71', PAINEL = '#1d1c1b';
 
-  /* ---------- Os quatro desenhos. x e y vão de 0 a 1 e dizem onde está o ponteiro. Todos têm 300 por 170. ---------- */
+  /* ---------- Os desenhos. x e y vão de 0 a 1 e dizem onde está o ponteiro. Todos têm 300 por 170. ---------- */
   function cafeina(x, y) {
     const a = (x - .5) * 3 - .3, b = (y - .5) * 1.8 - .5, [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
     const P = CAFEINA.atomos.map(([s, X, Y, Z]) => { const x1 = X * ca + Z * sa, z1 = -X * sa + Z * ca, y1 = Y * cb - z1 * sb, z2 = Y * sb + z1 * cb, k = 23 * (1 + z2 * .045); return { s, x: 150 + x1 * k, y: 88 - y1 * k, z: z2 }; });
@@ -49,8 +49,35 @@ const INICIO = (() => {
     return [`<path d="M4 84H296M150 4V166" stroke="${APOIO}"/><path d="${d}" fill="none" stroke="${BRANCO}" stroke-width="2.2"/><path d="M${X(u - k)} ${Y(f(u) - m * k)}L${X(u + k)} ${Y(f(u) + m * k)}" stroke="${SINAL}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${X(u)}" cy="${Y(f(u))}" r="5" fill="${SINAL}" stroke="${PAINEL}" stroke-width="2"/>`, `f(x) = x³/3 − 2x\nf′(${num(u)}) = ${num(m)}`];
   }
 
+  // Velocidades das moléculas de N₂ (Maxwell-Boltzmann). O mouse muda a temperatura; a curva apagada é a de 300 K.
+  function velocidades(x) {
+    const T = Math.round((150 + x * 1350) / 10) * 10, pico = t => Math.sqrt(2 * 8.314462618 * t / .0280134), X = v => 8 + v * .142; // pico: a velocidade mais provável, em m/s
+    const curva = t => { const p = pico(t); let d = ''; for (let v = 0; v <= 2000; v += 20) { const u = v / p; d += `${v ? 'L' : 'M'}${X(v).toFixed(1)} ${(158 - 142 * (pico(150) / p) * u * u * Math.exp(1 - u * u)).toFixed(1)}`; } return d; };
+    const p = pico(T), topo = 158 - 142 * pico(150) / p, d = curva(T);
+    return [`<path d="M4 158H296" stroke="${APOIO}"/><path d="${curva(300)}" fill="none" stroke="${APOIO}" stroke-width="1.4" stroke-dasharray="4 4"/><path d="${d}L292 158Z" fill="${SINAL}" fill-opacity=".14"/><path d="${d}" fill="none" stroke="${BRANCO}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${X(p)} 158V${topo}" stroke="${SINAL}" stroke-width="1.8"/><circle cx="${X(p)}" cy="${topo}" r="5" fill="${SINAL}" stroke="${PAINEL}" stroke-width="2"/>`, `N₂ a ${T} K\nvelocidade mais provável: ${Math.round(p)} m/s`];
+  }
+
+  // Linhas de campo entre +1 µC, parada, e −1 µC, que segue o mouse. Dez unidades do desenho valem 1 cm.
+  function cargas(x, y) {
+    const [ax, ay] = [95, 85], R = 11; let bx = limita(x * 300, 16, 284), by = limita(y * 170, 16, 154), D = Math.hypot(bx - ax, by - ay);
+    if (D < 40) { const [ux, uy] = D ? [(bx - ax) / D, (by - ay) / D] : [1, 0]; bx = ax + ux * 40; by = ay + uy * 40; D = 40; }
+    const campo = (px, py) => { const r = Math.hypot(px - ax, py - ay) ** 3, s = Math.hypot(px - bx, py - by) ** 3, ex = (px - ax) / r - (px - bx) / s, ey = (py - ay) / r - (py - by) / s, m = Math.hypot(ex, ey) || 1; return [ex / m, ey / m]; };
+    let linhas = '', setas = ''; const rumo = Math.atan2(by - ay, bx - ax);
+    for (let i = 0; i < 16; i++) {
+      const t = rumo + (i + .5) * Math.PI / 8; let px = ax + R * Math.cos(t), py = ay + R * Math.sin(t), dentro = false, andou = 0, seta = false;
+      for (let k = 0; k < 400 && Math.hypot(px - bx, py - by) > R; k++) {
+        const visivel = px > 0 && px < 300 && py > 0 && py < 170; if (visivel) linhas += `${dentro ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`; dentro = visivel;
+        const h = visivel ? 3 : 3 + .12 * Math.hypot(px - 150, py - 85), [ux, uy] = campo(px, py), [vx, vy] = campo(px + ux * h / 2, py + uy * h / 2); px += vx * h; py += vy * h; andou += h;
+        if (!seta && andou > 21) { seta = true; if (px > 6 && px < 294 && py > 6 && py < 164) setas += `<path d="M${(px - 5 * vx - 3 * vy).toFixed(1)} ${(py - 5 * vy + 3 * vx).toFixed(1)}L${px.toFixed(1)} ${py.toFixed(1)}L${(px - 5 * vx + 3 * vy).toFixed(1)} ${(py - 5 * vy - 3 * vx).toFixed(1)}"/>`; }
+        if (Math.hypot(px - 150, py - 85) > 3000) break;
+      }
+    }
+    const F = 8.9875517923e9 * 1e-12 / (D / 1000) ** 2; // D / 10 cm, em metros
+    return [`<g fill="none" stroke="${BRANCO}" stroke-linecap="round" stroke-linejoin="round"><path d="${linhas}" stroke-width="1.3" opacity=".6"/><g stroke-width="1.6">${setas}</g></g><circle cx="${ax}" cy="${ay}" r="${R}" fill="${SINAL}"/><path d="M${ax - 5} ${ay}h10M${ax} ${ay - 5}v10" stroke="${PAINEL}" stroke-width="2.2"/><circle cx="${bx}" cy="${by}" r="${R}" fill="${BRANCO}"/><path d="M${bx - 5} ${by}h10" stroke="${PAINEL}" stroke-width="2.2"/>`, `+1 µC e −1 µC a ${num(D / 10)} cm\nF = ${num(F, 2)} N`];
+  }
+
   // Um desenho por quadro: [desenho, posição de repouso]. Quadro sem desenho aqui usa a figura de AREAS.
-  const VIVOS = { 'quimica-fundamental': [cafeina, .5, .5], rmn: [quarteto, .425, .5], 'tabela-periodica': [tabela, .79, .2], 'calculadora-cientifica': [tangente, .8, .5] };
+  const VIVOS = { 'quimica-fundamental': [cafeina, .5, .5], rmn: [quarteto, .425, .5], 'tabela-periodica': [tabela, .79, .2], 'calculadora-cientifica': [tangente, .8, .5], 'fisico-quimica': [velocidades, .33, .5], fisica: [cargas, .65, .5] };
   const comToque = [];
   function daVida(cartao, area) {
     if (!VIVOS[area.id]) { const f = novo('div', 'figura'); f.innerHTML = area.figura; cartao.append(f); return; }

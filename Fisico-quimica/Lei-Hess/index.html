@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lei de Hess · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termoquimica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termoquímica</a>
+<a class="casa" href="../../Hub/index.html"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true">
+<svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linejoin="round">
+<path stroke="#A3A09B" d="M39 31H260V117M250 107L260 117L270 107" stroke-dasharray="7 5"/>
+<path stroke="#F1F0EE" d="M39 31V73H151V117H260M248 106L260 117L248 128"/>
+<path stroke="#FF9B71" d="M39 31L260 117L249 99M260 117L239 122"/>
+<circle cx="39" cy="31" r="6" fill="#FF9B71"/>
+</svg></div>
+<h1>Lei de Hess</h1><p>Combine reações conhecidas para encontrar a entalpia da reação desejada.</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<form novalidate autocomplete="off">
+<div class="modos" role="group" aria-label="Modo de cálculo">
+<button id="manual" type="button" aria-pressed="true">Manual</button>
+<button id="automatico" type="button" aria-pressed="false">Automático</button>
+</div>
+<label for="exemplo">Problemas prontos</label>
+<select id="exemplo"></select>
+<label for="alvo">Reação desejada</label>
+<input id="alvo" value="H2O(l) -> H2O(g)" spellcheck="false">
+<p class="dica">Indique a fase de cada espécie: (s), (l), (g) ou (aq). Íons em água levam a carga depois de ^, como Na^+(aq) e SO4^2-(aq). No modo manual, balanceie as equações. Aceita ->, → e ⇌, frações como 1/2 e LaTeX, como \ce{H2O(l) -> H2O(g)}.</p>
+<div id="assistente" hidden>
+<p class="dica">Indique reagentes e produtos com suas fases. Deixe todos os coeficientes em branco para balancear. Use 1 explícito para fixar a escala.</p>
+<p class="dica">NBS · 25 °C e 1 bar, sem espécies em água. C(s) = grafite, S(s) = enxofre rômbico, P(s) = fósforo branco e Ca(s) = cálcio α. As formações representam um caminho de cálculo, sem indicar o mecanismo.</p>
+<button id="sugerir" type="button">Sugerir etapas</button>
+<p id="proposta" role="status"></p>
+<p id="alteracao"></p>
+</div>
+<div id="etapas"><h2>Reações conhecidas</h2>
+<div id="linhas"></div>
+<div class="acoes"><button type="button" id="adicionar">+ Adicionar reação</button>
+<button type="button" id="remover">Remover última</button></div>
+<p class="dica">Informe o ΔH de cada equação como escrita, nas mesmas condições de temperatura, pressão, concentração e estado de referência.</p>
+</div>
+<p id="erro" role="alert"></p>
+<button type="submit">Calcular</button>
+<div id="listas" hidden>
+<details id="busca"><summary>Procurar espécie na lista</summary>
+<label for="procura">Fórmula ou nome</label>
+<input id="procura" autocomplete="off" spellcheck="false" placeholder="Ex. etanol, Fe2O3, CuSO4">
+<p id="quantas" class="dica" role="status"></p>
+<ul id="achadas" class="lista"></ul>
+<p class="dica">Um toque na espécie a escreve no fim da equação.</p>
+</details>
+<details id="minhas-especies"><summary>Minhas espécies</summary>
+<p class="dica">Falta uma substância na lista? Informe os dados dela a 25 °C e 1 bar, por mol. Ficam só nesta página, até você fechá-la.</p>
+<div class="minha">
+<label>Fórmula e fase<input id="minha-formula" autocomplete="off" spellcheck="false" placeholder="Ex. C6H12O6(s)"></label>
+<label>ΔfH° (kJ/mol)<input id="minha-h" autocomplete="off"></label>
+</div>
+<p id="minha-erro" class="erro" role="alert"></p>
+<button type="button" id="guardar">Guardar espécie</button>
+<ul id="minhas" class="lista"></ul>
+</details>
+</div>
+</form>
+<section><h2>Resultado</h2>
+<div id="resultado" role="status">Calcule para ver a combinação das reações.</div>
+<p class="dica">ΔH por mol da reação desejada. Use a mesma grafia para cada espécie. Fórmulas e fases iguais são tratadas como a mesma substância. Escreva a forma quando ela importa, como C(s, diamante).</p>
+</section>
+<section id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+</main>
+<script src="js/elementos.js"></script><script src="js/formulas.js"></script><script src="js/numeros.js"></script><script src="js/fracoes.js"></script>
+<script src="js/dados.js"></script><script src="js/mais-dados.js"></script><script src="js/equacao.js"></script><script src="js/catalogo.js"></script>
+<script src="js/balanceia.js"></script><script src="js/calculo.js"></script><script src="js/automatico.js"></script>
+<script src="js/exemplos.js"></script><script src="js/especies.js"></script><script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="../../Hub/js/cenas-termoquimica.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Lei de Hess"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>

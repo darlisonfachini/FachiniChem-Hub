@@ -1,0 +1,65 @@
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; line-height:1.5 }
+header,main { max-width:1200px; margin:auto; padding:20px }
+main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:16px; padding-top:0 }
+section,form { min-width:0; overflow-wrap:anywhere; padding:20px; background:var(--painel); border:1px solid var(--borda); border-radius:var(--canto) }
+p { margin:8px 0; color:var(--texto-suave) }
+h2 { font-size:1.2rem; margin:0 0 14px }
+h3 { font-size:1rem; margin:16px 0 8px }
+.nota,#limites { font-size:.92rem }
+.nota { margin:0 0 16px }
+.grupo { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr)); gap:10px; margin-bottom:14px }
+label { font-size:.9rem; color:var(--texto-suave); display:grid; align-content:end; gap:5px }
+.opcao { display:flex; align-items:center; margin:18px 0; font-size:1rem }
+input,button,select { background:var(--campo); border:1px solid var(--borda-campo); border-radius:var(--canto-campo); color:var(--texto); font:inherit; font-size:1rem; padding:10px; min-width:0 }
+input:not([type=checkbox]),select { width:100% }
+input[type=checkbox] { width:18px; height:18px; accent-color:var(--destaque) }
+button { cursor:pointer }
+button:hover,button[aria-pressed=true] { background:var(--realce); border-color:var(--destaque) }
+button[type=submit] { margin-top:6px; background:var(--destaque); color:var(--sobre-destaque); border:0; font-weight:600; padding:11px 24px }
+:focus-visible { outline:3px solid var(--destaque); outline-offset:3px }
+[aria-invalid=true] { border-color:var(--erro) }
+#erro,.aviso { color:var(--erro); font-weight:600 }
+#erro:empty { display:none }
+#resultado strong { display:block; color:var(--destaque); font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:12px }
+.linha { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--borda) }
+#conta,.modos { grid-column:1/-1 }
+.modos { display:flex; gap:8px }
+#passos h3 { border-top:1px solid var(--borda); padding-top:12px }
+@media(max-width:800px){
+ main { grid-template-columns:1fr }
+ header,main,form,section { padding:14px }
+ .modos button { font-size:.92rem }
+}
+.modos { margin-bottom:16px }
+button[aria-pressed=true] { border-color:var(--destaque); background:var(--realce) }
+#campos,.grupo { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#campos { margin-top:10px; align-items:start }
+#formula { color:var(--texto); font-size:1.15rem; margin:14px 0 }
+form h2 { margin-top:18px }
+small { color:var(--texto-suave); font-weight:400 }
+input:disabled { opacity:1; border-style:dashed; border-color:var(--destaque) }
+input:read-only:not(:disabled) { color:var(--texto-suave) }
+p,figcaption { font-size:.94rem }
+figure { margin:0 }
+#grafico { width:100%; fill:var(--texto); font-size:16px; display:block }
+figcaption { color:var(--texto-suave); margin-bottom:14px }
+.linha b { text-align:right }
+#passos b { display:block; margin:6px 0; font-size:1.05rem }
+#resultado .aviso { color:var(--erro) }
+#resultado .atencao { color:var(--texto-suave); font-size:1.25rem }
+@media(max-width:480px){.modos button { padding:9px 7px } .linha { font-size:.9rem }}
+#campos label small { display:block; margin-top:4px; font-size:.84rem }
+
+/* Fundo de grafeno (../../Hub/js/grafeno.js), bem apagado. O texto solto sobre ele ganha um contorno escuro. */
+html { background:var(--fundo) }
+body { background:none }
+.grafeno { position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; opacity:.55 }
+.topo { text-shadow:0 0 3px var(--fundo),0 0 6px var(--fundo),0 0 10px var(--fundo) }
+
+/* Liga e desliga as animações, como no Hub (../../Hub/js/movimento.js). Sem a pasta Hub, o botão fica sem texto e some. */
+.topo .liga-movimento { min-height: 44px; margin: 6px 0 0; padding: 0; border: 0; background: none; color: var(--texto-suave); font: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.topo .liga-movimento:hover { background: none; color: var(--destaque); filter: none; }
+.topo .liga-movimento:empty { display: none; }
+.sem-movimento .topo .liga-movimento { min-height: 40px; padding: 0 14px; border: 1px solid var(--destaque); border-radius: var(--canto-campo); background: var(--fundo); color: var(--destaque); font-weight: 500; text-decoration: none; text-shadow: none; }

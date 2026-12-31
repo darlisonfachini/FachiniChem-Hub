@@ -8,17 +8,31 @@
 
   const novo = (tag, classe, texto) => { const e = document.createElement(tag); e.className = classe; if (texto) e.textContent = texto; return e; };
 
-  const ferramentasDe = area => FERRAMENTAS.filter(f => f.area === area.id);
+  // As janelas da árvore: as ferramentas da área e, se ela se divide, as áreas de dentro.
+  const dentroDe = area => AREAS.filter(a => a.pai === area.id), raiz = area => AREAS.find(a => a.id === (area.pai || area.id));
+  const ferramentasDe = area => [
+    ...dentroDe(area).map(a => ({ nome: a.nome, resumo: `${conta(FERRAMENTAS.filter(f => f.area === a.id).length)}. ${a.frase}`, endereco: '#' + a.id, arvore: true })),
+    ...FERRAMENTAS.filter(f => f.area === area.id)
+  ];
+  const conta = n => n === 1 ? '1 ferramenta' : `${n} ferramentas`;
+  const quantasDe = a => {
+    if (a.emBreve) return 'Em breve';
+    if (a.endereco) return a.quantas || 'Abrir a ferramenta';
+    const partes = dentroDe(a);
+    if (partes.length) return `${partes.length} áreas, ${conta(FERRAMENTAS.filter(f => partes.some(p => p.id === f.area)).length)}`;
+    return conta(FERRAMENTAS.filter(f => f.area === a.id && f.endereco).length);
+  };
 
-  for (const a of AREAS) {
-    const q = novo(a.emBreve ? 'div' : 'a', 'quadro' + (a.emBreve ? ' em-breve' : '')), prontas = ferramentasDe(a).filter(f => f.endereco).length;
+  for (const a of AREAS.filter(a => !a.pai)) {
+    const q = novo(a.emBreve ? 'div' : 'a', 'quadro' + (a.emBreve ? ' em-breve' : ''));
     if (!a.emBreve) { q.href = a.endereco ? encodeURI(a.endereco) : '#' + a.id; q.innerHTML = '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg>'; }
     q.dataset.area = a.id;
-    q.prepend(novo('h2', '', a.nome), novo('span', 'quantas', a.emBreve ? 'Em breve' : a.endereco ? a.quantas || 'Abrir a ferramenta' : prontas === 1 ? '1 ferramenta' : `${prontas} ferramentas`));
+    q.prepend(novo('h2', '', a.nome), novo('span', 'quantas', quantasDe(a)));
     INICIO.daVida(q, a); q.append(novo('p', 'frase', a.frase));
     if (!a.emBreve && !a.endereco) q.addEventListener('click', e => { clicado = !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey); });
     grade.append(q);
   }
+  const carrossel = CARROSSEL(grade);
 
   // Busca: procura no nome, no resumo e na área, sem ligar para acento nem para índice (3J acha ³J).
   const busca = document.getElementById('busca'), termo = document.getElementById('termo');
@@ -58,18 +72,24 @@
   const quadroDe = id => grade.querySelector(`[data-area="${id}"]`);
   const caixaDe = id => { const r = quadroDe(id).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
 
+  // A capa é a cópia do quadro, que vira o centro da árvore. Uma área de dentro não tem quadro: a capa fica vazia.
+  function capaDe(area) {
+    const capa = novo('div', 'capa quadro'); if (area.pai) return capa;
+    capa.append(...quadroDe(area.id).cloneNode(true).children); capa.style.width = caixaDe(area.id).w + 'px'; return capa;
+  }
+  const mostra = area => { aberta = area; voltar.textContent = area.pai ? '← ' + raiz(area).nome : '← Voltar'; voltar.focus({ preventScroll: true }); };
+
   function abre(area, comMovimento) {
     if (termo.value) limpa();
-    rolagem = comMovimento ? scrollY : null; aberta = area;
-    const quadro = quadroDe(area.id), origem = caixaDe(area.id), capa = novo('div', 'capa quadro');
-    capa.append(...quadro.cloneNode(true).children); capa.style.width = origem.w + 'px';
+    const { id } = raiz(area), quadro = quadroDe(id);
+    rolagem = comMovimento ? scrollY : null; carrossel.traz(quadro, false);
+    const origem = caixaDe(id), capa = capaDe(area);
     document.documentElement.classList.add('com-arvore'); casa.inert = true; quadro.style.visibility = 'hidden';
-    ARVORE.abre({ area, ferramentas: ferramentasDe(area), capa, origem: () => origem, movimento: comMovimento });
-    voltar.focus({ preventScroll: true });
+    ARVORE.abre({ area, ferramentas: ferramentasDe(area), capa, origem: () => origem, movimento: comMovimento }); mostra(area);
   }
 
   function fecha(comMovimento) {
-    const quadro = quadroDe(aberta.id), { id } = aberta;
+    const { id } = raiz(aberta), quadro = quadroDe(id);
     // De volta ao ponto em que a pessoa estava; se ela chegou direto pela árvore, até o quadro.
     if (rolagem === null) quadro.scrollIntoView({ block: 'center' }); else scrollTo(0, rolagem);
     ARVORE.fecha({ origem: () => caixaDe(id), movimento: comMovimento, fim() {
@@ -80,18 +100,21 @@
   function segue(comMovimento = true) {
     const area = AREAS.find(a => !a.emBreve && !a.endereco && '#' + a.id === location.hash);
     if (ARVORE.fechando) ARVORE.termina(); // clique no meio da saída
+    if (aberta && area && aberta !== area && raiz(aberta) === raiz(area)) { ARVORE.troca({ area, ferramentas: ferramentasDe(area), capa: capaDe(area) }); mostra(area); return; }
     if (aberta && aberta !== area) fecha(comMovimento && !area);
     if (area && !aberta) abre(area, comMovimento);
   }
 
   // Aberta por um clique aqui, sair é voltar no histórico; assim o Voltar do navegador não a abre de novo.
+  // Quem chegou direto a uma área de dentro sai para a árvore que a contém, e só depois para a página inicial.
   function sair() {
     if (saindo || !aberta || ARVORE.fechando) return;
     if (history.state?.daCasa) { saindo = true; history.back(); return; }
-    history.replaceState(null, '', location.pathname + location.search); segue();
+    history.replaceState(null, '', location.pathname + location.search + (aberta.pai ? '#' + aberta.pai : '')); segue();
   }
   voltar.addEventListener('click', sair);
-  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (aberta) sair(); else desiste = clicado; });
+  document.getElementById('arvore').addEventListener('click', e => { if (e.target.closest('a.bloco[href^="#"]')) clicado = !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (clicado) desiste = true; else if (aberta) sair(); });
   addEventListener('hashchange', () => {
     if (clicado) history.replaceState({ daCasa: true }, '');
     clicado = saindo = false; segue();

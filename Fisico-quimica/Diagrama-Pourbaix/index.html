@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagrama de Pourbaix · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#eletroquimica" title="Voltar para Eletroquímica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Eletroquímica</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M60 15V130H280"/><path stroke="#F1F0EE" d="M60 95H130L175 118M130 95V15M130 60L280 100"/><path stroke="#FF9B71" stroke-dasharray="10 8" d="M60 35L280 75"/></svg></div>
+    <h1>Diagrama de Pourbaix</h1>
+    <p>Neste pH e neste potencial, o metal corrói ou fica protegido?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <form id="dados" class="painel" novalidate>
+      <h2>Dados</h2>
+      <div class="campos">
+        <label>Metal
+          <select id="metal"></select>
+        </label>
+        <label id="campo-familia">Sólidos do ferro
+          <select id="familia">
+            <option value="oxidos">Óxidos: Fe₃O₄ e Fe₂O₃</option>
+            <option value="hidroxidos">Hidróxidos: Fe(OH)₂ e Fe(OH)₃</option>
+          </select>
+        </label>
+        <label>Atividade das espécies dissolvidas
+          <select id="atividade">
+            <option value="1">1</option>
+            <option value="1e-2">10⁻²</option>
+            <option value="1e-4">10⁻⁴</option>
+            <option value="1e-6" selected>10⁻⁶</option>
+          </select>
+        </label>
+        <label>Mostrar no diagrama
+          <select id="modo">
+            <option value="especies">Espécies</option>
+            <option value="classes">Corrosão, passivação e imunidade</option>
+          </select>
+        </label>
+      </div>
+      <p class="dica">A atividade é, em solução diluída, quase igual à concentração em mol/L. O limite usual para falar em corrosão é 10⁻⁶.</p>
+
+      <h2 class="separado">Ponto</h2>
+      <div class="campos">
+        <div>
+          <label for="pH">pH</label>
+          <input id="pH" inputmode="decimal" autocomplete="off" value="7" aria-describedby="aviso-pH">
+          <p id="aviso-pH" class="aviso" role="alert"></p>
+        </div>
+        <div>
+          <label for="E">E (V, contra o EPH)</label>
+          <input id="E" inputmode="decimal" autocomplete="off" value="0" aria-describedby="aviso-E">
+          <p id="aviso-E" class="aviso" role="alert"></p>
+        </div>
+      </div>
+      <p class="dica">Digite os valores ou clique no diagrama. EPH é o eletrodo padrão de hidrogênio.</p>
+    </form>
+
+    <section class="painel" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Espécie estável no ponto</h2>
+      <div role="status">
+        <p id="resultado" class="resultado"></p>
+        <p id="detalhe" class="detalhe"></p>
+      </div>
+      <div id="moldura"><svg id="diagrama" role="img" aria-labelledby="descricao"></svg></div>
+      <p id="descricao" class="dica"></p>
+      <p id="aviso-dados" class="nota" hidden></p>
+      <p class="nota">O mapa diz o que pode acontecer, não a que velocidade. Passivação não garante que o filme proteja. Vale para 25 °C, em água sem cloreto, amônia ou carbonato. Dados: tabelas NBS (NIST), completadas onde faltam valores; outros livros podem diferir em alguns centésimos de volt, ou mais, conforme os sólidos escolhidos.</p>
+      <button type="button" id="baixar-svg">Baixar diagrama (SVG)</button>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-fronteiras">
+      <h2 id="titulo-fronteiras">Fronteiras que aparecem no diagrama</h2>
+      <div class="rolagem" role="region" aria-labelledby="titulo-fronteiras" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Entre</th><th scope="col">Equação (E em V)</th><th scope="col">Trecho</th><th scope="col">Reação</th></tr></thead>
+          <tbody id="fronteiras"></tbody>
+        </table>
+      </div>
+      <button type="button" id="baixar-csv">Baixar fronteiras (CSV)</button>
+    </section>
+  </main>
+  <script src="js/numeros.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Diagrama de Pourbaix"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

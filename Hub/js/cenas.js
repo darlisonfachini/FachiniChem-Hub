@@ -329,7 +329,32 @@ const CENAS = (() => {
     };
   })();
 
+  // ==== As cinco áreas de Físico-química ====
+  const pilha = (() => { let q = 0; const f = [[-88, -20], [-88, -92], [88, -92], [88, -20]], em = s => { const L = [72, 176, 72]; let d = s * 320; for (let i = 0; i < 3; i++) { if (d <= L[i]) return [mistura(f[i][0], f[i + 1][0], d / L[i]), mistura(f[i][1], f[i + 1][1], d / L[i])]; d -= L[i]; } return f[3]; };
+    return ({ t, dt, X, manda }) => {
+      q = segue(q, manda ? limita(X / 75, -2, 2) : 1.6 * sin(t * .5), dt, manda); const E = 1.10 + .02958 * q;
+      for (const [x, cor, s, i] of [[-88, APOIO, 'Zn', 'Zn²⁺'], [88, SINAL, 'Cu', 'Cu²⁺']]) { g.fillStyle = i === 'Cu²⁺' ? `rgb(255 155 113 / ${.12 + .07 * (q + 2)})` : 'rgb(241 240 238 / .1)'; g.fillRect(x - 56, 22, 112, 82); risco([[x - 57, 0], [x - 57, 105], [x + 57, 105], [x + 57, 0]], TEXTO, 2.4); g.fillStyle = cor; g.fillRect(x - 11, -22, 22, 104); letra(s, x, 0, '#141312', 13); letra(i, x + 34, 94, APOIO, 13); }
+      risco([[-46, 74], [-46, -12], [46, -12], [46, 74]], CINZA, 9); risco(f, APOIO, 2); for (let i = 0; i < 7; i++) { const p = em((t * .12 + i / 7) % 1); ponto(...p, 5, SINAL); risco([[p[0] - 2.4, p[1]], [p[0] + 2.4, p[1]]], '#141312', 1.4); }
+      ponto(0, -92, 27, '#1d1c1b'); g.strokeStyle = TEXTO; g.lineWidth = 2.2; g.beginPath(); g.arc(0, -92, 27, 0, 7); g.stroke(); letra(num(E, 2), 0, -90, TEXTO, 16); letra('V', 0, -74, APOIO, 12);
+      return [`E = ${num(E, 2)} V`, 'Zn e Cu a 25 °C'];
+    }; })();
+  const calor = (() => { let s = 0; const Y = x => 30 - 78 * exp(-(((x + 20) / 44) ** 2)) - 52 * (1 - suave((x + 60) / 130)) + 62 * suave((x + 30) / 130);
+    return ({ t, dt, X, manda }) => { s = segue(s, manda ? limita(X, -145, 145) : -145 + 290 * ((t * .16) % 1), dt, manda || !manda);
+      risco([[-150, -118], [-150, 122], [150, 122]], CINZA, 1.6); risco([[-145, Y(-145)], [150, Y(-145)]], CINZA, 1.2, [4, 5]); const a = risco(curva(-145, 145, Y, 2), TEXTO, 3);
+      risco([[128, Y(-145) + 4], [128, Y(145) - 5]], SINAL, 2.6); risco([[121, Y(145) - 14], [128, Y(145) - 4], [135, Y(145) - 14]], SINAL, 2.6); letra('ΔH', 108, 42, SINAL, 18); letra('CH₄ + 2 O₂', -104, Y(-145) + 20, APOIO, 13); letra('CO₂ + 2 H₂O', 62, 114, APOIO, 13); ponto(s, Y(s) - 8, 8, SINAL); return ['ΔH = −890,5 kJ/mol', 'combustão do metano']; }; })();
+  const embolo = (() => { const N = Array.from({ length: 34 }, (_, i) => ({ x: sin(i * 7.3) * 78, y: (i * .6180339) % 1, a: cos(i * 3.1) * 90 + 25, b: sin(i * 5.7) * .8 })); let V = 24.8;
+    return ({ t, dt, Y, manda }) => { V = segue(V, manda ? limita((104 - Y) / 6.2, 8, 34) : 21 + 11 * sin(t * .6), dt, manda); const topo = 104 - V * 6.2;
+      g.fillStyle = 'rgb(255 155 113 / .09)'; g.fillRect(-90, topo, 180, 104 - topo); for (const p of N) { p.x += p.a * dt; if (abs(p.x) > 82) { p.a = -Math.sign(p.x) * abs(p.a); p.x = Math.sign(p.x) * 82; } p.y += p.b * dt * 20 / V; if (p.y < 0 || p.y > 1) { p.b = p.y < 0 ? abs(p.b) : -abs(p.b); p.y = limita(p.y); } ponto(p.x, mistura(97, topo + 8, p.y), 4.5, SINAL); }
+      risco([[-92, -124], [-92, 106], [92, 106], [92, -124]], TEXTO, 3); g.fillStyle = APOIO; g.fillRect(-90, topo - 13, 180, 13); g.fillRect(-6, -132, 12, max(0, topo - 13 + 132)); return [`P = ${num(24.79 / V, 2)} bar`, `V = ${num(V)} L, 1 mol a 25 °C`]; }; })();
+  const meiaVida = (() => { let s = 2; const k = .25; return ({ t, dt, X, manda }) => { s = segue(s, manda ? limita((X + 145) / 24, 0, 12) : (t * 1.1) % 12, dt, manda || !manda); const px = u => -145 + u * 24, A = u => 112 - 215 * exp(-k * u), B = u => 112 - 215 * (1 - exp(-k * u));
+      risco([[-145, -120], [-145, 112], [150, 112]], CINZA, 1.6); const h = Math.LN2 / k; risco([[-145, A(h)], [px(h), A(h)], [px(h), 112]], CINZA, 1.3, [4, 5]); risco(curva(0, 12, A, .1).map(([u, y]) => [px(u), y]), SINAL, 3.2); risco(curva(0, 12, B, .1).map(([u, y]) => [px(u), y]), TEXTO, 3.2);
+      letra('A', -118, -86, SINAL, 17); letra('B', 128, -106, TEXTO, 17); risco([[px(s), 112], [px(s), -112]], CINZA, 1.2); ponto(px(s), A(s), 7, SINAL); ponto(px(s), B(s), 7, TEXTO); return [`[A] = ${num(exp(-k * s), 2)} mol/L`, `t = ${num(s)} min; meia-vida de ${num(h)} min`]; }; })();
+  const orbital = (() => { let n = 7, volta = 0, incl = -.35; const ac = () => (n = (n * 16807) % 2147483647) / 2147483647, P = [];
+    while (P.length < 1500) { const p = [ac(), ac(), ac()].map(v => (v - .5) * 36), r = hypot(...p), a = 3 * p[1] ** 2 - r * r; if (r < 18 && ac() * 5200 < a * a * exp(-2 * r / 3)) P.push([p, a > 0]); }
+    return ({ v, t, dt, X, Y, manda }) => { volta = manda ? segue(volta, X / 60, dt, false) : volta + dt * .4; incl = segue(incl, manda ? limita(Y / 90, -1.5, 1.5) : -.35, dt, false); const r = gira(volta, incl), k = 8.6; for (const [p, z, s] of P.map(([p, s]) => { const q = r(p); return [q, q[2], s]; }).sort((a, b) => a[1] - b[1])) ponto(p[0] * k, -p[1] * k, 1.8 + z * .035, tinta(entre(PRETO, rgb(s ? SINAL : TEXTO), limita(.62 + z * .04, .25, 1)))); return ['Orbital 3d z²', 'n = 3 e l = 2']; }; })();
+
   const LISTA = {
+    'Eletroquímica': pilha, 'Termoquímica': calor, 'Termodinâmica e equilíbrio': embolo, 'Cinética': meiaVida, 'Estrutura e química quântica': orbital,
     'Perfil Molecular': perfil, 'Soluções, pH e tampão': solucao, 'Reações Químicas': reacao,
     'Calculadora de ³J': karplus, 'Processador Espectral': processador, 'Simulador de ¹H': simulador, 'Preditor de ¹³C': preditor, 'Verificador de Estrutura': verificador, 'Busca de Espectros': busca, 'Visualizador de RMN 2D': cosy, 'Solventes e impurezas': solventes, 'Conversor de RMN': conversor,
     'Calculadora Científica': cientifica, 'Calculadora de Cálculo Diferencial e Integral': calculo, 'Calculadora de Álgebra Linear': algebra, 'Calculadora de Conversões': conversoes, 'Calculadora de Equações Diferenciais': edo

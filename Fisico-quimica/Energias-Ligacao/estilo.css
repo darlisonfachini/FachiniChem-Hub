@@ -1,0 +1,58 @@
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; line-height:1.5 }
+header,main { max-width:1200px; margin:auto; padding:20px }
+main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:16px; padding-top:0 }
+section,form { min-width:0; overflow-wrap:anywhere; padding:20px; background:var(--painel); border:1px solid var(--borda); border-radius:var(--canto) }
+p { margin:8px 0; color:var(--texto-suave) }
+h2 { font-size:1.2rem; margin:0 0 14px }
+h3 { font-size:1rem; margin:16px 0 8px }
+.nota,#limites { font-size:.92rem }
+.nota { margin:0 0 16px }
+
+main { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) }
+form { grid-row:span 2 }
+#conta { grid-column:1/-1 }
+.lados { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:18px 0 }
+.lados section { padding:0; border:0; border-radius:0 }
+.modos { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px }
+label { display:grid; gap:5px; min-width:0; color:var(--texto-suave); font-size:.9rem }
+input,select,button { min-width:0; max-width:100%; font:inherit; font-size:1rem; color:var(--texto); background:var(--campo); border:1px solid var(--borda-campo); border-radius:var(--canto-campo); padding:9px }
+button { cursor:pointer; font-size:.95rem }
+button:hover,button[aria-pressed=true] { background:var(--realce); border-color:var(--destaque) }
+button[type=submit] { background:var(--destaque); color:var(--sobre-destaque); padding:11px 25px; font-weight:600; border:0 }
+:focus-visible { outline:3px solid var(--destaque); outline-offset:3px }
+#equacao { margin:15px 0; font-size:1.16rem; font-weight:600; color:var(--texto) }
+#erro,.erro { color:var(--erro) }
+#erro:empty { display:none }
+[aria-invalid=true] { border-color:var(--erro) }
+.termo { border-top:1px solid var(--borda); padding:12px 0; display:grid; gap:6px }
+.termo p { font-size:.92rem; margin:0 }
+.par { display:grid; grid-template-columns:1fr 1.65fr; gap:7px }
+.termo button { justify-self:start; font-size:.85rem }
+#resultado strong { display:block; color:var(--destaque); font-size:clamp(1.45rem,2.1vw,1.9rem) }
+.escala { display:flex; justify-content:space-between; font-size:.82rem; gap:6px; margin-top:8px }
+.trilho { height:17px; background:var(--campo); border-left:1px solid var(--texto-suave) }
+.trilho div { background:var(--texto-suave); height:100% }
+.trilho .liberada { background:var(--destaque) }
+#passos h3 { border-top:1px solid var(--borda); padding-top:14px }
+@media(max-width:1000px){main {grid-template-columns:1fr} form {grid-row:auto}}
+@media(max-width:630px){
+ header,main,form,section { padding:14px }
+ .lados { grid-template-columns:1fr }
+ .modos button { font-size:.86rem; padding:8px }
+}
+#resultado .aviso { color:var(--erro) }
+#resultado .duvidoso { color:var(--texto-suave) }
+
+/* Fundo de grafeno (../../Hub/js/grafeno.js), bem apagado. O texto solto sobre ele ganha um contorno escuro. */
+html { background:var(--fundo) }
+body { background:none }
+.grafeno { position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; opacity:.55 }
+.topo { text-shadow:0 0 3px var(--fundo),0 0 6px var(--fundo),0 0 10px var(--fundo) }
+
+/* Liga e desliga as animações, como no Hub (../../Hub/js/movimento.js). Sem a pasta Hub, o botão fica sem texto e some. */
+.topo .liga-movimento { min-height: 44px; margin: 6px 0 0; padding: 0; border: 0; background: none; color: var(--texto-suave); font: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.topo .liga-movimento:hover { background: none; color: var(--destaque); filter: none; }
+.topo .liga-movimento:empty { display: none; }
+.sem-movimento .topo .liga-movimento { min-height: 40px; padding: 0 14px; border: 1px solid var(--destaque); border-radius: var(--canto-campo); background: var(--fundo); color: var(--destaque); font-weight: 500; text-decoration: none; text-shadow: none; }

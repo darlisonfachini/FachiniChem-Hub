@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termoquímica de reações · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termoquimica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termoquímica</a>
+<a class="casa" href="../../Hub/index.html"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4">
+<path stroke="#A3A09B" d="M24 12V135H300M130 30H260M75 110H190" stroke-dasharray="5 7" stroke-width="2"/>
+<path stroke="#F1F0EE" d="M42 30H130M190 110H280"/>
+<path stroke="#FF9B71" d="M158 30V108M148 96L158 108L168 96"/>
+<text x="175" y="78" fill="#FF9B71" font-size="25">ΔH°</text></svg></div>
+<h1>Termoquímica de reações</h1><p>Como a reação altera a entalpia, a entropia e a energia livre?</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<form novalidate autocomplete="off">
+<div class="modos" role="group" aria-label="Modo de cálculo">
+<button id="manual" type="button" aria-pressed="true">Manual</button>
+<button id="automatico" type="button" aria-pressed="false">Automático</button>
+</div>
+<label for="exemplo">Reações prontas</label>
+<select id="exemplo"><option value="">Escolha um exemplo ou escreva abaixo</option></select>
+<label for="equacao">Equação balanceada</label>
+<textarea rows="2" id="equacao" spellcheck="false" aria-describedby="ajuda erro">2 H2(g) + O2(g) -> 2 H2O(l)</textarea>
+<p id="ajuda">Indique a fase de cada espécie: (s), (l) ou (g). Aceita ->, → e ⇌, frações como 1/2 e LaTeX, como \ce{H2(g) + 1/2 O2(g) -> H2O(l)}. Os coeficientes serão mantidos.</p>
+<div id="assistente" hidden>
+<p class="dica">Indique reagentes e produtos com suas fases. Deixe todos os coeficientes em branco para balancear. Use 1 explícito para fixar a escala.</p>
+<p class="dica">NBS · 25 °C e 1 bar. As formações representam um caminho de cálculo, sem indicar o mecanismo.</p>
+<button id="sugerir" type="button">Sugerir etapas</button>
+<p id="proposta" role="status"></p>
+<div id="alteracao"></div>
+</div>
+<p class="dica">C(s) = grafite, S(s) = enxofre rômbico, P(s) = fósforo branco e Ca(s) = cálcio α. Para outra forma, escreva C(diamante) ou SiO2(s, quartzo α).</p>
+<label for="temperatura">Temperatura (K)</label>
+<input id="temperatura" value="298,15" inputmode="decimal" aria-describedby="ajuda-t erro">
+<p id="ajuda-t" class="dica">De 200 a 1000 K. A 298,15 K valem os dados da tabela. Em outra temperatura, ΔG° = ΔH° − TΔS°.</p>
+<p id="erro" role="alert"></p>
+<button type="submit">Calcular</button>
+<details id="busca"><summary>Procurar espécie na lista</summary>
+<label for="procura">Fórmula ou nome</label>
+<input id="procura" autocomplete="off" spellcheck="false" placeholder="Ex. etanol, Fe2O3, CuSO4">
+<p id="quantas" class="dica" role="status"></p>
+<ul id="achadas" class="lista"></ul>
+<p class="dica">Um toque na espécie a escreve no fim da equação.</p>
+</details>
+<details id="minhas-especies"><summary>Minhas espécies</summary>
+<p class="dica">Falta uma substância na lista? Informe os dados dela a 25 °C e 1 bar, por mol. Ficam só nesta página, até você fechá-la.</p>
+<div class="minha">
+<label>Fórmula e fase<input id="minha-formula" autocomplete="off" spellcheck="false" placeholder="Ex. C6H12O6(s)"></label>
+<label>ΔfH° (kJ/mol)<input id="minha-h" autocomplete="off"></label>
+<label>S° (J/(mol·K)), se tiver<input id="minha-s" autocomplete="off"></label>
+<label>ΔfG° (kJ/mol), se tiver<input id="minha-g" autocomplete="off"></label>
+</div>
+<p id="minha-erro" class="erro" role="alert"></p>
+<button type="button" id="guardar">Guardar espécie</button>
+<ul id="minhas" class="lista"></ul>
+<p class="dica">Sem ΔfG°, ele sai de ΔfH° e S°. Sem S°, a página calcula só ΔH°.</p>
+</details>
+</form>
+<section><h2>Resultado <small id="condicoes">1 bar</small></h2>
+<div id="valores" role="status">Calcule para ver ΔH°, ΔS°, ΔG° e K.</div>
+<p>Por mol de reação como escrita. K usa atividades e não tem unidade. Padrão de gás ideal e fases puras. Só espécies neutras. Dados das tabelas NBS e, para compostos com três ou mais carbonos, do ATcT.</p>
+</section>
+<section id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+</main>
+<script src="js/elementos.js"></script><script src="js/formulas.js"></script><script src="js/numeros.js"></script><script src="js/fracoes.js"></script>
+<script src="js/dados.js"></script><script src="js/mais-dados.js"></script><script src="js/equacao.js"></script><script src="js/catalogo.js"></script>
+<script src="js/balanceia.js"></script><script src="js/calculo.js"></script><script src="js/automatico.js"></script>
+<script src="js/exemplos.js"></script><script src="js/especies.js"></script><script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script>
+<script src="../../Hub/js/cenas.js"></script>
+<script src="../../Hub/js/cenas-termoquimica.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Termoquímica de reações"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>

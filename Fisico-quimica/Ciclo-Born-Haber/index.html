@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclo de Born-Haber · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termoquimica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termoquímica</a>
+<a class="casa" href="../../Hub/index.html"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4">
+<path stroke="#A3A09B" d="M30 96H90V66H147V20H213V48H277"/>
+<path stroke="#F1F0EE" d="M30 96V130H277M20 120L30 130L40 120"/>
+<path stroke="#FF9B71" d="M277 48V130M265 118L277 130L289 118"/></svg></div>
+<h1>Ciclo de Born-Haber</h1><p>Calcule a entalpia de rede ou encontre uma etapa desconhecida do ciclo.</p><button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<form novalidate autocomplete="off">
+<div class="modos"><button type="button" id="auto" aria-pressed="true">Exemplos NBS</button>
+<button type="button" id="manual" aria-pressed="false">Dados próprios</button></div>
+<label id="catalogo"><span>Exemplo automático · <span id="quantos"></span></span><select id="exemplo"></select></label>
+<div id="ions" hidden>
+<div class="grupo">
+<label>Cátion<input id="m" spellcheck="false" placeholder="Mg ou Mg^{2+}"></label>
+<label>Carga positiva<select id="p"><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+<label>Ânion<input id="x" spellcheck="false" placeholder="O ou O^{2-}"></label>
+<label>Carga negativa<select id="q"><option value="1">1−</option><option value="2">2−</option><option value="3">3−</option></select></label>
+</div></div>
+<p id="formula"></p>
+<label>Calcular<select id="incognita"></select></label>
+<h2>Entalpias <small>kJ/mol</small></h2>
+<div id="campos" class="grupo"></div>
+<p id="orientacao"></p>
+<p>Use a atomização por mol de átomos gasosos. Captura exotérmica entra negativa. Os campos aceitam LaTeX, como 1{,}2 \times 10^{3}.</p>
+<p>Seu livro traz outros números? A NBS dá entalpias a 298,15 K. Energias de ionização e afinidades dos livros são a 0 K, e cada etapa difere em cerca de 6,2 kJ/mol (5/2 RT). Na 1ª ionização do Na, são 502,0 aqui e cerca de 496 no livro. Na entalpia de rede a diferença se cancela, desde que todas as etapas usem a mesma convenção.</p>
+<button type="submit">Calcular</button>
+<p id="erro" role="alert"></p>
+</form>
+<section><h2>Resultado</h2>
+<div id="resultado" role="status"></div>
+<p>298,15 K e 1 bar · Entalpias de rede por mol de sal. ΔH° e ΔU são grandezas distintas. A neutralidade não garante que o sal exista.</p>
+<figure id="diagrama" hidden>
+<h3>Entalpia relativa aos elementos padrão</h3>
+<svg id="grafico" role="img" aria-label="Níveis de entalpia. Valores e etapas descritos abaixo." viewBox="0 0 460 320"></svg>
+<figcaption>Seta tracejada à esquerda · formação direta. As etapas numeradas seguem a via dos íons gasosos.</figcaption>
+<div id="legenda"></div></figure>
+</section>
+<section id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+</main>
+<script src="js/elementos.js"></script>
+<script src="js/numeros.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/mais-dados.js"></script>
+<script src="js/calculo.js"></script><script src="js/grafico.js"></script><script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script><script src="../../Hub/js/cenas.js"></script>
+<script src="../../Hub/js/cenas-termoquimica.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Ciclo de Born-Haber"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>

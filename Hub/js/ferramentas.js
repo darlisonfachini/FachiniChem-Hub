@@ -1,7 +1,8 @@
 // Quadros e ferramentas do Hub.
 //
 // AREAS: os quadros da página inicial. figura: desenho em SVG, 320 por 150. Um quadro com emBreve
-// aparece tracejado e não abre. Um quadro com endereco é uma ferramenta só: abre direto, sem árvore; quantas é o texto pequeno sob o nome.
+// aparece apagado e não abre. Sem figura, o quadro precisa de um desenho em js/inicio.js. Um quadro com endereco é uma ferramenta só: abre direto, sem árvore; quantas é o texto pequeno sob o nome.
+// Uma área com pai não tem quadro: ela é uma janela na árvore do pai e abre a árvore das ferramentas dela.
 const AREAS = [
   {
     id: 'quimica-fundamental',
@@ -28,6 +29,47 @@ const AREAS = [
     nome: 'Calculadoras',
     frase: 'Contas científicas, funções, derivadas, integrais, matrizes, equações diferenciais e conversões.',
     figura: `<svg viewBox="0 0 320 150" aria-hidden="true"><rect x="66" y="14" width="186" height="44" rx="8" fill="none" stroke="#F1F0EE" stroke-width="2"/><text x="240" y="43" text-anchor="end" font-size="19" fill="#F1F0EE">6,022 × 10²³</text><rect x="66" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="87" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">sen</text><rect x="114" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="135" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">log</text><rect x="162" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="183" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">√</text><rect x="210" y="70" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="231" y="89.5" text-anchor="middle" font-size="14" fill="#F1F0EE">x<tspan dy="-5" font-size="10">y</tspan></text><rect x="66" y="106" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="87" y="125.5" text-anchor="middle" font-size="14" fill="#F1F0EE">ln</text><rect x="114" y="106" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="135" y="125.5" text-anchor="middle" font-size="14" fill="#F1F0EE">π</text><rect x="162" y="106" width="42" height="29" rx="6" fill="none" stroke="#A3A09B" stroke-width="1.5"/><text x="183" y="125.5" text-anchor="middle" font-size="14" fill="#F1F0EE">e</text><rect x="210" y="106" width="42" height="29" rx="6" fill="#FF9B71" stroke="#FF9B71" stroke-width="1.5"/><text x="231" y="125.5" text-anchor="middle" font-size="14" fill="#1D1C1B">=</text></svg>`
+  },
+  {
+    id: 'fisico-quimica',
+    nome: 'Físico-química',
+    frase: 'Termoquímica, pilhas, gases, equilíbrio e cinética.'
+  },
+  {
+    id: 'fisica',
+    nome: 'Física',
+    frase: 'Mecânica, ondas, calor e eletromagnetismo.',
+    emBreve: true
+  },
+  {
+    id: 'termoquimica',
+    pai: 'fisico-quimica',
+    nome: 'Termoquímica',
+    frase: 'Calor e energia das reações.'
+  },
+  {
+    id: 'eletroquimica',
+    pai: 'fisico-quimica',
+    nome: 'Eletroquímica',
+    frase: 'Pilhas, eletrólise e corrosão.'
+  },
+  {
+    id: 'termodinamica-e-equilibrio',
+    pai: 'fisico-quimica',
+    nome: 'Termodinâmica e equilíbrio',
+    frase: 'Gases, fases e equilíbrio.'
+  },
+  {
+    id: 'cinetica',
+    pai: 'fisico-quimica',
+    nome: 'Cinética',
+    frase: 'Velocidade das reações.'
+  },
+  {
+    id: 'estrutura-e-quimica-quantica',
+    pai: 'fisico-quimica',
+    nome: 'Estrutura e química quântica',
+    frase: 'Moléculas, orbitais e cristais.'
   }
 ];
 
@@ -189,5 +231,233 @@ const FERRAMENTAS = [
     resumo: 'EDOs e sistemas passo a passo',
     endereco: '../Calculadoras/EDO/index.html',
     figura: `<svg viewBox="0 0 320 150" fill="none" stroke-width="4" aria-hidden="true"><path stroke="#A3A09B" stroke-linecap="round" d="M40 22l18 14M40 52l18 8M40 98l18 -8M40 128l18 -14M80 22l18 14M80 52l18 8M80 98l18 -8M80 128l18 -14M120 22l18 14M120 52l18 8M120 98l18 -8M120 128l18 -14M160 22l18 14M160 52l18 8M160 98l18 -8M160 128l18 -14M200 22l18 14M200 52l18 8M200 98l18 -8M200 128l18 -14M240 22l18 14M240 52l18 8M240 98l18 -8M240 128l18 -14M280 22l18 14M280 52l18 8M280 98l18 -8M280 128l18 -14"/><path stroke="#F1F0EE" d="M30 75H290"/><path stroke="#FF9B71" stroke-width="5" d="M30 8Q95 75 290 73"/></svg>`
+  },
+  {
+    nome: 'Precipitação e Kps',
+    area: 'quimica-fundamental',
+    resumo: 'Solubilidade e precipitação seletiva',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Kps = [Ag⁺][Cl⁻]</text></svg>`
+  },
+  {
+    nome: 'Curva de calibração e Lambert-Beer',
+    area: 'quimica-fundamental',
+    resumo: 'Concentração da amostra, com incerteza',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">A = εbc</text></svg>`
+  },
+  {
+    nome: 'Complexos e titulação com EDTA',
+    area: 'quimica-fundamental',
+    resumo: 'Constante condicional e curva',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">M + Y ⇌ MY</text></svg>`
+  },
+  {
+    nome: 'Cromatografia',
+    area: 'quimica-fundamental',
+    resumo: 'Resolução, pratos e van Deemter',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">H = A + B/u + Cu</text></svg>`
+  },
+  {
+    nome: 'Propagação de incertezas',
+    area: 'quimica-fundamental',
+    resumo: 'O resultado com ± e a parte de cada medida',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">x ± u</text></svg>`
+  },
+  {
+    nome: 'Estatística para laboratório',
+    area: 'quimica-fundamental',
+    resumo: 'Testes t, F e Q, ANOVA e intervalos',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">t, F, Q</text></svg>`
+  },
+  {
+    nome: 'Termoquímica de reações',
+    tambem: 'entalpia entropia Gibbs equilíbrio constante formação NBS',
+    area: 'termoquimica',
+    resumo: 'ΔH, ΔS, ΔG e K a partir da equação',
+    endereco: '../Fisico-quimica/Termoquimica-Reacoes/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M24 12V135H300M130 30H260M75 110H190" stroke-dasharray="5 7" stroke-width="2"/><path stroke="#F1F0EE" d="M42 30H130M190 110H280"/><path stroke="#FF9B71" d="M158 30V108M148 96L158 108L168 96"/><text x="175" y="78" fill="#FF9B71" font-size="25">ΔH°</text></svg>`
+  },
+  {
+    nome: 'Lei de Hess',
+    tambem: 'Hess entalpia calor soma inversão ciclo termoquímica',
+    area: 'termoquimica',
+    resumo: 'A combinação de reações, passo a passo',
+    endereco: '../Fisico-quimica/Lei-Hess/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linejoin="round"><path stroke="#A3A09B" d="M39 31H260V117M250 107L260 117L270 107" stroke-dasharray="7 5"/><path stroke="#F1F0EE" d="M39 31V73H151V117H260M248 106L260 117L248 128"/><path stroke="#FF9B71" d="M39 31L260 117L249 99M260 117L239 122"/><circle cx="39" cy="31" r="6" fill="#FF9B71"/></svg>`
+  },
+  {
+    nome: 'Calorimetria e curva de aquecimento',
+    tambem: 'calor específico calor latente equilíbrio térmico calorímetro fusão vaporização condensação solidificação',
+    area: 'termoquimica',
+    resumo: 'Misturas e mudanças de fase',
+    endereco: '../Fisico-quimica/Calorimetria/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M20 10V136H304"/><path stroke="#F1F0EE" d="M36 123L75 97H118L181 51H248L287 15"/><path stroke="#FF9B71" d="M75 97H118M181 51H248" stroke-width="7"/></svg>`
+  },
+  {
+    nome: 'Combustão e combustíveis',
+    tambem: 'PCS PCI energia combustão metano etanol hidrogênio emissões propano butano GLP gasolina octano CO2',
+    area: 'termoquimica',
+    resumo: 'Poder calorífico e CO₂ emitido',
+    endereco: '../Fisico-quimica/Combustao/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4"><g stroke="#A3A09B"><circle cx="36" cy="75" r="18"/><path d="M65 75h22m-11-11v22M118 69h26m-26 12h26"/></g><g stroke="#F1F0EE"><circle cx="107" cy="75" r="12"/><circle cx="155" cy="75" r="12"/><circle cx="224" cy="75" r="12"/><circle cx="260" cy="75" r="18"/><circle cx="296" cy="75" r="12"/><path d="M236 70h7m-7 10h7m34-10h7m-7 10h7"/></g><path stroke="#FF9B71" d="M175 75h28m-11-11 11 11-11 11"/></svg>`
+  },
+  {
+    nome: 'Ciclo de Born-Haber',
+    tambem: 'energia de rede entalpia reticular afinidade eletrônica ionização atomização Hess NaCl óxido sulfeto haleto hidreto',
+    area: 'termoquimica',
+    resumo: 'Energia de rede de sais',
+    endereco: '../Fisico-quimica/Ciclo-Born-Haber/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4"><path stroke="#A3A09B" d="M30 96H90V66H147V20H213V48H277"/><path stroke="#F1F0EE" d="M30 96V130H277M20 120L30 130L40 120"/><path stroke="#FF9B71" d="M277 48V130M265 118L277 130L289 118"/></svg>`
+  },
+  {
+    nome: 'ΔH por energias de ligação',
+    tambem: 'entalpia ligação dissociação atomização exotérmica endotérmica ressonância',
+    area: 'termoquimica',
+    resumo: 'Ligações quebradas e formadas',
+    endereco: '../Fisico-quimica/Energias-Ligacao/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4"><g stroke="#A3A09B"><path d="M64 43H115M207 43H259" stroke-dasharray="7 6"/><path d="M149 43h22m-11-11v22"/></g><g stroke="#F1F0EE"><circle cx="51" cy="43" r="13"/><circle cx="128" cy="43" r="13"/><circle cx="187" cy="43" r="20"/><circle cx="279" cy="43" r="20"/><circle cx="51" cy="111" r="13"/><circle cx="128" cy="111" r="20"/><circle cx="191" cy="111" r="13"/><circle cx="279" cy="111" r="20"/></g><path stroke="#FF9B71" d="M64 111H108M204 111H259"/></svg>`
+  },
+  {
+    nome: 'Pilhas e equação de Nernst',
+    area: 'eletroquimica',
+    resumo: 'Potencial, ΔG, K e o desenho da pilha',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="23.8" font-weight="500" fill="#FF9B71">E = E° − (RT/nF) ln Q</text></svg>`
+  },
+  {
+    nome: 'Eletrólise e leis de Faraday',
+    area: 'eletroquimica',
+    resumo: 'Corrente, tempo e massa depositada',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">m = MIt / nF</text></svg>`
+  },
+  {
+    nome: 'Diagramas de Latimer e de Frost',
+    area: 'eletroquimica',
+    resumo: 'Estados de oxidação estáveis',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">ΔG° = −nFE°</text></svg>`
+  },
+  {
+    nome: 'Diagrama de Pourbaix',
+    area: 'eletroquimica',
+    resumo: 'Corrosão e passivação: E em função do pH',
+    tambem: 'corrosão passivação imunidade metal alumínio cádmio chumbo cobalto cobre cromo estanho ferro magnésio manganês níquel ouro prata titânio zinco óxido hidróxido potencial',
+    endereco: '../Fisico-quimica/Diagrama-Pourbaix/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linejoin="round"><path stroke="#A3A09B" d="M40 12V136H300"/><path stroke="#A3A09B" d="M40 34L300 76M40 78L300 120" stroke-dasharray="7 6" stroke-width="2"/><path stroke="#F1F0EE" d="M112 14V58L192 92V104H40M192 104L300 124"/><circle cx="226" cy="74" r="8" fill="#FF9B71"/></svg>`
+  },
+  {
+    nome: 'Simulador de voltametria cíclica',
+    area: 'eletroquimica',
+    resumo: 'Voltamograma reversível e irreversível',
+    tambem: 'voltamograma eletroquímica Randles Sevcik Nicholson reversível irreversível pico varredura k0 corrente potencial LaTeX',
+    endereco: '../Fisico-quimica/Voltametria-Ciclica/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linejoin="round"><path stroke="#A3A09B" d="M24 75H300" stroke-dasharray="7 6" stroke-width="2"/><path stroke="#F1F0EE" d="M36 75C110 75 128 74 150 40C162 20 172 18 184 34C202 56 236 60 288 62"/><path stroke="#FF9B71" d="M288 62C226 70 196 78 172 112C160 132 150 134 138 118C118 92 86 82 36 75"/></svg>`
+  },
+  {
+    nome: 'Butler-Volmer e Tafel',
+    area: 'eletroquimica',
+    resumo: 'Corrente por sobrepotencial',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">η = a + b log i</text></svg>`
+  },
+  {
+    nome: 'Condutividade de soluções',
+    area: 'eletroquimica',
+    resumo: 'Kohlrausch e Ka de ácido fraco',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Λ = Λ° − K√c</text></svg>`
+  },
+  {
+    nome: 'Gases ideais e reais',
+    area: 'termodinamica-e-equilibrio',
+    resumo: 'Isotermas e fator Z',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">PV = nRT</text></svg>`
+  },
+  {
+    nome: 'Equilíbrio químico',
+    area: 'termodinamica-e-equilibrio',
+    resumo: 'Composição e Le Chatelier',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">A + B ⇌ C + D</text></svg>`
+  },
+  {
+    nome: 'Mudança de fase e pressão de vapor',
+    area: 'termodinamica-e-equilibrio',
+    resumo: 'Ebulição em qualquer pressão',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">ln(P₂/P₁)</text></svg>`
+  },
+  {
+    nome: 'Processos e ciclos termodinâmicos',
+    area: 'termodinamica-e-equilibrio',
+    resumo: 'q, w, ΔU e ΔS; Carnot, Otto e Diesel',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">ΔU = q + w</text></svg>`
+  },
+  {
+    nome: 'Propriedades coligativas',
+    area: 'termodinamica-e-equilibrio',
+    resumo: 'Congelamento, ebulição e osmose',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">ΔT = iKm</text></svg>`
+  },
+  {
+    nome: 'Misturas líquido-vapor e destilação',
+    area: 'termodinamica-e-equilibrio',
+    resumo: 'Raoult, azeótropos e pratos',
+    tambem: 'azeótropo McCabe Thiele Raoult NRTL bolha orvalho refluxo pratos estágios etanol equilíbrio líquido vapor coluna destilar',
+    endereco: '../Fisico-quimica/Destilacao/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linejoin="round"><path stroke="#A3A09B" d="M86 12V136H234M86 136L234 14" stroke-width="3"/><path stroke="#F1F0EE" d="M86 136C96 70 140 36 234 14"/><path stroke="#FF9B71" d="M214 30V20H172V48H136V76H112V106H96V126"/></svg>`
+  },
+  {
+    nome: 'Propriedades da água, do CO₂ e de outros fluidos',
+    area: 'termodinamica-e-equilibrio',
+    resumo: 'Densidade, entalpia e diagrama de fases',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">H₂O, CO₂</text></svg>`
+  },
+  {
+    nome: 'Ordem de reação e Arrhenius',
+    area: 'cinetica',
+    resumo: 'k, meia-vida e energia de ativação',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">k = A exp(−Ea/RT)</text></svg>`
+  },
+  {
+    nome: 'Simulador de mecanismos',
+    area: 'cinetica',
+    resumo: 'Você escreve as etapas; saem as curvas',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">A → B → C</text></svg>`
+  },
+  {
+    nome: 'Cinética enzimática',
+    area: 'cinetica',
+    resumo: 'Michaelis-Menten e inibição',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="22.7" font-weight="500" fill="#FF9B71">v = Vm[S] / (Km + [S])</text></svg>`
+  },
+  {
+    nome: 'Decaimento radioativo',
+    area: 'cinetica',
+    resumo: 'Atividade, séries e datação por ¹⁴C',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">N = N₀ exp(−λt)</text></svg>`
+  },
+  {
+    nome: 'Geometria molecular',
+    area: 'estrutura-e-quimica-quantica',
+    resumo: 'Lewis, VSEPR e modelo 3D',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">AX₂E₂</text></svg>`
+  },
+  {
+    nome: 'Orbitais do hidrogênio em 3D',
+    area: 'estrutura-e-quimica-quantica',
+    resumo: 's, p, d e f, nós e função radial',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">1s 2p 3d</text></svg>`
+  },
+  {
+    nome: 'Método de Hückel',
+    area: 'estrutura-e-quimica-quantica',
+    resumo: 'Orbitais π, HOMO e LUMO',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">E = α + 2β cos θ</text></svg>`
+  },
+  {
+    nome: 'Orbitais moleculares no navegador',
+    area: 'estrutura-e-quimica-quantica',
+    resumo: 'Hartree-Fock e DFT de moléculas pequenas',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Hψ = Eψ</text></svg>`
+  },
+  {
+    nome: 'Estruturas cristalinas',
+    area: 'estrutura-e-quimica-quantica',
+    resumo: 'Célula em 3D e raios X, a partir do CIF',
+    figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">nλ = 2d sen θ</text></svg>`
   }
 ];
