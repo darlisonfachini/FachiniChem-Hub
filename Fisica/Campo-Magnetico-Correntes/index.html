@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campo Magnético de Correntes · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#fisica-3" title="Voltar para Física 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Física 3</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse stroke="#A3A09B" cx="100" cy="75" rx="12" ry="42"/><ellipse stroke="#A3A09B" cx="130" cy="75" rx="12" ry="42"/><ellipse stroke="#A3A09B" cx="160" cy="75" rx="12" ry="42"/><ellipse stroke="#A3A09B" cx="190" cy="75" rx="12" ry="42"/><ellipse stroke="#A3A09B" cx="220" cy="75" rx="12" ry="42"/><path stroke="#FF9B71" d="M50 75H268M268 75l-14 -9M268 75l-14 9"/></svg></div>
+    <h1>Campo Magnético de Correntes</h1>
+    <p>Que campo magnético esta corrente cria?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <section class="bancada" aria-label="Bancada">
+      <div class="barra"></div>
+      <div class="caixas" role="toolbar" aria-label="Caixinhas"></div>
+      <div class="palco"><p class="dica-palco">A bancada começa vazia: siga INSTRUCOES.md.</p></div>
+      <div class="selos" role="status"><span class="numero"></span></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-conta">
+      <h2 id="titulo-conta">Conta</h2>
+      <div id="conta"></div>
+    </section>
+    <section class="painel largo ajuda" aria-labelledby="titulo-ajuda">
+      <h2 id="titulo-ajuda">Ajuda</h2>
+      <details class="cartao">
+        <summary><span>Com o mouse ou o dedo</span></summary>
+        <div>
+          <h3>Campo em 3D</h3>
+          <ul>
+            <li>Arraste o fundo para girar a vista. A roda, ou dois dedos, aproxima.</li>
+            <li>Arraste a sonda para medir B, no palco ou no gráfico. Arraste um condutor para mudá-lo de lugar, e clique nele para abrir a ficha.</li>
+            <li>O quadradinho no canto do corte move a limalha. Clique nele para girar o corte em 90°.</li>
+            <li>“Pedacinhos” mostra a parte de cada pedaço do condutor. Arraste o pedaço aceso, ou clique nele para parar.</li>
+            <li>“Esticar uma espira”, na ficha do solenoide, mostra a passagem de uma volta a muitas.</li>
+          </ul>
+          <h3>Lei de Ampère</h3>
+          <ul>
+            <li>Arraste o elástico, os 8 pontos dele ou os fios. Laranja: B a favor do passeio. Azul: contra.</li>
+            <li>Clique em um fio para mudar a corrente, ou no elástico para mudar a forma e o tamanho.</li>
+          </ul>
+          <h3>Força entre fios</h3>
+          <ul>
+            <li>Arraste um fio para mudar a distância. Clique nele para mudar as correntes.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>Pelo teclado</span></summary>
+        <div>
+          <ul>
+            <li><kbd>Tab</kbd> passa pelo que há no palco. <kbd>Enter</kbd> abre a ficha, ou gira o corte da limalha. <kbd>Esc</kbd> fecha.</li>
+            <li>As setas movem o que está escolhido. Com o palco escolhido, elas giram a vista, e <kbd>+</kbd> e <kbd>−</kbd> aproximam e afastam.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz, <kbd>Ctrl</kbd>+<kbd>Y</kbd> refaz e <kbd>Delete</kbd> tira o condutor ou o fio. <kbd>I</kbd> inverte a corrente.</li>
+            <li>No Campo em 3D: <kbd>1</kbd> a <kbd>6</kbd> põem condutores; <kbd>M</kbd>, <kbd>B</kbd>, <kbd>P</kbd> e <kbd>S</kbd> mostram limalha, linhas, pedacinhos e sonda; <kbd>V</kbd> volta à vista inicial; <kbd>Espaço</kbd> liga e desliga a corrente.</li>
+            <li>Na Lei de Ampère: <kbd>1</kbd>, <kbd>2</kbd> e <kbd>3</kbd> põem fios; <kbd>C</kbd>, <kbd>Q</kbd> e <kbd>L</kbd> trocam a curva; <kbd>M</kbd> e <kbd>B</kbd> mostram limalha e linhas.</li>
+            <li>Na Força entre fios: <kbd>1</kbd> e <kbd>2</kbd> mostram o campo de cada fio, e <kbd>F</kbd> as forças.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>O que a página considera</span></summary>
+        <div>
+          <ul>
+            <li>As correntes são constantes, no vácuo. O ar muda B em menos de uma parte em um milhão.</li>
+            <li>Cada condutor é uma linha fina. Em cima do metal, a página avisa que o modelo não vale. Só o fio grosso da Lei de Ampère tem corrente espalhada.</li>
+            <li>O solenoide e o toroide são somas de espiras separadas, cada uma com a fórmula exata. O desenho mostra até 36 voltas; a conta usa todas.</li>
+            <li>A limalha é ilustrativa: agulhas soltas, que não mudam o campo. A cor segue o logaritmo de B, com a escala escrita no canto.</li>
+            <li>As linhas de B dos solenoides usam uma tabela, e as do toroide, a fórmula ideal. A sonda, os selos e os gráficos usam sempre a soma exata.</li>
+            <li>“B = 0 aqui” aparece quando a soma é menos de um milionésimo das partes.</li>
+            <li>Um fio com pontas não existe sozinho: a corrente precisa voltar por algum lugar, e o caminho de volta também cria campo.</li>
+            <li>Na Lei de Ampère, uma curva que corta o fio grosso dá um valor aproximado, com 200 fios finos no lugar dele.</li>
+            <li>A curvatura dos fios que se atraem ou se repelem é ilustrativa. Na conta, eles são retos e compridos.</li>
+            <li>Fontes: constantes e razão giromagnética do próton, CODATA 2022. A definição antiga do ampere valeu até a revisão do SI de 2019 (BIPM).</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="js/bibliotecas/three.js"></script>
+  <script src="js/numeros.js"></script>
+  <script src="js/vetores.js"></script>
+  <script src="js/unidades.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ciclo.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/palco3d.js"></script>
+  <script src="js/palco2d.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/ampere.js"></script>
+  <script src="js/curvas.js"></script>
+  <script src="js/linhas.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/bancada.js"></script>
+  <script src="js/grafico-eixo.js"></script>
+  <script src="js/campo-cena.js"></script>
+  <script src="js/campo-conta.js"></script>
+  <script src="js/modo-campo.js"></script>
+  <script src="js/ampere-conta.js"></script>
+  <script src="js/modo-ampere.js"></script>
+  <script src="js/modo-forca.js"></script>
+  <script src="js/exemplos.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Campo Magnético de Correntes"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

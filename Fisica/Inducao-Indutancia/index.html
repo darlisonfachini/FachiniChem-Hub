@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indução e Indutância · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#fisica-3" title="Voltar para Física 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Física 3</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse stroke="#A3A09B" cx="205" cy="75" rx="16" ry="50"/><ellipse stroke="#A3A09B" cx="229" cy="75" rx="16" ry="50"/><rect x="66" y="58" width="38" height="34" fill="#A3A09B"/><rect x="104" y="58" width="38" height="34" fill="#FF9B71"/><path stroke="#FF9B71" d="M154 75h26M180 75l-9 -7M180 75l-9 7"/></svg></div>
+    <h1>Indução e Indutância</h1>
+    <p>Por que apareceu tensão neste fio?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <section class="bancada" aria-label="Bancada">
+      <div class="barra"></div>
+      <div class="caixas" role="toolbar" aria-label="Caixinhas"></div>
+      <div class="palco"><p class="dica-palco">A bancada começa vazia: siga INSTRUCOES.md.</p></div>
+      <div class="selos" role="status"><span class="numero"></span></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-conta">
+      <h2 id="titulo-conta">Conta</h2>
+      <div id="conta"></div>
+    </section>
+
+    <section class="painel largo ajuda" aria-labelledby="titulo-ajuda">
+      <h2 id="titulo-ajuda">Ajuda</h2>
+      <details class="cartao">
+        <summary><span>Com o mouse ou o dedo</span></summary>
+        <div>
+          <h3>Em todos os experimentos</h3>
+          <ul>
+            <li>As caixinhas de Experimento trocam a cena. Clique em um objeto para abrir a ficha dele.</li>
+            <li>Arraste o cursor do osciloscópio para voltar no tempo: a cena acompanha e pausa. “Continuar” parte dali.</li>
+            <li>Nas cenas em 3D, arraste o fundo para girar a vista. A roda, ou dois dedos, aproxima.</li>
+          </ul>
+          <h3>Ímã e bobina</h3>
+          <ul>
+            <li>Pegue o ímã e sacuda. A tensão responde à sua mão e some quando ela para. Na ficha dele, o ímã também vai sozinho, atravessa a bobina ou cai.</li>
+          </ul>
+          <h3>Fluxo escrito</h3>
+          <ul>
+            <li>Escreva Φ(t), como <b>0,02 sen(100 t) e^(-10 t)</b>, ou escolha “Desenhar” e arraste os 11 pontos.</li>
+            <li>Arraste a linha tracejada para escolher o instante.</li>
+          </ul>
+          <h3>Duas bobinas</h3>
+          <ul>
+            <li>Arraste a segunda bobina para perto e para longe. Clique na fonte para mudar a corrente. A caixinha do ferro junta as duas em um transformador.</li>
+          </ul>
+          <h3>Sinal de RMN</h3>
+          <ul>
+            <li>Clique na seta para mudar a amostra, ou em B₀ para mudar o campo. “Ver o espectro” troca o osciloscópio pelos picos.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>Pelo teclado</span></summary>
+        <div>
+          <ul>
+            <li><kbd>1</kbd> a <kbd>6</kbd> trocam o experimento. <kbd>Espaço</kbd> pausa e continua.</li>
+            <li><kbd>Tab</kbd> passa pelo que há no palco. <kbd>Enter</kbd> abre a ficha e <kbd>Esc</kbd> fecha.</li>
+            <li>As setas movem o ímã, a segunda bobina e os pontos do papel. Na barra, na espira e na amostra, elas movem o tempo.</li>
+            <li>Com o palco em 3D escolhido, as setas giram a vista, e <kbd>+</kbd> e <kbd>−</kbd> aproximam e afastam. <kbd>V</kbd> volta à vista inicial.</li>
+            <li>No osciloscópio, as setas para os lados movem o cursor; com <kbd>Shift</kbd>, dez vezes mais depressa.</li>
+            <li><kbd>B</kbd>, <kbd>L</kbd> e <kbd>A</kbd> mostram as linhas de B, as setas de Lenz e a área do fluxo. <kbd>I</kbd> vira o ímã ou o campo. <kbd>F</kbd> põe o ferro nas bobinas.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz e <kbd>Ctrl</kbd>+<kbd>Y</kbd> refaz.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>O que a página considera</span></summary>
+        <div>
+          <ul>
+            <li><b>Sinais:</b> a normal da espira aponta para cima (nas duas bobinas, para a direita). Φ é o fluxo por volta, e ε = −N dΦ/dt. A corrente positiva é a anti-horária, vista de onde a normal aponta.</li>
+            <li><b>Ímã:</b> um dipolo pequeno no eixo, com todas as voltas no meio da bobina. É boa conta fora do ímã; dentro dele, é só um modelo. O ímã aparece menor que a bobina. O freio da corrente é desprezado: a queda é livre.</li>
+            <li><b>Mão:</b> a posição é suavizada em 60 ms, e a velocidade vai até 5 m/s.</li>
+            <li><b>Barra:</b> trilhos sem atrito e sem resistência, e o campo da própria corrente desprezado. A distância na tela fica fora de escala, para o caminho todo caber.</li>
+            <li><b>Gerador:</b> campo uniforme e escovas ideais. A espira gira na tela a no máximo uma volta por segundo.</li>
+            <li><b>Fluxo escrito:</b> a derivada é feita por regras e conferida em 5 instantes. Se não bater, fica só o gráfico. Onde o fluxo salta, a tensão não é definida.</li>
+            <li><b>Duas bobinas:</b> a mútua é a de duas espiras, vezes N₁N₂. Para bobinas compridas ou próximas, ela é aproximada, e a Conta mostra quanto. Ao arrastar, cada distância é tratada como parada. A corrente da segunda não muda a da primeira.</li>
+            <li><b>Transformador:</b> ideal, sem perdas e sem fluxo que escapa.</li>
+            <li><b>RMN:</b> a amostra acaba de receber um pulso de 90°. O retorno da magnetização para B₀ (T₁) não aparece. O sinal é relativo: o começo vale 1.</li>
+            <li>As linhas de B e as bolinhas de corrente são ilustrativas: mostram o sentido e, por alto, a intensidade.</li>
+            <li>Fontes: μ₀ e a razão giromagnética do próton, CODATA 2022. A indutância do solenoide é a da folha de corrente (Lorenz), e a mútua, a de Maxwell para dois anéis.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="js/bibliotecas/three.js"></script>
+  <script src="js/numeros.js"></script>
+  <script src="js/vetores.js"></script>
+  <script src="js/unidades.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ciclo.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/palco3d.js"></script>
+  <script src="js/palco2d.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/expressao.js"></script>
+  <script src="js/curva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/osciloscopio.js"></script>
+  <script src="js/corrida.js"></script>
+  <script src="js/lenz.js"></script>
+  <script src="js/experimentos.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/bancada.js"></script>
+  <script src="js/modo-ima.js"></script>
+  <script src="js/modo-barra.js"></script>
+  <script src="js/modo-gerador.js"></script>
+  <script src="js/modo-fluxo.js"></script>
+  <script src="js/modo-bobinas.js"></script>
+  <script src="js/modo-rmn.js"></script>
+  <script src="js/exemplos.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Indução e Indutância"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

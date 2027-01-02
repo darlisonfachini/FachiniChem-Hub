@@ -1,6 +1,6 @@
 # FachiniChem Hub
 
-Ferramentas de química fundamental, físico-química, RMN e cálculo que rodam no navegador. Para usar, abra `Hub/index.html` com dois cliques. Mantenha as pastas como estão, porque as páginas se acham pelo caminho.
+Ferramentas de química fundamental, físico-química, física, RMN e cálculo que rodam no navegador. Para usar, abra `Hub/index.html` com dois cliques. Mantenha as pastas como estão, porque as páginas se acham pelo caminho.
 
 | Pasta | Ferramenta |
 |---|---|
@@ -19,6 +19,16 @@ Ferramentas de química fundamental, físico-química, RMN e cálculo que rodam 
 | [Diagrama-Pourbaix](Fisico-quimica/Diagrama-Pourbaix) | Diagrama de Pourbaix |
 | [Voltametria-Ciclica](Fisico-quimica/Voltametria-Ciclica) | Simulador de voltametria cíclica |
 | [Destilacao](Fisico-quimica/Destilacao) | Misturas líquido-vapor e destilação |
+| **Fisica** | |
+| [Cargas-Campo-Potencial](Fisica/Cargas-Campo-Potencial) | Cargas, Campo e Potencial |
+| [Lei-Gauss](Fisica/Lei-Gauss) | Lei de Gauss |
+| [Capacitores-Dieletricos](Fisica/Capacitores-Dieletricos) | Capacitores e Dielétricos |
+| [Circuitos-Eletricos](Fisica/Circuitos-Eletricos) | Circuitos Elétricos |
+| [Cargas-em-Campos](Fisica/Cargas-em-Campos) | Cargas em Campos Elétricos e Magnéticos |
+| [Campo-Magnetico-Correntes](Fisica/Campo-Magnetico-Correntes) | Campo Magnético de Correntes |
+| [Inducao-Indutancia](Fisica/Inducao-Indutancia) | Indução e Indutância |
+| [Materiais-Magneticos](Fisica/Materiais-Magneticos) | Materiais Magnéticos |
+| [Maxwell-Ondas](Fisica/Maxwell-Ondas) | Equações de Maxwell e Ondas |
 | **RMN** | |
 | [Calculadora-3J](RMN/Calculadora-3J) | Calculadora de ³J |
 | [Processador-Espectral](RMN/Processador-Espectral) | Processador Espectral |

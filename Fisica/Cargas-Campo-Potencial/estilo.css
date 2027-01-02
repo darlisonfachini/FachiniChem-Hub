@@ -1,0 +1,184 @@
+/* As cores e a letra vêm de visual/tema.css. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; line-height: 1.5; }
+header, main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+header p { margin: 0; color: var(--texto-suave); }
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; padding-top: 0; }
+h2 { margin: 0 0 12px; font-size: 1.12rem; }
+a { color: var(--texto); }
+
+.painel { min-width: 0; padding: 20px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+.largo { grid-column: 1 / -1; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 14px; }
+.campos label { display: grid; gap: 5px; align-content: end; color: var(--texto-suave); font-size: 0.9rem; }
+.dica { margin: 10px 0 0; color: var(--texto-suave); font-size: 0.9rem; }
+.erro { min-height: 1.5em; margin: 10px 0; color: var(--erro); font-weight: 600; }
+.resultado { min-height: 1.5em; margin: 0; color: var(--destaque); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 600; overflow-wrap: anywhere; }
+.rolagem { overflow-x: auto; }
+
+button, input, select, textarea {
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto-campo);
+  background: var(--campo);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1rem;
+}
+.campos input, .campos select, .campos textarea { width: 100%; }
+button { cursor: pointer; }
+button:hover:enabled { background: var(--realce); }
+button:disabled { opacity: 0.5; cursor: default; }
+button[type="submit"] { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+button[type="submit"]:hover:enabled { background: #ffb899; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+@media (max-width: 800px) {
+  header, main { padding: 14px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .painel { padding: 14px; }
+}
+
+/* Fundo de grafeno (../../Hub/js/grafeno.js), bem apagado. O texto solto sobre ele ganha um contorno escuro. */
+html { background: var(--fundo); }
+body { background: none; }
+.grafeno { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: .55; }
+.topo { text-shadow: 0 0 3px var(--fundo), 0 0 6px var(--fundo), 0 0 10px var(--fundo); }
+
+/* Liga e desliga as animações, como no Hub (../../Hub/js/movimento.js). Sem a pasta Hub, o botão fica sem texto e some. */
+.topo .liga-movimento { min-height: 44px; margin: 6px 0 0; padding: 0; border: 0; background: none; color: var(--texto-suave); font: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.topo .liga-movimento:hover { background: none; color: var(--destaque); filter: none; }
+.topo .liga-movimento:empty { display: none; }
+.sem-movimento .topo .liga-movimento { min-height: 40px; padding: 0 14px; border: 1px solid var(--destaque); border-radius: var(--canto-campo); background: var(--fundo); color: var(--destaque); font-weight: 500; text-decoration: none; text-shadow: none; }
+
+/* Peças comuns das ferramentas de Física 3: a bancada, as caixinhas, a ficha e os selos. */
+main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+h3 { margin: 0 0 8px; font-size: 1rem; }
+.aviso { margin: 5px 0 0; color: var(--texto-suave); font-size: 0.9rem; }
+.aviso.ruim { color: var(--erro); font-weight: 600; }
+[aria-invalid="true"] { border-color: var(--erro); }
+
+/* A única cor nova: o lado negativo das escalas (carga e potencial negativos, fluxo que entra). Só em dados, nunca em botões. */
+:root { --negativo: #86b6d6; }
+
+.bancada { grid-column: 1 / -1; display: grid; grid-template-columns: 112px minmax(0, 1fr); min-width: 0; overflow: hidden; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+.barra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--borda); }
+.barra .fim { margin-left: auto; }
+.barra button, .barra select { padding: 8px 12px; font-size: 0.95rem; }
+.barra button[aria-pressed="true"] { border-color: var(--destaque); color: var(--destaque); }
+
+/* Caixinhas: duas colunas, como no editor de moléculas do Perfil Molecular. */
+.caixas { display: grid; grid-template-columns: repeat(2, 44px); gap: 6px; align-content: start; justify-content: center; padding: 12px 0; border-right: 1px solid var(--borda); }
+.caixas h3 { grid-column: 1 / -1; margin: 6px 0 0; color: var(--texto-suave); font-size: 0.78rem; font-weight: 500; }
+.caixas h3:first-child { margin-top: 0; }
+.caixa { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+.caixa svg { width: 34px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.caixa[aria-pressed="true"] { border-color: var(--destaque); background: var(--realce); color: var(--destaque); }
+
+.palco { position: relative; min-width: 0; height: 560px; background: var(--fundo); touch-action: none; }
+.palco > canvas, .palco > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.palco .dica-palco { position: absolute; left: 14px; bottom: 10px; margin: 0; padding: 2px 8px; border-radius: var(--canto-campo); background: rgb(10 10 9 / .8); color: var(--texto-suave); font-size: 0.9rem; pointer-events: none; }
+
+/* Ficha: abre ao lado do que foi clicado. */
+.ficha { position: absolute; z-index: 5; width: 250px; padding: 14px; border: 1px solid var(--destaque); border-radius: var(--canto); background: var(--painel); box-shadow: 0 12px 32px rgb(0 0 0 / .55); }
+.ficha h3 { display: flex; justify-content: space-between; }
+.ficha label { display: block; margin: 10px 0 4px; color: var(--texto-suave); font-size: 0.9rem; }
+.ficha .valor { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 6px; }
+.ficha input, .ficha select { width: 100%; padding: 8px; }
+.ficha .linha { display: flex; gap: 8px; margin-top: 12px; }
+.ficha .linha button { flex: 1; padding: 8px 6px; font-size: 0.92rem; }
+
+/* Selos: o que a ferramenta reconheceu. São botões que ligam a explicação no palco. */
+.selos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 60px; padding: 10px 12px; border-top: 1px solid var(--borda); }
+.selo { padding: 7px 14px; border-radius: 999px; font-size: 0.95rem; }
+.selo[aria-pressed="true"] { border-color: var(--destaque); color: var(--destaque); }
+.selos .numero { margin-left: auto; color: var(--destaque); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .bancada { grid-template-columns: minmax(0, 1fr); }
+  .caixas { display: flex; overflow-x: auto; justify-content: start; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--borda); }
+  .caixas h3 { display: none; }
+  .caixa { flex: none; }
+  .palco { height: 420px; }
+  .palco .ficha { position: absolute; left: 8px !important; right: 8px; bottom: 8px; top: auto !important; width: auto; }
+  .selos .numero { margin-left: 0; width: 100%; }
+}
+
+/* ---- Só desta ferramenta ---- */
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.barra select { max-width: 260px; }
+.separa { width: 1px; height: 26px; background: var(--borda); }
+.nota-palco { grid-column: 1 / -1; margin: 0; padding: 7px 14px; border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: 0.88rem; }
+.palco > canvas { outline-offset: -3px; cursor: crosshair; }
+.palco.sobre-carga > canvas { cursor: grab; }
+.palco.arrastando > canvas { cursor: grabbing; }
+.recado { position: absolute; z-index: 4; left: 14px; top: 12px; max-width: min(420px, calc(100% - 28px)); margin: 0; padding: 6px 12px; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); background: rgb(10 10 9 / .88); font-size: 0.92rem; pointer-events: none; }
+.recado:empty { display: none; }
+.lado-relevo { position: absolute; right: 14px; bottom: 10px; margin: 0; padding: 2px 8px; border-radius: var(--canto-campo); background: rgb(10 10 9 / .8); color: var(--texto-suave); font-size: 0.9rem; pointer-events: none; }
+/* Um botão invisível sobre cada carga: o Tab passa por eles, e o contorno do foco aparece no palco. */
+.alvo { position: absolute; z-index: 1; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: none; }
+.alvo:hover:enabled { background: none; }
+.ficha h3 { align-items: center; margin: 0; }
+.ficha h3 span { display: flex; gap: 4px; }
+.ficha .icone { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-color: transparent; background: none; font-size: 1.05rem; }
+.ficha .icone svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ficha .icone[aria-pressed="true"] { border-color: var(--destaque); color: var(--destaque); }
+.ficha p { margin: 8px 0 0; font-size: 0.92rem; color: var(--texto-suave); }
+.ficha p b { color: var(--texto); }
+.ficha .aviso:empty, .campo-estudo .aviso:empty { display: none; }
+.ficha .aviso { margin-top: 4px; font-size: 0.86rem; }
+.ficha .aviso.ruim, .campo-estudo .aviso.ruim { color: var(--erro); }
+
+.sonda-conta { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--borda); }
+.sonda-conta label { display: grid; gap: 4px; color: var(--texto-suave); font-size: 0.9rem; }
+.sonda-conta input { width: 110px; padding: 8px 10px; }
+.sonda-conta p { flex: 1 1 260px; margin: 0; }
+.cabeca-conta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.cabeca-conta h2 { margin: 0; }
+.cabeca-conta div { display: flex; flex-wrap: wrap; gap: 8px; }
+.cabeca-conta button { padding: 8px 12px; font-size: 0.92rem; }
+
+.cartao { margin-top: 8px; border: 1px solid var(--borda); border-radius: var(--canto-campo); background: var(--campo); }
+.cartao[open] { border-color: var(--borda-campo); }
+.cartao summary { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.cartao summary::-webkit-details-marker { display: none; }
+.cartao summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; flex: none; border: solid var(--texto-suave); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .3s ease; }
+.cartao[open] summary::after { transform: rotate(225deg); }
+.sem-movimento .cartao summary::after { transition: none; }
+.cartao summary:hover { background: var(--realce); }
+.passo { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1px solid var(--destaque); border-radius: 50%; color: var(--destaque); font-size: 0.88rem; }
+.cartao > div { padding: 2px 16px 14px; }
+.cartao p, .texto-conta p { margin: 8px 0; }
+.formula { overflow-x: auto; overflow-y: hidden; padding: 4px 0; font-size: 1.08rem; line-height: 2; font-variant-numeric: tabular-nums; }
+.formula b, td b { color: var(--destaque); }
+.formula sub, .formula sup, td sub, td sup, .texto-conta sub { line-height: 0; }
+.fracao { display: inline-flex; flex-direction: column; align-items: center; margin: 0 3px; line-height: 1.35; vertical-align: middle; }
+.fracao > span:first-child { width: 100%; padding: 0 5px 2px; border-bottom: 1.5px solid currentColor; text-align: center; }
+.fracao > span:last-child { padding: 2px 5px 0; }
+.raiz > span { padding: 1px 3px 0; border-top: 1.5px solid currentColor; }
+.rolagem table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rolagem th, .rolagem td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--borda); text-align: left; white-space: nowrap; }
+.rolagem th { color: var(--texto-suave); font-size: 0.9rem; font-weight: 500; }
+
+/* Estudo de um corpo carregado: os campos ficam na barra. */
+.campo-estudo { display: grid; gap: 3px; color: var(--texto-suave); font-size: 0.85rem; }
+.campo-estudo > span:nth-child(2) { display: grid; grid-template-columns: 86px auto; gap: 4px; }
+.campo-estudo input { padding: 7px 9px; }
+.campo-estudo select { padding: 7px 6px; }
+.campos-estudo { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: start; }
+
+@media (max-width: 800px) {
+  .palco.estudando { height: 640px; }
+  .barra .fim { margin-left: 0; }
+  .barra select { flex: 1 1 130px; max-width: none; }
+  .separa { display: none; }
+  .ficha { padding: 10px 12px; }
+  .ficha label { margin: 6px 0 2px; }
+  .ficha .linha { margin-top: 8px; }
+  .cabeca-conta button { min-height: 44px; }
+}

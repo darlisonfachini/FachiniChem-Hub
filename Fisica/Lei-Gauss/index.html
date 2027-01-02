@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lei de Gauss · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#fisica-3" title="Voltar para Física 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Física 3</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle stroke="#A3A09B" cx="160" cy="75" r="50"/><path stroke="#A3A09B" d="M110 75a50 16 0 0 0 100 0"/><circle cx="160" cy="70" r="9" fill="#FF9B71"/><path stroke="#FF9B71" d="M214 75h34M106 75H72M160 21V4M160 129v17"/></svg></div>
+    <h1>Lei de Gauss</h1>
+    <p>Quanto campo atravessa uma superfície fechada?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <section class="bancada" aria-label="Bancada">
+      <div class="barra"></div>
+      <div class="caixas" role="toolbar" aria-label="Caixinhas"></div>
+      <div class="palco"><p class="dica-palco">Ative o JavaScript do navegador para usar a bancada.</p></div>
+      <div class="selos" role="status"><span class="numero"></span></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-conta">
+      <h2 id="titulo-conta">Conta</h2>
+      <div id="conta"></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-ajuda">
+      <h2 id="titulo-ajuda">Ajuda</h2>
+      <details class="cartao">
+        <summary>Com o mouse ou o dedo</summary>
+        <div class="ajuda">
+          <ul>
+            <li><b>Superfície em 3D:</b> arraste uma carga para movê-la, no plano da tela. Arraste o fundo para girar, e use a roda ou dois dedos para aproximar.</li>
+            <li>Clique em uma carga para mudar o valor e a posição. Clique na casca para mudar o tamanho; no cubo e no cilindro, o clique mostra também o fluxo só daquela face.</li>
+            <li>Na massinha, os controles Amassar, Esticar e Torcer ficam na ficha dela.</li>
+            <li><b>Campo por simetria:</b> escolha o corpo e ponha as camadas, de dentro para fora. Clique em uma camada para mudar o raio e a carga.</li>
+            <li>Arraste o tracejado, no corte ou nos gráficos. O ponto branco anda junto.</li>
+            <li>Os valores aceitam vírgula e prefixo: <kbd>2,5</kbd>, <kbd>10 nC</kbd>, <kbd>3 µC</kbd>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary>Pelo teclado</summary>
+        <div class="ajuda">
+          <ul>
+            <li><kbd>Tab</kbd> passa pelas cargas, pelas camadas e pela superfície. <kbd>Enter</kbd> abre a ficha e <kbd>Delete</kbd> apaga.</li>
+            <li>Em uma carga, <kbd>←</kbd> <kbd>→</kbd> mudam x, <kbd>↑</kbd> <kbd>↓</kbd> mudam z, e <kbd>Page Up</kbd> <kbd>Page Down</kbd> mudam y. Com <kbd>Shift</kbd>, o passo é maior.</li>
+            <li>No palco em 3D, as setas giram a vista. No corte, as setas movem a superfície gaussiana, ou a camada escolhida.</li>
+            <li>Cada caixinha tem uma tecla: pare o mouse sobre ela para ver.</li>
+            <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> desfaz, <kbd>Ctrl</kbd> + <kbd>Y</kbd> refaz, <kbd>Esc</kbd> fecha.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary>O que a página considera</summary>
+        <div class="ajuda">
+          <ul>
+            <li>As cargas são pontos, paradas e no vácuo.</li>
+            <li>O fluxo de cada pedacinho vem do ângulo sólido, que é exato para cada triângulo da malha.</li>
+            <li>São 12 linhas por nC. Elas seguem o campo de todas as cargas juntas.</li>
+            <li>Sobre a casca, o fluxo não é definido: a página avisa e apaga o resultado.</li>
+            <li>O cilindro, o plano e as placas são sem fim. Um corpo de verdade se parece com eles longe das bordas.</li>
+            <li>O condutor está em equilíbrio: a carga livre fica só nas faces. O que você monta fica guardado só neste navegador.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="js/bibliotecas/three.js"></script>
+  <script src="js/numeros.js"></script>
+  <script src="js/unidades.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ciclo.js"></script>
+  <script src="js/superficie.js"></script>
+  <script src="js/linhas.js"></script>
+  <script src="js/camadas.js"></script>
+  <script src="js/exemplos.js"></script>
+  <script src="js/guardado.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/palco3d.js"></script>
+  <script src="js/conta-superficie.js"></script>
+  <script src="js/fichas-superficie.js"></script>
+  <script src="js/modo-superficie.js"></script>
+  <script src="js/corte.js"></script>
+  <script src="js/conta-simetria.js"></script>
+  <script src="js/fichas-simetria.js"></script>
+  <script src="js/modo-simetria.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Lei de Gauss"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+  <script src="js/tela.js"></script>
+</body>
+</html>

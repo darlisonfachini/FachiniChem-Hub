@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cargas em Campos Elétricos e Magnéticos · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#fisica-3" title="Voltar para Física 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Física 3</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M50 125H280"/><path stroke="#FF9B71" stroke-dasharray="1 10" d="M80 125A75 90 0 0 1 230 125"/><path stroke="#A3A09B" stroke-dasharray="1 10" d="M80 125A88 104 0 0 1 256 125"/></svg></div>
+    <h1>Cargas em Campos Elétricos e Magnéticos</h1>
+    <p>Que caminho a partícula faz?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <section class="bancada" aria-label="Bancada">
+      <div class="barra"></div>
+      <div class="caixas" role="toolbar" aria-label="Caixinhas"></div>
+      <div class="palco"><p class="dica-palco">Ative o JavaScript do navegador para usar a bancada.</p></div>
+      <div class="selos" role="status"><span class="numero"></span></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-conta">
+      <h2 id="titulo-conta">Conta</h2>
+      <div id="conta"></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-ajuda">
+      <h2 id="titulo-ajuda">Ajuda</h2>
+      <details class="cartao">
+        <summary>Com o mouse ou o dedo</summary>
+        <div class="ajuda">
+          <ul>
+            <li>Escolha um experimento e uma partícula nas caixinhas. Clicar de novo no experimento abre a ficha dele.</li>
+            <li><b>Lançar</b> começa do zero. No Livre e no espectrômetro, se algo mudou desde o último lançamento, o rastro antigo fica, para comparar: cabem cinco. <b>Limpar rastros</b> apaga todos.</li>
+            <li>A régua embaixo do palco avança e volta o tempo.</li>
+            <li>Arraste o fundo para girar, e use a roda ou dois dedos para aproximar. Na vista de cima, a câmera olha contra B.</li>
+            <li>No Livre, arraste a ponta de v₀, de B ou de E para mudar a direção. O tamanho da seta não muda: o valor se escreve na ficha.</li>
+            <li>No fio e na espira, arraste o ponto do gráfico para mudar o ângulo.</li>
+            <li>Os valores aceitam vírgula e prefixo: <kbd>2,5</kbd>, <kbd>10 kV</kbd>, <kbd>0,5 T</kbd>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary>Pelo teclado</summary>
+        <div class="ajuda">
+          <ul>
+            <li><kbd>Tab</kbd> passa pelas peças do palco, e <kbd>Enter</kbd> abre a ficha. <kbd>Esc</kbd> fecha.</li>
+            <li>No palco em 3D, as setas giram a vista. <kbd>Espaço</kbd> pausa e continua.</li>
+            <li>Cada caixinha tem uma tecla: pare o mouse sobre ela para ver.</li>
+            <li>Na régua de tempo, <kbd>←</kbd> e <kbd>→</kbd> andam um pouco.</li>
+            <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> desfaz e <kbd>Ctrl</kbd> + <kbd>Y</kbd> refaz.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary>O que a página considera</summary>
+        <div class="ajuda">
+          <ul>
+            <li>Os campos são uniformes em cada região, e o caminho sai de uma fórmula exata.</li>
+            <li>Não há relatividade: a página avisa acima de 0,1 da velocidade da luz e recusa acima de 0,3. Também não há gravidade nem perda por radiação.</li>
+            <li>Cada seta tem a sua própria escala. Dá para comparar duas setas de força, mas não uma de força com uma de velocidade.</li>
+            <li>No espectrômetro, a quantidade de íons de cada isótopo segue a abundância natural. Fonte: NUBASE2020.</li>
+            <li>No cíclotron, o vão entre os dês é fino, e o tempo dentro dele é zero.</li>
+            <li>No efeito Hall, no fio e na espira, o movimento é ilustrativo. Os números são exatos.</li>
+            <li>O que você monta fica guardado só neste navegador.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="js/bibliotecas/three.js"></script>
+  <script src="js/numeros.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/unidades.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ciclo.js"></script>
+  <script src="js/lorentz.js"></script>
+  <script src="js/particulas.js"></script>
+  <script src="js/aparelhos.js"></script>
+  <script src="js/bolhas.js"></script>
+  <script src="js/exemplos.js"></script>
+  <script src="js/guardado.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/palco3d.js"></script>
+  <script src="js/palco2d.js"></script>
+  <script src="js/camara.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/ficha-particula.js"></script>
+  <script src="js/conta-livre.js"></script>
+  <script src="js/exp-livre.js"></script>
+  <script src="js/exp-seletor.js"></script>
+  <script src="js/conta-massas.js"></script>
+  <script src="js/exp-massas.js"></script>
+  <script src="js/exp-ciclotron.js"></script>
+  <script src="js/exp-hall.js"></script>
+  <script src="js/conta-fio.js"></script>
+  <script src="js/exp-fio.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Cargas em Campos Elétricos e Magnéticos"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+  <script src="js/letreiro.js"></script>
+  <script src="js/caixinhas.js"></script>
+  <script src="js/gestos.js"></script>
+  <script src="js/tela.js"></script>
+</body>
+</html>

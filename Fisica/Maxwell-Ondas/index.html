@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equações de Maxwell e Ondas · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#fisica-3" title="Voltar para Física 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Física 3</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M50 75H270"/><path stroke="#FF9B71" d="M50 75C68 12 87 12 105 75S142 138 160 75S197 12 215 75S252 138 270 75"/><path stroke="#A3A09B" d="M50 75C68 52 87 52 105 75S142 98 160 75S197 52 215 75S252 98 270 75"/></svg></div>
+    <h1>Equações de Maxwell e Ondas</h1>
+    <p>O que cada equação quer dizer, e como delas sai a luz?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <section class="bancada" aria-label="Bancada">
+      <div class="barra"></div>
+      <div class="caixas" role="toolbar" aria-label="Caixinhas"></div>
+      <div class="palco"><p class="dica-palco">Abrindo a bancada…</p></div>
+      <div class="selos" role="status"><span class="numero"></span></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-conta">
+      <h2 id="titulo-conta">Conta</h2>
+      <div id="conta"></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-ajuda">
+      <h2 id="titulo-ajuda">Ajuda</h2>
+      <details class="cartao">
+        <summary><span>Com o mouse ou o dedo</span></summary>
+        <div>
+          <h3>As quatro equações</h3>
+          <ul>
+            <li>Passe o mouse ou toque em um símbolo da equação: a parte dele acende na cena, e uma frase diz o que ele é. Passar sobre a cena acende o símbolo.</li>
+            <li>Clique em uma janela para abri-la inteira, com os campos dela. “‹ As quatro” volta.</li>
+            <li>Arraste a carga para dentro e para fora da casca. Clique na tesoura para cortar o ímã; depois do oitavo pedaço, ele se junta de novo.</li>
+            <li>“Diferencial” troca a cena por um ponto e uma lupa: uma caixinha para ∇· e uma rodinha para ∇×. Arraste o ponto.</li>
+            <li>O alto-falante troca cada equação por uma frase.</li>
+          </ul>
+          <h3>Corrente de deslocamento</h3>
+          <ul>
+            <li>Puxe o fundo do saco para a direita, até passar da placa. O ponto azul da curva muda o raio, e o outro ponto azul é a sonda de B.</li>
+            <li>“Sem Maxwell” mostra o defeito que o termo novo conserta.</li>
+            <li>Clique no fio para trocar a fonte, e em uma placa para mudar o capacitor. Arraste nos gráficos para escolher o instante e a distância.</li>
+          </ul>
+          <h3>Onda</h3>
+          <ul>
+            <li>Arraste o vazio para girar a vista. A roda, ou dois dedos, aproxima.</li>
+            <li>Arraste um disco pelo eixo. Pela bolinha laranja da borda, ele gira. Clique em uma peça para abrir a ficha.</li>
+            <li>Arraste a régua do espectro para mudar a frequência, ou clique em uma das marcas da química.</li>
+            <li>“De onde vem a luz” mostra a derivação em seis passos.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>Pelo teclado</span></summary>
+        <div>
+          <ul>
+            <li><kbd>Tab</kbd> passa pelos símbolos e pelo que há no palco. <kbd>Enter</kbd> abre a janela ou a ficha, e <kbd>Esc</kbd> volta.</li>
+            <li>As setas movem a carga, a casca, o saco, as sondas e as peças. Em um polarizador, as setas para cima e para baixo giram 5°.</li>
+            <li>Nas equações: <kbd>1</kbd> a <kbd>4</kbd> abrem as janelas, <kbd>F</kbd> troca as equações por frases e <kbd>S</kbd> mostra as setas.</li>
+            <li>No deslocamento: <kbd>1</kbd> e <kbd>2</kbd> põem o saco, <kbd>3</kbd> e <kbd>4</kbd> trocam a fonte, <kbd>E</kbd> e <kbd>B</kbd> mostram os campos, e <kbd>Espaço</kbd> pausa.</li>
+            <li>Na onda: <kbd>1</kbd> a <kbd>4</kbd> trocam a luz, <kbd>P</kbd>, <kbd>V</kbd> e <kbd>M</kbd> põem polarizador, vidro e espelho, <kbd>E</kbd>, <kbd>B</kbd>, <kbd>S</kbd> e <kbd>L</kbd> mostram ou escondem, e <kbd>0</kbd> volta à vista inicial. Com o palco em foco, as setas giram a vista, e <kbd>+</kbd> e <kbd>−</kbd> aproximam.</li>
+            <li><kbd>Delete</kbd> apaga a peça escolhida. <kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz e <kbd>Ctrl</kbd>+<kbd>Y</kbd> refaz.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>O que a página considera</span></summary>
+        <div>
+          <ul>
+            <li><b>Tudo no vácuo,</b> menos dentro da peça de vidro ou água.</li>
+            <li><b>Gauss:</b> a cena é um corte. O número de linhas desenhadas é fixo, e não muda com a carga.</li>
+            <li><b>Ímã:</b> o traçado das linhas é ilustrativo. O que vale é que elas são fechadas.</li>
+            <li><b>Faraday:</b> B é igual no disco inteiro e zero fora dele. Na tela, ele sobe e desce em rampas, em câmera lenta. A conta usa a taxa que você escolheu.</li>
+            <li><b>Forma diferencial:</b> os campos da lupa são modelos simples: uma barra comprida carregada, um ímã em barra e um disco com campo que muda. No corte “No fio”, o fio é tão grosso quanto as placas.</li>
+            <li><b>Capacitor:</b> placas bem juntas, com E igual em todo o vão. O campo que escapa pelas bordas é desprezado. O tempo da tela é muito mais lento que o de verdade.</li>
+            <li><b>Corrente constante:</b> a cena para quando E chega a 3 MV/m, o limite do ar seco.</li>
+            <li><b>Onda plana:</b> E e B são os mesmos em cada plano. Na tela, a onda tem sempre o mesmo tamanho e a mesma pressa, qualquer que seja a frequência.</li>
+            <li><b>Polarizadores e espelho</b> são perfeitos. O vidro não absorve, a reflexão nas faces é desprezada, e <i>n</i> não muda com a cor.</li>
+            <li><b>Luz comum:</b> a direção de E muda sem regra, muito mais depressa do que o desenho mostra.</li>
+            <li><b>Espectro:</b> os limites entre as faixas são convenções. As cores do visível são aproximadas.</li>
+            <li>Constantes: CODATA 2022.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="js/bibliotecas/three.js"></script>
+  <script src="js/numeros.js"></script>
+  <script src="js/vetores.js"></script>
+  <script src="js/unidades.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ciclo.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/palco3d.js"></script>
+  <script src="js/palco2d.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/trem.js"></script>
+  <script src="js/ima.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/equacoes.js"></script>
+  <script src="js/campos.js"></script>
+  <script src="js/janelas.js"></script>
+  <script src="js/derivacao.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/bancada.js"></script>
+  <script src="js/tira-equacoes.js"></script>
+  <script src="js/modo-equacoes.js"></script>
+  <script src="js/modo-deslocamento.js"></script>
+  <script src="js/pecas-de-luz.js"></script>
+  <script src="js/espectro.js"></script>
+  <script src="js/dito-onda.js"></script>
+  <script src="js/fichas-onda.js"></script>
+  <script src="js/modo-onda.js"></script>
+  <script src="js/exemplos.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Equações de Maxwell e Ondas"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

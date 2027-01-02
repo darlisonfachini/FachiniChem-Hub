@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capacitores e Dielétricos · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#fisica-3" title="Voltar para Física 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Física 3</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M90 40H230M90 110H230M160 40V14M160 110V136"/><rect x="104" y="54" width="112" height="42" rx="4" fill="#FF9B71" fill-opacity=".3" stroke="#FF9B71"/></svg></div>
+    <h1>Capacitores e Dielétricos</h1>
+    <p>Quanto este capacitor guarda, e o que muda com um material dentro?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <section class="bancada" aria-label="Bancada">
+      <div class="barra"></div>
+      <div class="caixas" role="toolbar" aria-label="Caixinhas"></div>
+      <div class="palco"><p class="dica-palco">A bancada começa vazia: siga INSTRUCOES.md.</p></div>
+      <div class="selos" role="status"><span class="numero"></span></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-conta">
+      <h2 id="titulo-conta">Conta</h2>
+      <div id="conta"></div>
+    </section>
+
+    <section class="painel largo ajuda" aria-labelledby="titulo-ajuda">
+      <h2 id="titulo-ajuda">Ajuda</h2>
+      <details class="cartao">
+        <summary><span>Com o mouse ou o dedo</span></summary>
+        <div>
+          <h3>Capacitor</h3>
+          <ul>
+            <li>Arraste uma placa para mudar a distância. Arraste a ponta direita dela para mudar a área.</li>
+            <li>Arraste o material para dentro e para fora. Clique nele para escolher outro, ou para escrever κ.</li>
+            <li>Clique na bateria ou no tanque para mudar a tensão. O cadeado mostra o que está fixo.</li>
+            <li>No cilíndrico e no esférico, arraste um dos condutores.</li>
+            <li>“Íons neste solvente” abre outro quadro: arraste um íon, ou clique nele para trocar o solvente.</li>
+          </ul>
+          <h3>Associação</h3>
+          <ul>
+            <li>Clique em um capacitor, ou no fio de um grupo, e depois em “Pôr em série” ou “Pôr em paralelo”.</li>
+            <li>“Próximo” junta dois tanques por vez, até sobrar um.</li>
+          </ul>
+          <h3>Juntar cargas</h3>
+          <ul>
+            <li>Clique na torneira para abrir. Clique de novo para voltar ao começo.</li>
+            <li>Arraste a água para mudar a tensão, e a parede de fora para mudar a capacitância.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>Pelo teclado</span></summary>
+        <div>
+          <ul>
+            <li><kbd>Tab</kbd> passa pelas peças do palco. <kbd>Enter</kbd> abre a ficha, ou a torneira. <kbd>Esc</kbd> fecha.</li>
+            <li>As setas mudam a peça escolhida: distância e área das placas, posição do material, distância dos íons, nível e largura dos tanques.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz e <kbd>Ctrl</kbd>+<kbd>Y</kbd> refaz. <kbd>Delete</kbd> tira o material ou solta o capacitor.</li>
+            <li>No modo Capacitor: <kbd>1</kbd>, <kbd>2</kbd> e <kbd>3</kbd> trocam a forma, <kbd>M</kbd> põe ou tira o material, <kbd>C</kbd>, <kbd>O</kbd>, <kbd>G</kbd> e <kbd>T</kbd> mostram campo, moléculas, cargas e tanque.</li>
+            <li>Na Associação: <kbd>N</kbd> põe um capacitor, <kbd>S</kbd> liga em série e <kbd>P</kbd> em paralelo.</li>
+            <li>Em Juntar cargas: <kbd>Espaço</kbd> abre e fecha a torneira.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>O que a página considera</span></summary>
+        <div>
+          <ul>
+            <li>O campo que escapa pelas bordas não entra na conta. Quando a distância passa de um décimo do lado da placa, o cartão da capacitância avisa.</li>
+            <li>A distância entre as placas aparece aumentada no desenho. As cargas desenhadas são uma amostra: mais sinais, mais carga.</li>
+            <li>As moléculas são ilustrativas. Na tela, o alinhamento médio é L(3·∛(<i>E</i>/3 MV/m)), com L(<i>x</i>) = coth <i>x</i> − 1/<i>x</i>. Na matéria real, elas viram muito menos.</li>
+            <li>O ar conta como κ = 1 e conduz a partir de 3 MV/m. A faísca real também depende da pressão, da umidade e das pontas.</li>
+            <li>No material, κ não muda com o campo nem com a temperatura.</li>
+            <li>Nos íons, κ é o do líquido em grande quantidade. A menos de 1 nm, a energia é só uma estimativa. A temperatura é a da medida de κ.</li>
+            <li>Ao juntar cargas, toda a perda vira calor no fio. Com um fio muito bom, uma parte sai como ondas eletromagnéticas; o total é o mesmo.</li>
+            <li>Fontes: κ e rigidez dos materiais, OpenStax, <i>University Physics</i>, volume 2, tabela 8.1. κ dos solventes, tabela Burdick &amp; Jackson, reproduzida pela Louisiana State University. Constantes, CODATA 2022.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="js/numeros.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/unidades.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ciclo.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/bancada.js"></script>
+  <script src="js/capacitor-plano.js"></script>
+  <script src="js/capacitor-redondo.js"></script>
+  <script src="js/ions.js"></script>
+  <script src="js/capacitor-conta.js"></script>
+  <script src="js/modo-capacitor.js"></script>
+  <script src="js/associacao-palco.js"></script>
+  <script src="js/modo-associacao.js"></script>
+  <script src="js/modo-juntar.js"></script>
+  <script src="js/exemplos.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Capacitores e Dielétricos"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

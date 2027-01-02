@@ -43,8 +43,7 @@ const AREAS = [
   {
     id: 'fisica',
     nome: 'Física',
-    frase: 'Mecânica, ondas, calor e eletromagnetismo.',
-    emBreve: true
+    frase: 'Mecânica, ondas, calor e eletromagnetismo.'
   },
   {
     id: 'termoquimica',
@@ -101,6 +100,26 @@ const AREAS = [
     pai: 'quimica-analitica',
     nome: 'Análises clássicas',
     frase: 'Soluções, titulações e tratamento de dados.'
+  },
+  {
+    id: 'fisica-1',
+    pai: 'fisica',
+    nome: 'Física 1',
+    frase: 'Movimento, força e energia.',
+    emBreve: true
+  },
+  {
+    id: 'fisica-2',
+    pai: 'fisica',
+    nome: 'Física 2',
+    frase: 'Oscilações, ondas, fluidos e calor.',
+    emBreve: true
+  },
+  {
+    id: 'fisica-3',
+    pai: 'fisica',
+    nome: 'Física 3',
+    frase: 'Eletricidade e magnetismo.'
   }
 ];
 
@@ -490,5 +509,77 @@ const FERRAMENTAS = [
     area: 'estrutura-e-quimica-quantica',
     resumo: 'Célula em 3D e raios X, a partir do CIF',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">nλ = 2d sen θ</text></svg>`
+  },
+  {
+    nome: 'Cargas, Campo e Potencial',
+    tambem: 'Coulomb campo elétrico potencial dipolo equipotencial força anel disco fio esfera energia',
+    area: 'fisica-3',
+    resumo: 'Linhas de campo, potencial e força entre cargas',
+    endereco: '../Fisica/Cargas-Campo-Potencial/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M108 75H212M104 60C140 10 180 10 216 60M104 90C140 140 180 140 216 90"/><circle cx="90" cy="75" r="18" fill="#FF9B71"/><circle stroke="#A3A09B" cx="230" cy="75" r="16"/><path stroke="#A3A09B" d="M222 75h16"/></svg>`
+  },
+  {
+    nome: 'Lei de Gauss',
+    tambem: 'fluxo elétrico superfície gaussiana campo esfera cilindro plano condutor casca simetria',
+    area: 'fisica-3',
+    resumo: 'Fluxo em 3D e campo de corpos simétricos',
+    endereco: '../Fisica/Lei-Gauss/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle stroke="#A3A09B" cx="160" cy="75" r="50"/><path stroke="#A3A09B" d="M110 75a50 16 0 0 0 100 0"/><circle cx="160" cy="70" r="9" fill="#FF9B71"/><path stroke="#FF9B71" d="M214 75h34M106 75H72M160 21V4M160 129v17"/></svg>`
+  },
+  {
+    nome: 'Capacitores e Dielétricos',
+    tambem: 'capacitor capacitância dielétrico energia bateria série paralelo permissividade rigidez solvente íons Bjerrum Física 3',
+    area: 'fisica-3',
+    resumo: 'Capacitância, energia, dielétrico e associação',
+    endereco: '../Fisica/Capacitores-Dieletricos/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M160 8V34M160 116V142M90 116H230"/><path stroke="#FF9B71" d="M90 34H230"/><rect stroke="#A3A09B" x="104" y="50" width="112" height="50" rx="4"/><path stroke="#FF9B71" d="M124 75h16M132 67v16M180 75h16"/></svg>`
+  },
+  {
+    nome: 'Circuitos Elétricos',
+    tambem: 'resistor capacitor indutor Kirchhoff resistência equivalente simetria infinito ponte Wheatstone RC RL RLC corrente alternada fasor impedância ressonância',
+    area: 'fisica-3',
+    resumo: 'Desenhe, reconheça e resolva o circuito',
+    endereco: '../Fisica/Circuitos-Eletricos/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M50 35H80M130 35H190M240 35H270V115H50V35M160 35V52M160 98V115"/><path stroke="#FF9B71" d="M80 35l5 -10l10 20l10 -20l10 20l10 -20l5 10M190 35l5 -10l10 20l10 -20l10 20l10 -20l5 10M160 52l-10 4l20 8l-20 9l20 8l-20 9l10 8"/></svg>`
+  },
+  {
+    nome: 'Cargas em Campos Elétricos e Magnéticos',
+    tambem: 'força magnética Lorentz trajetória hélice seletor de velocidades espectrometria de massas isótopos cíclotron efeito Hall espira torque motor',
+    area: 'fisica-3',
+    resumo: 'Lorentz, espectrômetro, cíclotron e Hall',
+    endereco: '../Fisica/Cargas-em-Campos/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M50 125H280"/><path stroke="#FF9B71" stroke-dasharray="1 10" d="M80 125A75 90 0 0 1 230 125"/><path stroke="#A3A09B" stroke-dasharray="1 10" d="M80 125A88 104 0 0 1 256 125"/></svg>`
+  },
+  {
+    nome: 'Campo Magnético de Correntes',
+    tambem: 'campo magnético corrente fio espira solenoide toroide Helmholtz Biot Savart Ampère circulação força entre fios RMN Física 3',
+    area: 'fisica-3',
+    resumo: 'Biot-Savart, Ampère, solenoide e força entre fios',
+    endereco: '../Fisica/Campo-Magnetico-Correntes/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse stroke="#A3A09B" cx="160" cy="80" rx="42" ry="16"/><ellipse stroke="#A3A09B" cx="160" cy="80" rx="84" ry="34"/><path stroke="#FF9B71" d="M160 142V12M150 24l10 -12l10 12"/></svg>`
+  },
+  {
+    nome: 'Indução e Indutância',
+    tambem: 'indução Faraday Lenz fluxo magnético força eletromotriz ímã espira barra trilhos gerador indutância mútua transformador FID RMN Física 3',
+    area: 'fisica-3',
+    resumo: 'Faraday, Lenz, gerador, bobinas e o sinal de RMN',
+    endereco: '../Fisica/Inducao-Indutancia/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect stroke="#A3A09B" x="50" y="56" width="76" height="38" rx="4"/><path stroke="#A3A09B" d="M88 56v38M136 75h22M150 67l8 8l-8 8"/><path stroke="#FF9B71" d="M184 125V75a12 34 0 0 1 24 0a12 34 0 0 1 24 0a12 34 0 0 1 24 0V125"/></svg>`
+  },
+  {
+    nome: 'Materiais Magnéticos',
+    tambem: 'diamagnético paramagnético ferromagnético histerese domínios susceptibilidade Curie Brillouin elétrons desemparelhados Evans Larmor RMN Física 3',
+    area: 'fisica-3',
+    resumo: 'Histerese, íons, Curie e os spins da RMN',
+    endereco: '../Fisica/Materiais-Magneticos/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M70 75H250M160 10V140"/><path stroke="#FF9B71" d="M232 24C170 26 132 34 128 78C124 116 112 124 88 126C150 124 188 116 192 72C196 34 208 26 232 24"/></svg>`
+  },
+  {
+    nome: 'Equações de Maxwell e Ondas',
+    tambem: 'Maxwell equações corrente de deslocamento onda eletromagnética luz polarizador Malus intensidade pressão de radiação espectro Física 3',
+    area: 'fisica-3',
+    resumo: 'As quatro equações, deslocamento e ondas em 3D',
+    endereco: '../Fisica/Maxwell-Ondas/index.html',
+    figura: `<svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M40 75H284M274 66l10 9l-10 9"/><path stroke="#FF9B71" d="M48 75C66 5 86 5 104 75S142 145 160 75S198 5 216 75S244 130 262 92"/><path stroke="#A3A09B" stroke-dasharray="1 9" d="M48 75C66 110 86 110 104 75S142 40 160 75S198 110 216 75"/></svg>`
   }
 ];

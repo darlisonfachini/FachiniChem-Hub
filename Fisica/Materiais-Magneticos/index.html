@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materiais Magnéticos · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#fisica-3" title="Voltar para Física 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Física 3</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#A3A09B" d="M160 16V134M80 75H240"/><path stroke="#FF9B71" d="M88 126C150 124 172 112 182 75S196 28 232 24C170 26 148 38 138 75S124 122 88 126Z"/></svg></div>
+    <h1>Materiais Magnéticos</h1>
+    <p>O que acontece dentro de um material em um campo magnético?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <section class="bancada" aria-label="Bancada">
+      <div class="barra"></div>
+      <div class="caixas" role="toolbar" aria-label="Caixinhas"></div>
+      <div class="palco"><p class="dica-palco">A bancada começa vazia: siga INSTRUCOES.md.</p></div>
+      <div class="selos" role="status"><span class="numero"></span></div>
+    </section>
+
+    <section class="painel largo" aria-labelledby="titulo-conta">
+      <h2 id="titulo-conta">Conta</h2>
+      <div id="conta"></div>
+    </section>
+    <section class="painel largo ajuda" aria-labelledby="titulo-ajuda">
+      <h2 id="titulo-ajuda">Ajuda</h2>
+      <details class="cartao">
+        <summary><span>Com o mouse ou o dedo</span></summary>
+        <div>
+          <h3>Em todos os modos</h3>
+          <ul>
+            <li>Os botões do alto trocam o modo. Clique em um objeto do palco para abrir a ficha dele.</li>
+            <li>Clique em um selo, embaixo do palco, para ler a explicação dele. Clique de novo para fechar.</li>
+          </ul>
+          <h3>Amostra</h3>
+          <ul>
+            <li>Arraste um polo para perto ou para longe: o campo muda, e o fio se inclina. A inclinação é ampliada, e a página diz quanto.</li>
+            <li>“Solta no ar” leva a amostra para cima de uma bobina. Perto do valor certo de B·dB/dz, a gota para no ar.</li>
+            <li>“Lente” aumenta só a barra de M, que é muito menor que as outras. Clique na peça de ferro para ir à Histerese.</li>
+          </ul>
+          <h3>Íons</h3>
+          <ul>
+            <li>Escolha o íon e os ligantes nas caixinhas. Clique nos orbitais para digitar o número de elétrons soltos.</li>
+            <li>Arraste o termômetro e o ponto da curva. Em “Método”, na coluna das caixinhas, escolha a curva de Brillouin ou o método de Evans, que conta os elétrons soltos pelo sinal de RMN.</li>
+          </ul>
+          <h3>Histerese</h3>
+          <ul>
+            <li>Arraste a bolinha ao longo da curva, ou use a barra de H. Ela vai ao ponto mais perto do mouse onde o material pode chegar. Os domínios da lupa viram no caminho e não voltam sozinhos.</li>
+            <li>As caixinhas de Ciclo levam a caneta sozinha: ciclo completo, desmagnetizar e laço menor. Clique na barra com bobina para mudar o material.</li>
+          </ul>
+          <h3>Spins e RMN</h3>
+          <ul>
+            <li>Arraste a ponta de M: é o que o pulso de rádio faz. Clique em B₀ para mudar o campo.</li>
+            <li>“Contam só…” troca a escala da lupa e mostra quantos núcleos fazem a diferença.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>Pelo teclado</span></summary>
+        <div>
+          <ul>
+            <li><kbd>Tab</kbd> passa pelo que há no palco. <kbd>Enter</kbd> abre a ficha e <kbd>Esc</kbd> fecha.</li>
+            <li>As setas para os lados mudam H e o campo B. As setas para cima e para baixo mudam a temperatura e o pulso.</li>
+            <li><kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>… escolhem o material ou o núcleo. <kbd>L</kbd> mostra ou esconde a lupa.</li>
+            <li>Na Histerese: <kbd>Espaço</kbd> ou <kbd>G</kbd> faz um ciclo, <kbd>D</kbd> desmagnetiza, <kbd>M</kbd> faz um laço menor e <kbd>C</kbd> mostra a curva.</li>
+            <li>Na Amostra: <kbd>B</kbd> mostra as linhas de B, e <kbd>S</kbd>, as barras de B, H e M. Nos Íons, <kbd>B</kbd> mostra a curva de Brillouin, <kbd>E</kbd>, o método de Evans, e <kbd>C</kbd>, a reta de Curie.</li>
+            <li>Nos Spins: <kbd>Q</kbd>, <kbd>W</kbd> e <kbd>E</kbd> dão pulsos de 0°, 90° e 180°. <kbd>M</kbd> troca a escala da lupa, <kbd>C</kbd> mostra o cone e <kbd>B</kbd>, a bobina.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz e <kbd>Ctrl</kbd>+<kbd>Y</kbd> refaz.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="cartao">
+        <summary><span>O que a página considera</span></summary>
+        <div>
+          <ul>
+            <li><b>Amostra:</b> H é o de dentro do material, e a forma da peça é desprezada. Isso vale para |χ| pequeno. O vidro do frasco e o empuxo do ar não entram.</li>
+            <li><b>Quatro números diferentes:</b> a susceptibilidade de volume (sem unidade) e a molar (m³/mol), cada uma no SI e em cgs. Aqui, a da Amostra é a de volume, no SI, e a dos Íons é a molar, nas duas unidades.</li>
+            <li><b>Gota no ar:</b> o B·dB/dz que você escolhe vale no meio do caminho. A queda do campo com a altura é ilustrativa.</li>
+            <li><b>Lupa dos paramagnéticos:</b> o alinhamento de verdade, em temperatura ambiente, é de milésimos. A lupa o amplia e escreve quanto. No modo Amostra, a conta desse alinhamento supõe um elétron solto por átomo (dois por molécula no oxigênio líquido).</li>
+            <li><b>Íons:</b> só o momento de spin, com g = 2, em octaedro. O momento orbital muda o valor em íons como Co²⁺.</li>
+            <li><b>Evans:</b> tubo ao longo de B₀, sem a correção diamagnética.</li>
+            <li><b>Histerese:</b> um modelo de 400 domínios, cada um com o seu campo para virar. A forma da curva é ilustrativa; B<sub>r</sub>, H<sub>c</sub> e M<sub>s</sub> são ordens de grandeza de materiais comuns. O círculo da lupa corta os cantos do quadro de 20 × 20.</li>
+            <li><b>Spins e RMN:</b> o cone é a figura clássica, um modelo. A volta de M ao equilíbrio (T₁ e T₂) não aparece. A diferença de população vale para spin ½.</li>
+            <li>Fontes: constantes, CODATA 2022; susceptibilidades, OpenStax, <i>University Physics</i>, volume 2, seção 12.7; razões Ξ dos núcleos, IUPAC (Harris e colaboradores, 2001 e 2008). Densidades: valores usuais arredondados.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="js/numeros.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/unidades.js"></script>
+  <script src="js/historico.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ciclo.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/dominios.js"></script>
+  <script src="js/amostras.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/lupa.js"></script>
+  <script src="js/termometro.js"></script>
+  <script src="js/caneta.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/bancada.js"></script>
+  <script src="js/modo-amostra.js"></script>
+  <script src="js/modo-ions.js"></script>
+  <script src="js/modo-histerese.js"></script>
+  <script src="js/modo-spins.js"></script>
+  <script src="js/exemplos.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Materiais Magnéticos"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

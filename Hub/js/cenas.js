@@ -386,7 +386,34 @@ const CENAS = (() => {
         risco([[x - 42, b], [x + 42, b]], TEXTO, 4); }
       return [`Cl⁻: ${num(m * .24737, 3)} g`, `em ${num(m, 3)} g de AgCl`]; }; })();
 
+  // ==== As três áreas de Física ====
+  // Lançamento a 20 m/s, sem ar, g = 9,8 m/s². Um metro vale 7 px. O mouse escolhe o ângulo, e a bola sai de novo a cada volta.
+  const lancamento = (() => { let a = .9, u = 0; const V = 20, G = 9.8, M = 7, X0 = -143, Y0 = 104, alcance = a => V * V * sin(2 * a) / G, lugar = (a, s) => [X0 + V * cos(a) * s * M, Y0 - (V * sin(a) * s - G * s * s / 2) * M], voo = a => 2 * V * sin(a) / G;
+    const arco = a => Array.from({ length: 41 }, (_, i) => lugar(a, voo(a) * i / 40));
+    return ({ t, dt, X, Y, manda }) => { a = segue(a, manda ? limita(atan2(Y0 - Y, max(1, X - X0)), .18, 1.4) : .8 + .42 * sin(t * .45), dt, manda); u = (u + dt * .75) % (voo(a) + .5); const s = min(u, voo(a)), [x, y] = lugar(a, s), fim = X0 + alcance(a) * M;
+      for (const f of [30, 45, 60, 75]) com(.4, () => risco(arco(f * PI / 180), CINZA, 1.4, [3, 6])); risco([[-150, Y0 + 8], [152, Y0 + 8]], APOIO, 2.4); risco(arco(a), TEXTO, 2.8);
+      risco([[X0, Y0 + 20], [fim, Y0 + 20]], SINAL, 2); for (const q of [X0, fim]) risco([[q, Y0 + 15], [q, Y0 + 25]], SINAL, 2);
+      const seta = (dx, dy, cor) => { const l = hypot(dx, dy); if (l < 7) return; const f = atan2(dy, dx); risco([[x, y], [x + dx, y + dy]], cor, 2.2); risco([-.5, 0, .5].map(d => [x + dx - (d ? 7 * cos(f + d) : 0), y + dy - (d ? 7 * sin(f + d) : 0)]), cor, 2.2); };
+      seta(V * cos(a) * 1.9, 0, APOIO); seta(0, -(V * sin(a) - G * s) * 1.9, SINAL); ponto(x, y, 8, SINAL);
+      return [`alcance de ${num(alcance(a))} m`, `${num(a * 180 / PI, 0)}° a 20 m/s, sem ar`]; }; })();
+  // Onda estacionária em corda presa nas pontas: 0,65 m, com o fundamental em 110 Hz. O mouse escolhe o harmônico; o tempo passa devagar.
+  const corda = (() => { let n = 3, alto = 1; const X0 = -145, C = 290;
+    return ({ t, dt, X, manda }) => { const quer = manda ? 1 + Math.floor(limita((X + 150) / 300, 0, .999) * 6) : 1 + Math.floor(t / 3.2) % 6; if (quer !== n && dt) { alto = max(0, alto - dt * 7); if (!alto) n = quer; } else if (dt) alto = min(1, alto + dt * 4);
+      const onda = f => curva(X0, X0 + C, x => -8 + 74 * alto * f * sin(n * PI * (x - X0) / C), 2), f = cos(t * (2.4 + n * .7)); for (const e of [-1, 1]) risco(onda(e), CINZA, 1.4, [3, 6]); for (const e of [.35, .7]) com(.28, () => risco(onda(f * e), TEXTO, 1.4)); risco(onda(f), TEXTO, 3.4);
+      for (const e of [-1, 1]) risco([[e * 149, -44], [e * 149, 28]], APOIO, 6); for (let i = 1; i < n; i++) ponto(X0 + C * i / n, -8, 6, SINAL);
+      for (let i = 1; i <= 6; i++) { const x = -150 + (i - .5) * 50; risco([[x, 118], [x, 118 - 5 * i]], i === n ? SINAL : CINZA, i === n ? 9 : 6); letra(`${i}`, x, 135, i === n ? SINAL : APOIO, 12); }
+      return [`${num(110 * n, 0)} Hz`, `${n}º harmônico, corda de 0,65 m`]; }; })();
+  // Indução: um ímã (5 A·m², como dipolo) atravessa uma bobina de 200 voltas e 4 cm de raio. Dez px valem 1 cm. A lâmpada de cada lado acende com um sentido da corrente.
+  const inducao = (() => { let x = -110, e = 0; const R = 40, Y = -34, fluxo = x => 4e-7 * PI * 200 * 5 / (2 * .04) * (1 + (x / R) ** 2) ** -1.5;
+    return ({ t, dt, X, manda }) => { const antes = x; x = segue(x, manda ? limita(X, -118, 118) + 6 * sin(t * 4) : 118 * sin(t * 1.1), dt, manda); if (dt) e = mistura(e, -(fluxo(x) - fluxo(antes)) / dt, 1 - exp(-dt * 12)); const f = limita(abs(e) / .06);
+      const volta = (frente) => { for (let i = -3; i <= 3; i++) { g.strokeStyle = frente ? SINAL : '#8a5039'; g.lineWidth = 3.4; g.beginPath(); g.ellipse(i * 9, Y, 13, 62, 0, frente ? -PI / 2 : PI / 2, frente ? PI / 2 : PI * 1.5); g.stroke(); } };
+      volta(false); g.fillStyle = '#e9e7e4'; g.fillRect(x - 50, Y - 20, 50, 40); g.fillStyle = CINZA; g.fillRect(x, Y - 20, 50, 40); letra('S', x - 27, Y + 8, '#141312', 22); letra('N', x + 27, Y + 8, '#141312', 22); volta(true);
+      for (const s of [-1, 1]) { const acesa = s * e > 0 ? f : 0, cx = s * 62; risco([[s * 27, Y + 62], [s * 27, 86], [cx - s * 14, 86]], APOIO, 2.4); com(acesa * .3, () => ponto(cx, 86, 30, SINAL)); ponto(cx, 86, 14, tinta(entre(rgb('#2a2725'), rgb(SINAL), acesa))); g.strokeStyle = APOIO; g.lineWidth = 2.2; g.beginPath(); g.arc(cx, 86, 14, 0, 7); g.stroke(); }
+      risco([[-76, 86], [-96, 86], [-96, 122], [96, 122], [96, 86], [76, 86]], APOIO, 2.4);
+      return [`ε = ${num(e * 1000, 0)} mV`, 'ímã na bobina de 200 voltas']; }; })();
+
   const LISTA = {
+    'Física 1': lancamento, 'Física 2': corda, 'Física 3': inducao,
     'Métodos eletroanalíticos': eletrodo, 'Espectrometria de massas': voo, 'Outros métodos espectroscópicos': infravermelho, 'Análises clássicas': balanca,
     'Eletroquímica': pilha, 'Termoquímica': calor, 'Termodinâmica e equilíbrio': embolo, 'Cinética': meiaVida, 'Estrutura e química quântica': orbital,
     'Perfil Molecular': perfil, 'Soluções, pH e tampão': solucao, 'Reações Químicas': reacao,
