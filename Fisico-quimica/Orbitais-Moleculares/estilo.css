@@ -1,0 +1,159 @@
+/* As cores e a letra vêm de visual/tema.css. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body { margin: 0; line-height: 1.5; }
+header, main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+header p { margin: 0; color: var(--texto-suave); }
+main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; padding-top: 0; }
+h2 { margin: 0 0 12px; font-size: 1.12rem; }
+a { color: var(--texto); }
+
+.painel { min-width: 0; padding: 20px; border: 1px solid var(--borda); border-radius: var(--canto); background: var(--painel); }
+.largo { grid-column: 1 / -1; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 14px; }
+.campos label { display: grid; gap: 5px; align-content: end; color: var(--texto-suave); font-size: 0.9rem; }
+.dica { margin: 10px 0 0; color: var(--texto-suave); font-size: 0.9rem; }
+.erro { min-height: 1.5em; margin: 10px 0; color: var(--erro); font-weight: 600; }
+.resultado { min-height: 1.5em; margin: 0; color: var(--destaque); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 600; overflow-wrap: anywhere; }
+.rolagem { overflow-x: auto; }
+
+button, input, select, textarea {
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto-campo);
+  background: var(--campo);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1rem;
+}
+.campos input, .campos select, .campos textarea { width: 100%; }
+button { cursor: pointer; }
+button:hover:enabled { background: var(--realce); }
+button:disabled { opacity: 0.5; cursor: default; }
+button[type="submit"] { border-color: var(--destaque); background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+button[type="submit"]:hover:enabled { background: #ffb899; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+@media (max-width: 800px) {
+  header, main { padding: 14px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .painel { padding: 14px; }
+}
+
+/* Só dos orbitais. */
+main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+label { color: var(--texto-suave); font-size: 0.9rem; }
+.campos { align-items: start; }
+.campos div label { margin-bottom: 5px; }
+.inteiro { grid-column: 1 / -1; }
+.segundo { margin-top: 12px; }
+textarea { font-size: 0.95rem; resize: vertical; }
+.nota { margin: 12px 0; font-size: 0.95rem; }
+.nota:empty, .erro:empty { display: none; }
+.demorado { font-weight: 600; }
+.moldura { padding: 10px 12px; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); }
+.resultado.duvidoso { color: var(--texto); font-weight: 400; }
+.detalhe { margin: 2px 0 12px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 18px; margin: 12px 0; }
+dt { color: var(--texto-suave); font-size: 0.9rem; }
+dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; }
+.dupla select { width: 100%; margin: 5px 0 12px; }
+.quadro svg { display: block; user-select: none; -webkit-user-select: none; }
+.nivel { cursor: pointer; }
+.escolhido { min-height: 3em; margin: 0 0 8px; }
+#vista { position: relative; height: 420px; overflow: hidden; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); background: var(--fundo); }
+#superficie { width: 100%; padding: 6px 0; accent-color: var(--destaque); }
+output { color: var(--texto); font-weight: 600; }
+.fase { display: inline-block; width: 12px; height: 12px; margin: 0 2px -1px 0; border-radius: 50%; }
+.mais { background: var(--destaque); }
+.menos { margin-left: 10px; background: #7fb2ff; }
+
+
+/* A molécula: escolha do caminho, campos e prévia. */
+.outro { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--borda); }
+.abas { display: flex; gap: 4px; margin-bottom: 14px; padding: 4px; border: 1px solid var(--borda-campo); border-radius: var(--canto); background: var(--campo); }
+.abas label { position: relative; flex: 1; display: grid; place-items: center; min-height: 44px; padding: 6px 10px; border-radius: var(--canto-campo); color: var(--texto); font-size: 1rem; text-align: center; cursor: pointer; }
+.abas input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.abas label:hover { background: var(--realce); }
+.abas label:has(:checked) { background: var(--destaque); color: var(--sobre-destaque); font-weight: 600; }
+.menores { border-color: var(--borda); background: none; }
+.menores label { min-height: 40px; font-size: .95rem; }
+.menores label:has(:checked) { background: var(--realce); color: var(--destaque); box-shadow: inset 0 0 0 1px var(--destaque); }
+.abas label:has(:focus-visible), .opcao label:has(:focus-visible) { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.painel [data-caminho] > label, #prontos > label { display: block; margin-bottom: 5px; }
+.painel [data-caminho] > input, .painel [data-caminho] > textarea, #prontos select { width: 100%; }
+.painel [data-caminho] > .segundo { margin-top: 12px; }
+.com-botao { display: flex; gap: 8px; }
+.com-botao input { flex: 1; }
+#editor { height: 380px; overflow: hidden; border-radius: var(--canto-campo); background: #fff; }
+.previa { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; padding: 12px; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); }
+.previa > div { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+.previa p { margin: 2px 0 0; }
+.previa img { width: 180px; max-width: 100%; height: 120px; padding: 6px; border-radius: var(--canto-campo); background: #fff; object-fit: contain; }
+.codigo { color: var(--texto-suave); font-family: ui-monospace, Consolas, monospace; font-size: .88rem; }
+
+/* As opções da conta, cada uma com o "?" do cartão. */
+fieldset { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+legend { margin-bottom: 6px; padding: 0; font-size: .95rem; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcao { display: inline-flex; border: 1px solid var(--borda-campo); border-radius: var(--canto-campo); background: var(--campo); }
+.opcao label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 4px 6px 12px; color: var(--texto); font-size: 1rem; cursor: pointer; }
+.opcao input { width: 17px; height: 17px; margin: 0; accent-color: var(--destaque); }
+.opcao:has(:checked) { border-color: var(--destaque); background: var(--realce); }
+.opcao .ajuda { min-width: 36px; padding: 0 8px; border: 0; background: none; color: var(--texto-suave); font-weight: 600; }
+.opcao .ajuda:hover { background: none; color: var(--destaque); }
+.termo { min-height: 28px; padding: 0; border: 0; border-radius: 2px; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline dotted; text-underline-offset: 4px; cursor: help; }
+.termo:hover:enabled { background: none; color: var(--destaque); }
+#aliviar { border-color: var(--destaque); }
+.botoes:has(> [hidden]:only-child) { display: none; }
+#barra { width: 100%; height: 10px; accent-color: var(--destaque); }
+.titulo-com-botao { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* O cartão curto e a janela de "Ver mais". */
+.cartao { position: fixed; z-index: 20; width: min(340px, calc(100vw - 20px)); padding: 14px 16px; border: 1px solid var(--destaque); border-radius: var(--canto); background: var(--painel); color: var(--texto); font-size: .95rem; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-align: left; box-shadow: 0 10px 30px rgb(0 0 0 / .6); }
+.cartao p { margin: 6px 0 12px; color: var(--texto-suave); }
+.cartao button { min-height: 40px; padding: 6px 14px; border-color: var(--destaque); color: var(--destaque); font-size: .95rem; }
+.janela { width: min(720px, calc(100vw - 24px)); max-height: min(86vh, 900px); padding: 0; border: 1px solid var(--borda-campo); border-radius: var(--canto); background: var(--painel); color: var(--texto); }
+.janela[open] { display: flex; flex-direction: column; }
+.janela::backdrop { background: rgb(0 0 0 / .7); }
+.janela-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--borda); }
+.janela-topo h2 { margin: 0; font-size: 1.3rem; }
+.janela-corpo { overflow-y: auto; overscroll-behavior: contain; padding: 6px 20px 22px; }
+.janela h3 { margin: 22px 0 6px; font-size: 1.05rem; }
+.janela p { max-width: 68ch; margin: 8px 0; }
+.janela li { max-width: 66ch; margin: 6px 0; }
+.janela ul, .janela ol { margin: 8px 0; padding-left: 24px; }
+.abertura { font-size: 1.05rem; }
+.conta { padding: 10px 14px; border-left: 3px solid var(--destaque); background: var(--campo); overflow-wrap: anywhere; }
+.janela figure { margin: 14px 0; }
+.janela figcaption { margin-top: 6px; color: var(--texto-suave); font-size: .9rem; }
+.janela figure svg { display: block; width: 100%; height: auto; }
+.janela svg text { fill: var(--texto-suave); font-size: 13px; }
+.eixo { fill: none; stroke: var(--borda-campo); }
+.curva { fill: none; stroke: var(--destaque); stroke-width: 3; }
+.curva.fina { stroke: var(--borda-campo); stroke-width: 1.5; }
+.curva.tracejada { stroke: var(--texto); stroke-width: 2; stroke-dasharray: 7 5; }
+.janela table { width: 100%; border-collapse: collapse; }
+.janela th, .janela td { padding: 7px 10px; border-bottom: 1px solid var(--borda); text-align: left; white-space: nowrap; }
+
+/* Fundo de grafeno e botão de animações, como nas outras ferramentas. */
+html { background: var(--fundo); }
+body { background: none; }
+.grafeno { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: .55; }
+.topo { text-shadow: 0 0 3px var(--fundo), 0 0 6px var(--fundo), 0 0 10px var(--fundo); }
+.topo .liga-movimento { min-height: 44px; margin: 6px 0 0; padding: 0; border: 0; background: none; color: var(--texto-suave); font: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.topo .liga-movimento:hover { background: none; color: var(--destaque); filter: none; }
+.topo .liga-movimento:empty { display: none; }
+.sem-movimento .topo .liga-movimento { min-height: 40px; padding: 0 14px; border: 1px solid var(--destaque); border-radius: var(--canto-campo); background: var(--fundo); color: var(--destaque); font-weight: 500; text-decoration: none; text-shadow: none; }
+
+@media (max-width: 800px) {
+  main, .dupla { grid-template-columns: minmax(0, 1fr); }
+  #vista { height: 340px; }
+  .menores { flex-wrap: wrap; }
+  .menores label { flex: 1 1 40%; }
+}

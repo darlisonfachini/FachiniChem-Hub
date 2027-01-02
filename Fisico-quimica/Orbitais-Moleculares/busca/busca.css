@@ -1,0 +1,5 @@
+/* As estruturas para escolher, quando uma busca acha mais de uma. */
+.busca-opcoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.busca-opcoes:empty { display: none; }
+.busca-opcoes button { display: grid; justify-items: center; gap: 6px; width: 220px; max-width: 100%; padding: 10px; overflow-wrap: anywhere; font-size: .85rem; }
+.busca-opcoes img { max-width: 100%; height: 110px; padding: 6px; border-radius: var(--canto-campo); background: #fff; object-fit: contain; }

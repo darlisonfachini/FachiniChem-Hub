@@ -21,6 +21,7 @@ Ferramentas de química fundamental, físico-química, física, RMN e cálculo q
 | [Destilacao](Fisico-quimica/Destilacao) | Misturas líquido-vapor e destilação |
 | [Gases-Ideais-Reais](Fisico-quimica/Gases-Ideais-Reais) | Gases ideais e reais |
 | [Equilibrio-Quimico](Fisico-quimica/Equilibrio-Quimico) | Equilíbrio químico |
+| [Orbitais-Moleculares](Fisico-quimica/Orbitais-Moleculares) | Orbitais moleculares |
 | **Fisica** | |
 | [Cargas-Campo-Potencial](Fisica/Cargas-Campo-Potencial) | Cargas, Campo e Potencial |
 | [Lei-Gauss](Fisica/Lei-Gauss) | Lei de Gauss |

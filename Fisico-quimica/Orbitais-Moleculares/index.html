@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbitais moleculares · FachiniChem Hub</title>
+  <link rel="stylesheet" href="visual/tema.css">
+  <link rel="stylesheet" href="busca/busca.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas class="grafeno" aria-hidden="true"></canvas>
+  <nav class="volta com-quadro" aria-label="Voltar">
+    <a href="../../Hub/index.html#estrutura-e-quimica-quantica" title="Voltar para Estrutura e química quântica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Estrutura e química quântica</a>
+    <a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+  </nav>
+  <header class="topo">
+    <div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4"><ellipse stroke="#FF9B71" cx="110" cy="45" rx="42" ry="26"/><ellipse stroke="#F1F0EE" cx="210" cy="45" rx="42" ry="26"/><ellipse stroke="#F1F0EE" cx="110" cy="107" rx="42" ry="26"/><ellipse stroke="#FF9B71" cx="210" cy="107" rx="42" ry="26"/><path stroke="#A3A09B" d="M110 76H210"/></svg></div>
+    <h1>Orbitais moleculares</h1>
+    <p>Como são os orbitais desta molécula, e que energia eles têm?</p>
+    <button class="liga-movimento" type="button"></button>
+  </header>
+  <main>
+    <form id="dados" class="painel" novalidate>
+      <h2>Molécula</h2>
+      <div class="abas" role="radiogroup" aria-label="De onde vem a molécula">
+        <label><input type="radio" name="origem" value="inserir" checked>Inserir molécula</label>
+        <label><input type="radio" name="origem" value="exemplo">Exemplos prontos</label>
+      </div>
+
+      <div id="inserir">
+        <div class="abas menores" role="radiogroup" aria-label="Como inserir a molécula">
+          <label><input type="radio" name="caminho" value="nome" checked>Nome</label>
+          <label><input type="radio" name="caminho" value="smiles">SMILES</label>
+          <label><input type="radio" name="caminho" value="desenho">Desenhar</label>
+          <label><input type="radio" name="caminho" value="xyz">Coordenadas</label>
+        </div>
+
+        <div data-caminho="nome">
+          <label for="nome">Nome da molécula</label>
+          <div class="com-botao">
+            <input id="nome" autocomplete="off" spellcheck="false" placeholder="paracetamol, ácido benzoico, 64-17-5…">
+            <button type="button" id="pesquisar">Procurar</button>
+          </div>
+          <p class="dica">Em português ou inglês. Aceita também número CAS, InChI e InChIKey. O nome, o CAS e a InChIKey são enviados ao OPSIN e ao PubChem; a conta fica no seu computador.</p>
+        </div>
+
+        <div data-caminho="smiles" hidden>
+          <label for="smiles">SMILES</label>
+          <input id="smiles" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="CCO">
+          <p class="dica">É a estrutura escrita em uma linha: CCO é o etanol. Carga vai entre colchetes: CC(=O)[O-] é o acetato.</p>
+        </div>
+
+        <div data-caminho="desenho" hidden>
+          <div id="editor" role="application" aria-label="Quadro para desenhar a molécula"></div>
+          <div class="botoes"><button type="button" id="limpar">Limpar o desenho</button></div>
+          <p class="dica">Escolha a ligação ou o anel na barra da esquerda e clique no quadro. Não precisa desenhar os H.</p>
+        </div>
+
+        <div data-caminho="xyz" hidden>
+          <label for="xyz">Coordenadas XYZ, em ångström</label>
+          <textarea id="xyz" rows="7" spellcheck="false" placeholder="O 0 0 0,1173&#10;H 0 0,7572 -0,4692&#10;H 0 -0,7572 -0,4692"></textarea>
+          <label for="carga" class="segundo">Carga total</label>
+          <input id="carga" inputmode="text" autocomplete="off" value="0">
+          <label for="arquivo" class="segundo">Ou abra um arquivo .xyz</label>
+          <input id="arquivo" type="file" accept=".xyz,.txt">
+          <p class="dica">Para usar uma geometria já otimizada em outro programa.</p>
+        </div>
+
+        <p id="busca-estado" class="nota" role="status"></p>
+        <div id="opcoes"></div>
+        <p id="previa-erro" class="erro" role="alert"></p>
+        <div id="previa" class="previa" hidden>
+          <img id="previa-desenho" alt="Estrutura da molécula lida">
+          <div>
+            <strong id="previa-nome"></strong>
+            <p id="previa-formula"></p>
+            <p id="previa-smiles" class="codigo"></p>
+            <p id="previa-fonte" class="dica"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="prontos" hidden>
+        <label for="exemplo">Exemplo</label>
+        <select id="exemplo"></select>
+        <p class="dica">Com geometria experimental, da base CCCBDB do NIST.</p>
+      </div>
+
+      <h2 class="outro">Cálculo</h2>
+      <fieldset>
+        <legend>Método</legend>
+        <div class="opcoes">
+            <span class="opcao" data-grupo-cartao><label data-cartao="hf"><input type="radio" name="metodo" value="hf" checked>Hartree-Fock</label><button type="button" class="ajuda" data-cartao="hf" aria-label="O que é Hartree-Fock">?</button></span>
+            <span class="opcao" data-grupo-cartao><label data-cartao="b3lyp"><input type="radio" name="metodo" value="b3lyp">DFT (B3LYP)</label><button type="button" class="ajuda" data-cartao="b3lyp" aria-label="O que é DFT (B3LYP)">?</button></span>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span data-grupo-cartao><button type="button" class="termo ajuda" data-cartao="base">Base</button></span></legend>
+        <div class="opcoes">
+            <span class="opcao" data-grupo-cartao><label data-cartao="sto-3g"><input type="radio" name="base" value="sto-3g" checked>STO-3G</label><button type="button" class="ajuda" data-cartao="sto-3g" aria-label="O que é STO-3G">?</button></span>
+            <span class="opcao" data-grupo-cartao><label data-cartao="6-31g"><input type="radio" name="base" value="6-31g">6-31G</label><button type="button" class="ajuda" data-cartao="6-31g" aria-label="O que é 6-31G">?</button></span>
+            <span class="opcao" data-grupo-cartao><label data-cartao="6-31g(d,p)"><input type="radio" name="base" value="6-31g(d,p)">6-31G(d,p)</label><button type="button" class="ajuda" data-cartao="6-31g(d,p)" aria-label="O que é 6-31G(d,p)">?</button></span>
+            <span class="opcao" data-grupo-cartao><label data-cartao="def2-svp"><input type="radio" name="base" value="def2-svp">def2-SVP</label><button type="button" class="ajuda" data-cartao="def2-svp" aria-label="O que é def2-SVP">?</button></span>
+        </div>
+        <p class="dica">Da mais rápida para as mais completas. Pare o mouse em uma opção, ou toque em “?”, para ver o que ela é.</p>
+      </fieldset>
+      <div class="opcoes">
+        <span class="opcao" data-grupo-cartao><label data-cartao="rapido"><input type="checkbox" id="rapido">Modo rápido</label><button type="button" class="ajuda" data-cartao="rapido" aria-label="O que é o modo rápido">?</button></span>
+      </div>
+      <p id="estimativa" class="nota"></p>
+      <div class="botoes"><button type="button" id="aliviar" hidden></button></div>
+      <p id="erro" class="erro" role="alert"></p>
+      <div class="botoes">
+        <button type="submit" id="calcular">Calcular</button>
+        <button type="button" id="cancelar" hidden>Cancelar</button>
+      </div>
+      <div id="progresso" hidden>
+        <p id="andamento" class="nota" role="status"></p>
+        <progress id="barra" max="1" aria-label="Quanto da conta já foi feito"></progress>
+        <p id="etapa" class="dica"></p>
+      </div>
+      <p id="recado" class="nota" role="status"></p>
+      <p class="dica">Aceita H, C, N, O, F, P, S, Cl, Br e I, em moléculas neutras ou íons, com todos os elétrons em pares. O limite é de 300 funções de base: com a STO-3G, são moléculas de uns 45 átomos sem contar os H. Perto do limite, a conta leva de 15 a 30 minutos.</p>
+    </form>
+
+    <section class="painel" aria-labelledby="titulo-resultado">
+      <div class="titulo-com-botao"><h2 id="titulo-resultado">Resultado</h2><span id="abrir-com"></span></div>
+      <p id="espera" class="dica">Escolha a molécula e clique em Calcular. A conta é feita no seu computador.</p>
+      <div id="saida" hidden>
+        <p id="resultado" class="resultado" role="status"></p>
+        <p id="conta" class="detalhe"></p>
+        <p id="geometria" class="nota moldura"></p>
+        <p id="suspeita" class="nota moldura" hidden></p>
+        <p id="ion" class="nota moldura" hidden></p>
+        <dl id="numeros"></dl>
+        <p class="nota">−E(HOMO) não é o potencial de ionização exato, e a diferença HOMO-LUMO não é a energia de excitação medida.</p>
+        <div class="botoes">
+          <button type="button" id="baixar-csv">Baixar energias (CSV)</button>
+          <button type="button" id="baixar-xyz">Baixar geometria (XYZ)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel largo" id="orbitais" aria-labelledby="titulo-orbitais" hidden>
+      <h2 id="titulo-orbitais">Orbitais</h2>
+      <div class="dupla">
+        <div>
+          <label for="orbital">Orbital</label>
+          <select id="orbital"></select>
+          <div class="quadro"><svg id="niveis" role="img" aria-labelledby="descricao-niveis"></svg></div>
+          <p id="descricao-niveis" class="dica"></p>
+        </div>
+        <div>
+          <p id="escolhido" class="escolhido" role="status"></p>
+          <div id="vista" role="img" aria-label="Orbital desenhado em 3D sobre a molécula"></div>
+          <p id="aviso-3d" class="erro"></p>
+          <div class="botoes" role="group" aria-label="Mover a vista">
+            <button type="button" data-giro="y,-20" aria-label="Girar para a esquerda">←</button>
+            <button type="button" data-giro="y,20" aria-label="Girar para a direita">→</button>
+            <button type="button" data-giro="x,-20" aria-label="Girar para cima">↑</button>
+            <button type="button" data-giro="x,20" aria-label="Girar para baixo">↓</button>
+            <button type="button" data-zoom="1.25" aria-label="Aproximar">+</button>
+            <button type="button" data-zoom="0.8" aria-label="Afastar">−</button>
+            <button type="button" id="baixar-png">Baixar imagem (PNG)</button>
+          </div>
+          <label for="superficie">Valor da superfície: <output id="valor-superficie" for="superficie">0,05</output></label>
+          <span data-grupo-cartao><button type="button" class="termo ajuda" data-cartao="superficie">O que é esse valor?</button></span>
+          <input id="superficie" type="range" min="0.01" max="0.2" step="0.01" value="0.05">
+          <p class="dica"><span class="fase mais"></span> fase positiva <span class="fase menos"></span> fase negativa. O sinal, e portanto a cor, é arbitrário. A superfície passa por onde o orbital tem o valor escolhido; um valor menor dá uma superfície maior.</p>
+          <p class="dica">Em orbitais de mesma energia, a forma mostrada é uma entre muitas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/numeros.js"></script>
+  <script src="js/bibliotecas/3Dmol-min.js"></script>
+  <script src="js/occ-trabalhador.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="busca/inchi.js"></script>
+  <script src="busca/traducao.js"></script>
+  <script src="busca/busca.js"></script>
+  <script src="js/calculo.js"></script>
+  <script src="js/geometria.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/explicacoes.js"></script>
+  <script src="js/cartoes.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="../../Hub/js/ferramentas.js"></script>
+  <script src="../../Hub/js/abrir-com.js"></script>
+  <script src="js/tela.js"></script>
+  <script src="../../Hub/js/dados-cafeina.js"></script>
+  <script src="../../Hub/js/cenas.js"></script>
+  <script src="js/cena.js"></script>
+  <script src="../../Hub/js/topo.js" data-cena="Orbitais moleculares no navegador"></script>
+  <script src="../../Hub/js/movimento.js"></script>
+  <script src="../../Hub/js/grafeno.js"></script>
+</body>
+</html>

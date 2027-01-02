@@ -505,7 +505,10 @@ const FERRAMENTAS = [
   {
     nome: 'Orbitais moleculares no navegador',
     area: 'estrutura-e-quimica-quantica',
-    resumo: 'Hartree-Fock e DFT de moléculas pequenas',
+    resumo: 'HOMO, LUMO e energias por HF e DFT',
+    tambem: 'orbital HOMO LUMO Hartree-Fock HF DFT B3LYP base STO-3G 6-31G def2-SVP química quântica níveis de energia SMILES XYZ desenhar molécula íon',
+    comMolecula: 'Calcular os orbitais',
+    endereco: '../Fisico-quimica/Orbitais-Moleculares/index.html',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">Hψ = Eψ</text></svg>`
   },
   {
