@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gases ideais e reais · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termodinamica-e-equilibrio" title="Voltar para Termodinâmica e equilíbrio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termodinâmica e equilíbrio</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4">
+<path stroke="#A3A09B" d="M30 10V135H299"/>
+<path stroke="#F1F0EE" stroke-dasharray="8 6" d="M66 14Q84 99 286 111"/>
+<path stroke="#FF9B71" d="M54 12C67 155 119 73 172 97S249 115 286 117"/>
+</svg></div>
+<h1>Gases ideais e reais</h1><p>Compare a pressão ideal com a prevista por van der Waals para a mesma amostra.</p>
+<button class="liga-movimento" type="button"></button>
+</header>
+<main>
+<form novalidate autocomplete="off">
+<div class="modos"><button type="button" id="auto" aria-pressed="true">Exemplos automáticos</button><button type="button" id="manual" aria-pressed="false">Dados próprios</button></div>
+<label id="catalogo">Substância pura<select id="gas"></select></label>
+<div class="grupo">
+<label>Temperatura crítica (K)<input id="tc"></label>
+<label>Pressão crítica (bar)<input id="pc"></label>
+<label>Quantidade (mol)<input id="n" value="1"></label>
+<label>Volume total (L)<input id="v" value="1"></label>
+<label>Temperatura<input id="t" value="320"></label>
+<label>Unidade<select id="unidade"><option>K</option><option>°C</option></select></label>
+</div>
+<button type="submit">Calcular</button><p id="erro" role="alert"></p>
+</form>
+<section><h2>Pressão e compressibilidade</h2><div id="resultado" role="status"></div>
+<p>O modelo de van der Waals é aproximado. Pode perder precisão em alta densidade, perto do ponto crítico e para fluidos polares ou com efeitos quânticos. Não determina a fase.</p></section>
+<section class="largo" id="curvas" hidden>
+<div class="modos"><button type="button" id="pressao" aria-pressed="true">Isotermas</button><button type="button" id="fator" aria-pressed="false">Fator Z</button></div>
+<p id="condicoes"></p>
+<div class="legenda"><span>┄┄ Ideal</span><span>━━ Van der Waals</span><span id="instavel" hidden>··· Instável</span><span>○ Amostra</span></div>
+<svg id="grafico" role="img" aria-labelledby="condicoes descricao"></svg>
+<p id="descricao"></p></section>
+<section id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+</main>
+<script src="js/numeros.js"></script><script src="js/dados.js"></script><script src="js/calculo.js"></script>
+<script src="js/grafico.js"></script><script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script><script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Gases ideais e reais"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>

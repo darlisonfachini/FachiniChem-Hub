@@ -416,12 +416,16 @@ const FERRAMENTAS = [
     nome: 'Gases ideais e reais',
     area: 'termodinamica-e-equilibrio',
     resumo: 'Isotermas e fator Z',
+    tambem: 'gás ideal van der Waals pressão isotermas fator Z compressibilidade ponto crítico',
+    endereco: '../Fisico-quimica/Gases-Ideais-Reais/index.html',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">PV = nRT</text></svg>`
   },
   {
     nome: 'Equilíbrio químico',
     area: 'termodinamica-e-equilibrio',
     resumo: 'Composição e Le Chatelier',
+    tambem: 'Le Chatelier K Q pressão parcial avanço van ’t Hoff gases',
+    endereco: '../Fisico-quimica/Equilibrio-Quimico/index.html',
     figura: `<svg viewBox="0 0 320 130" aria-hidden="true"><text x="160" y="74" text-anchor="middle" font-size="26.0" font-weight="500" fill="#FF9B71">A + B ⇌ C + D</text></svg>`
   },
   {

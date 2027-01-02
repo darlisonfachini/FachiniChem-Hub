@@ -19,6 +19,8 @@ Ferramentas de química fundamental, físico-química, física, RMN e cálculo q
 | [Diagrama-Pourbaix](Fisico-quimica/Diagrama-Pourbaix) | Diagrama de Pourbaix |
 | [Voltametria-Ciclica](Fisico-quimica/Voltametria-Ciclica) | Simulador de voltametria cíclica |
 | [Destilacao](Fisico-quimica/Destilacao) | Misturas líquido-vapor e destilação |
+| [Gases-Ideais-Reais](Fisico-quimica/Gases-Ideais-Reais) | Gases ideais e reais |
+| [Equilibrio-Quimico](Fisico-quimica/Equilibrio-Quimico) | Equilíbrio químico |
 | **Fisica** | |
 | [Cargas-Campo-Potencial](Fisica/Cargas-Campo-Potencial) | Cargas, Campo e Potencial |
 | [Lei-Gauss](Fisica/Lei-Gauss) | Lei de Gauss |

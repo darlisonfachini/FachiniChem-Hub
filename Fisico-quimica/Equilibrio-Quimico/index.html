@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilíbrio químico · FachiniChem Hub</title>
+<link rel="stylesheet" href="visual/tema.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas class="grafeno" aria-hidden="true"></canvas>
+<nav class="volta com-quadro" aria-label="Voltar">
+<a href="../../Hub/index.html#termodinamica-e-equilibrio" title="Voltar para Termodinâmica e equilíbrio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Termodinâmica e equilíbrio</a>
+<a class="casa" href="../../Hub/index.html" title="Ir para a página inicial"><b>FachiniChem <span>Hub</span></b></a>
+</nav>
+<header class="topo">
+<div class="figura-topo" aria-hidden="true"><svg viewBox="0 0 320 150" fill="none" stroke-width="4">
+<g stroke="#F1F0EE"><circle cx="43" cy="75" r="17"/><circle cx="77" cy="75" r="17"/><circle cx="247" cy="53" r="17"/><circle cx="275" cy="96" r="17"/></g>
+<path stroke="#FF9B71" d="M117 61H208L194 47"/><path stroke="#A3A09B" d="M208 89H117L131 103"/></svg></div>
+<h1>Equilíbrio químico</h1><p>Calcule a composição de equilíbrio e explore o princípio de Le Chatelier.</p>
+<button class="liga-movimento" type="button"></button></header>
+<main>
+<form id="base" novalidate autocomplete="off">
+<div class="modos"><button type="button" id="auto" aria-pressed="true">Exemplos automáticos</button><button type="button" id="manual" aria-pressed="false">Dados próprios</button></div>
+<label id="catalogo">Reação gasosa<select id="reacao"></select></label>
+<div id="proprios" hidden>
+<label>Equação balanceada com fases (g)<input id="equacao" spellcheck="false" autocapitalize="off"></label>
+<button id="ler" type="button">Ler equação</button>
+<div class="grupo"><label>K a 298,15 K<input id="k"></label><label>ΔH° (kJ/mol) · opcional<input id="h"></label></div>
+<p id="origem"></p>
+<p>K é adimensional, para os coeficientes escritos. ΔH° só é preciso fora de 298,15 K. A equação aceita LaTeX.</p>
+</div>
+<div class="grupo"><label>Temperatura (K)<input id="t" value="298,15"></label><label>Volume (L)<input id="v" value="24,7895703"></label></div>
+<h3>Quantidades iniciais (mol)</h3><div class="grupo" id="quantidades"></div>
+<button type="submit">Calcular</button><p role="alert" id="erro"></p>
+</form>
+<section><h2>Equilíbrio original</h2><div id="resultado" role="status"></div>
+<p>Gases ideais em recipiente fechado. Pressões altas podem invalidar o modelo. Pode haver condensação, especialmente de I₂, H₂O e CH₃OH.</p>
+<p>De 200 a 1000 K. Fora de 298,15 K, a equação de van ’t Hoff supõe ΔH° constante e perde precisão quanto mais longe de 298,15 K.</p></section>
+<section class="largo" id="composicao" hidden><h2>Composição da mistura</h2><div id="tabela"></div></section>
+<section class="largo" id="laboratorio" hidden>
+<h2>Princípio de Le Chatelier</h2>
+<p>Cada alteração parte do equilíbrio original. As barras comparam estados, sem representar o tempo de reação.</p>
+<form id="perturbar" novalidate autocomplete="off"><div class="grupo">
+<label>Alteração<select id="tipo"><option value="volume">Alterar volume</option><option value="temperatura">Alterar temperatura</option><option value="adicionar">Adicionar espécie</option><option value="retirar">Retirar espécie</option></select></label>
+<label id="qual">Espécie<select id="especie"></select></label>
+<label><span id="rotulo">Novo volume (L)</span><input id="valor"></label>
+</div>
+<button type="submit">Aplicar</button> <button type="button" id="restaurar">Restaurar</button>
+<p id="falha" role="alert"></p></form>
+<div id="novo" role="status"></div></section>
+<section class="largo" id="conta" hidden><h2>Passo a passo</h2><div id="passos"></div></section>
+</main>
+<script src="js/elementos.js"></script><script src="js/formulas.js"></script><script src="js/numeros.js"></script><script src="js/fracoes.js"></script>
+<script src="js/dados.js"></script><script src="js/mais-dados.js"></script><script src="js/equacao.js"></script><script src="js/catalogo.js"></script>
+<script src="js/exemplos.js"></script><script src="js/calculo.js"></script><script src="js/tela.js"></script>
+<script src="../../Hub/js/dados-cafeina.js"></script><script src="../../Hub/js/cenas.js"></script>
+<script src="js/cena.js"></script>
+<script src="../../Hub/js/topo.js" data-cena="Equilíbrio químico"></script>
+<script src="../../Hub/js/movimento.js"></script>
+<script src="../../Hub/js/grafeno.js"></script>
+</body></html>
